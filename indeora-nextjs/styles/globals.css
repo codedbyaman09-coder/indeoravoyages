@@ -1,0 +1,44 @@
+/* No Tailwind preflight: preserve the approved website typography and spacing. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@theme {--color-indeora-gold:#b18c52;--color-indeora-charcoal:#282828;--font-sans:'DM Sans',sans-serif;--font-editorial:'Playfair Display',serif;}
+@layer base {html {@apply scroll-smooth;} body {@apply m-0;}}
+
+
+/* Tailwind v4, without Preflight: preserve the existing brand reset. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./style.css";
+@import "./signature.css";
+@import "./indeora-chat.css";
+@source "../app";
+@source "../components";
+@source "../content/pages";
+@theme {
+  --color-indeora-gold: #e9bf7b;
+  --color-indeora-charcoal: #30332f;
+  --color-indeora-navy: #313c45;
+  --color-indeora-paper: #faf9f7;
+  --font-sans: "DM Sans", sans-serif;
+  --font-editorial: "Playfair Display", serif;
+}
+/* Tailwind v4 utilities; retain brand styling without Preflight resets. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./style.css";
+@import "./signature.css";
+@import "./indeora-chat.css";
+@source "../app";
+@source "../components";
+@theme {
+ --color-indeora-charcoal:#303637;
+ --color-indeora-gold:#c7ac78;
+ --color-indeora-ink:#202222;
+ --color-indeora-body:#4b4e4d;
+ --color-indeora-white:#fff;
+ --font-sans:"DM Sans",sans-serif;
+ --font-editorial:"Playfair Display",serif;
+}

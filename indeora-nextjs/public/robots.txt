@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sitemap.xml

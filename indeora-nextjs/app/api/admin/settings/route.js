@@ -1,0 +1,45 @@
+import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import Setting from '../../../../backend/models/Setting.js';
+
+export async function GET(request) {
+  try {
+    const url = new URL(request.url);
+    const key = url.searchParams.get('key');
+
+    if (!key) {
+      return NextResponse.json({ success: false, message: 'Key is required' }, { status: 400 });
+    }
+
+    const value = await Setting.getByKey(key);
+    return NextResponse.json({ success: true, data: value });
+  } catch (error) {
+    console.error('Failed to fetch setting:', error);
+    return NextResponse.json({ success: false, message: 'Server Error' }, { status: 500 });
+  }
+}
+
+export async function POST(request) {
+  try {
+    const body = await request.json();
+    const { key, value } = body;
+    
+    if (!key || value === undefined) {
+      return NextResponse.json({ success: false, message: 'Key and Value are required' }, { status: 400 });
+    }
+
+    const updated = await Setting.update(key, value);
+
+    // Revalidate frontend cache
+    try {
+      revalidatePath('/', 'layout');
+    } catch (e) {
+      console.error('Revalidation failed:', e);
+    }
+
+    return NextResponse.json({ success: true, data: { key, value } });
+  } catch (error) {
+    console.error('Failed to save setting:', error);
+    return NextResponse.json({ success: false, message: 'Server Error' }, { status: 500 });
+  }
+}

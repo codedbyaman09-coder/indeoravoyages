@@ -1,0 +1,107 @@
+[
+  {
+    "source": "artisan-reference.jpg",
+    "sourceBytes": 48586,
+    "default": "artisan-reference-opt-946.webp",
+    "defaultBytes": 62484,
+    "largestBytes": 62484
+  },
+  {
+    "source": "guide-reference.jpg",
+    "sourceBytes": 71994,
+    "default": "guide-reference-opt-942.webp",
+    "defaultBytes": 73882,
+    "largestBytes": 73882
+  },
+  {
+    "source": "hero-reference.jpg",
+    "sourceBytes": 59354,
+    "default": "hero-reference-opt-960.webp",
+    "defaultBytes": 21088,
+    "largestBytes": 41068
+  },
+  {
+    "source": "holi.jpg",
+    "sourceBytes": 791764,
+    "default": "holi-opt-960.webp",
+    "defaultBytes": 193846,
+    "largestBytes": 461790
+  },
+  {
+    "source": "indeora-history-original.jpeg",
+    "sourceBytes": 814230,
+    "default": "indeora-history-original-opt-960.webp",
+    "defaultBytes": 64926,
+    "largestBytes": 95898
+  },
+  {
+    "source": "indeora-values-original.jpeg",
+    "sourceBytes": 1272036,
+    "default": "indeora-values-original-opt-960.webp",
+    "defaultBytes": 162664,
+    "largestBytes": 242470
+  },
+  {
+    "source": "jaipur.jpg",
+    "sourceBytes": 4668535,
+    "default": "jaipur-opt-960.webp",
+    "defaultBytes": 173904,
+    "largestBytes": 427108
+  },
+  {
+    "source": "kerala-original.jpg",
+    "sourceBytes": 62592,
+    "default": "kerala-original-opt-770.webp",
+    "defaultBytes": 50720,
+    "largestBytes": 50720
+  },
+  {
+    "source": "kerala.jpg",
+    "sourceBytes": 9695743,
+    "default": "kerala-opt-960.webp",
+    "defaultBytes": 201198,
+    "largestBytes": 505342
+  },
+  {
+    "source": "ladakh.jpg",
+    "sourceBytes": 1077509,
+    "default": "ladakh-opt-960.webp",
+    "defaultBytes": 68050,
+    "largestBytes": 210530
+  },
+  {
+    "source": "rishikesh-source.jpg",
+    "sourceBytes": 146844,
+    "default": "rishikesh-source-opt-960.webp",
+    "defaultBytes": 105652,
+    "largestBytes": 153924
+  },
+  {
+    "source": "south-reference.jpg",
+    "sourceBytes": 48131,
+    "default": "south-reference-opt-942.webp",
+    "defaultBytes": 35212,
+    "largestBytes": 35212
+  },
+  {
+    "source": "taj.jpg",
+    "sourceBytes": 8868342,
+    "default": "taj-opt-960.webp",
+    "defaultBytes": 90996,
+    "largestBytes": 239232
+  },
+  {
+    "source": "varanasi.jpg",
+    "sourceBytes": 1087833,
+    "default": "varanasi-opt-960.webp",
+    "defaultBytes": 83710,
+    "largestBytes": 167576
+  },
+  {
+    "source": "vishnu-original.jpeg",
+    "sourceBytes": 165786,
+    "default": "vishnu-original-opt-960.webp",
+    "defaultBytes": 135340,
+    "largestBytes": 135340
+  }
+]

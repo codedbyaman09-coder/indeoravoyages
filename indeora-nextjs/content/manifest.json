@@ -1,0 +1,2349 @@
+[
+  {
+    "key": "a-propos",
+    "route": "/a-propos",
+    "title": "Qui sommes-nous ? Agence locale francophone | Indeora Voyages",
+    "description": "Découvrez la philosophie, le parcours et l’équipe franco-indienne d’Indeora Voyages. Des voyages privés en Inde, imaginés sur place avec vous.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Qui sommes-nous ? Agence locale francophone"
+    ],
+    "bodyClass": "agency-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/a-propos.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/a-propos.html",
+            "name": "Qui sommes-nous ? Agence locale francophone | Indeora Voyages",
+            "description": "Découvrez la philosophie, le parcours et l’équipe franco-indienne d’Indeora Voyages. Des voyages privés en Inde, imaginés sur place avec vous.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Qui sommes-nous ? Agence locale francophone"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Votre agence locale",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/a-propos.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "baisakhi",
+    "route": "/baisakhi",
+    "title": "Baisakhi, le Punjab en fête — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "Une fête liée aux récoltes et à l’histoire sikhe, qui invite à découvrir le Punjab et Amritsar avec un regard attentif.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Baisakhi",
+      "le Punjab en fête — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/baisakhi.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/baisakhi.html",
+            "name": "Baisakhi, le Punjab en fête — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "Une fête liée aux récoltes et à l’histoire sikhe, qui invite à découvrir le Punjab et Amritsar avec un regard attentif.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Baisakhi, le Punjab en fête — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Baisakhi, le Punjab en fête — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/baisakhi.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "buddha-purnima",
+    "route": "/buddha-purnima",
+    "title": "Bodhgaya, au temps du Bouddha — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "Buddha Purnima rassemble les pratiquants autour de lieux essentiels de la tradition bouddhique. Le voyage invite à comprendre et à observer.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Bodhgaya",
+      "au temps du Bouddha — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/buddha-purnima.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/buddha-purnima.html",
+            "name": "Bodhgaya, au temps du Bouddha — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "Buddha Purnima rassemble les pratiquants autour de lieux essentiels de la tradition bouddhique. Le voyage invite à comprendre et à observer.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Bodhgaya, au temps du Bouddha — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Bodhgaya, au temps du Bouddha — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/buddha-purnima.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cerfs-volants",
+    "route": "/cerfs-volants",
+    "title": "Ahmedabad, le ciel en fête — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "Les cerfs-volants transforment le ciel d’Ahmedabad autour d’Uttarayan. Le regard se porte vers les toits, les ateliers et les gestes de ceux qui préparent la fête.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Ahmedabad",
+      "le ciel en fête — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/cerfs-volants.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/cerfs-volants.html",
+            "name": "Ahmedabad, le ciel en fête — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "Les cerfs-volants transforment le ciel d’Ahmedabad autour d’Uttarayan. Le regard se porte vers les toits, les ateliers et les gestes de ceux qui préparent la fête.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Ahmedabad, le ciel en fête — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Ahmedabad, le ciel en fête — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/cerfs-volants.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "conditions-de-voyage",
+    "route": "/conditions-de-voyage",
+    "title": "Conditions de voyage | Indeora Voyages",
+    "description": "Comprendre les étapes de préparation et de confirmation de votre voyage.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Conditions de voyage"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/conditions-de-voyage.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/conditions-de-voyage.html",
+            "name": "Conditions de voyage | Indeora Voyages",
+            "description": "Comprendre les étapes de préparation et de confirmation de votre voyage.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Conditions de voyage"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Conditions de voyage",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/conditions-de-voyage.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "conseils-pratiques",
+    "route": "/conseils-pratiques",
+    "title": "Guide pratique pour voyager en Inde | Indeora Voyages",
+    "description": "Préparez votre séjour en Inde : déplacements, argent, communication, habitudes et organisation. Des repères pratiques réunis par notre équipe locale.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Guide pratique pour voyager en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/conseils-pratiques.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/conseils-pratiques.html",
+            "name": "Guide pratique pour voyager en Inde | Indeora Voyages",
+            "description": "Préparez votre séjour en Inde : déplacements, argent, communication, habitudes et organisation. Des repères pratiques réunis par notre équipe locale.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Guide pratique pour voyager en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Conseils pratiques",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/conseils-pratiques.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "creer-mon-voyage",
+    "route": "/creer-mon-voyage",
+    "title": "Contact : préparer votre voyage en Inde | Indeora Voyages",
+    "description": "Échangez en français avec Vishnu et Xavier pour préparer votre voyage en Inde. Partagez vos dates, vos envies et vos questions avec notre équipe.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Contact : préparer votre voyage en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/creer-mon-voyage.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/creer-mon-voyage.html",
+            "name": "Contact : préparer votre voyage en Inde | Indeora Voyages",
+            "description": "Échangez en français avec Vishnu et Xavier pour préparer votre voyage en Inde. Partagez vos dates, vos envies et vos questions avec notre équipe.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Contact : préparer votre voyage en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Créer mon voyage",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/creer-mon-voyage.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "desert-festival",
+    "route": "/desert-festival",
+    "title": "Le désert se met à chanter — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "La culture du désert se raconte à travers ses musiques, ses costumes et ses rassemblements. Une occasion de découvrir le Rajasthan sous un autre angle.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Le désert se met à chanter — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/desert-festival.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/desert-festival.html",
+            "name": "Le désert se met à chanter — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "La culture du désert se raconte à travers ses musiques, ses costumes et ses rassemblements. Une occasion de découvrir le Rajasthan sous un autre angle.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Le désert se met à chanter — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le désert se met à chanter — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/desert-festival.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "destinations",
+    "route": "/destinations",
+    "title": "Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange | Indeora Voyages",
+    "description": "Explorez les régions de l’Inde avec Indeora : Rajasthan, Kerala, Tamil Nadu, Ladakh et Gange. Voyages privés sur mesure pour voyageurs francophones.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Destinations en Inde — Rajasthan",
+      "Kerala",
+      "Ladakh et Gange"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html",
+            "name": "Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange | Indeora Voyages",
+            "description": "Explorez les régions de l’Inde avec Indeora : Rajasthan, Kerala, Tamil Nadu, Ladakh et Gange. Voyages privés sur mesure pour voyageurs francophones.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "diwali",
+    "route": "/diwali",
+    "title": "Diwali, une Inde de lumière — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "La fête des lumières se déploie dans les maisons, les rues et les lieux de pratique. Ses traditions varient selon les régions.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Diwali",
+      "une Inde de lumière — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/diwali.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/diwali.html",
+            "name": "Diwali, une Inde de lumière — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "La fête des lumières se déploie dans les maisons, les rues et les lieux de pratique. Ses traditions varient selon les régions.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Diwali, une Inde de lumière — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Diwali, une Inde de lumière — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/diwali.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "durga-puja",
+    "route": "/durga-puja",
+    "title": "Kolkata, l’énergie de Durga Puja — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "Les créations éphémères, les quartiers et la vie collective donnent à Kolkata une atmosphère particulière pendant Durga Puja.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Kolkata",
+      "l’énergie de Durga Puja — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/durga-puja.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/durga-puja.html",
+            "name": "Kolkata, l’énergie de Durga Puja — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "Les créations éphémères, les quartiers et la vie collective donnent à Kolkata une atmosphère particulière pendant Durga Puja.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Kolkata, l’énergie de Durga Puja — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Kolkata, l’énergie de Durga Puja — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/durga-puja.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "esprit-indeora",
+    "route": "/esprit-indeora",
+    "title": "Notre approche du voyage en Inde | L’Esprit Indeora",
+    "description": "Découvrez notre façon de voyager en Inde : prendre le temps, rencontrer les habitants, choisir des étapes cohérentes et rester accompagné en français.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Notre approche du voyage en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/esprit-indeora.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/esprit-indeora.html",
+            "name": "Notre approche du voyage en Inde | L’Esprit Indeora",
+            "description": "Découvrez notre façon de voyager en Inde : prendre le temps, rencontrer les habitants, choisir des étapes cohérentes et rester accompagné en français.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Notre approche du voyage en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "L’Esprit Indeora",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/esprit-indeora.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "experiences",
+    "route": "/experiences",
+    "title": "Expériences en Inde — rencontres, saveurs et nature | Indeora Voyages",
+    "description": "Artisans, cuisine, hôtels de charme, chauffeur privé et safaris : imaginez des expériences en Inde avec une agence locale francophone.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Expériences en Inde — rencontres",
+      "saveurs et nature"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/experiences.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/experiences.html",
+            "name": "Expériences en Inde — rencontres, saveurs et nature | Indeora Voyages",
+            "description": "Artisans, cuisine, hôtels de charme, chauffeur privé et safaris : imaginez des expériences en Inde avec une agence locale francophone.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Expériences en Inde — rencontres, saveurs et nature"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Expériences en Inde — rencontres, saveurs et nature",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/experiences.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "faq",
+    "route": "/faq",
+    "title": "Voyage en Inde : questions fréquentes | Indeora Voyages",
+    "description": "Retrouvez les réponses aux questions sur un voyage en Inde : organisation, accompagnement, hébergements, rythme et préparation avec une agence locale.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage en Inde : questions fréquentes"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/faq.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/faq.html",
+            "name": "Voyage en Inde : questions fréquentes | Indeora Voyages",
+            "description": "Retrouvez les réponses aux questions sur un voyage en Inde : organisation, accompagnement, hébergements, rythme et préparation avec une agence locale.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage en Inde : questions fréquentes"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Questions fréquentes",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/faq.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "gange-bengale",
+    "route": "/gange-bengale",
+    "title": "Du Gange au Bengale — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Suivre un fleuve de récits, de villes et de cultures jusqu’au Bengale.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Du Gange au Bengale — voyage sur mesure en Inde",
+      "voyage Gange",
+      "Varanasi",
+      "Rishikesh"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/gange-bengale.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/gange-bengale.html",
+            "name": "Du Gange au Bengale — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Suivre un fleuve de récits, de villes et de cultures jusqu’au Bengale.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Du Gange au Bengale — voyage sur mesure en Inde, voyage Gange, Varanasi, Rishikesh"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Du Gange au Bengale — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/gange-bengale.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "gange-spiritualite",
+    "route": "/gange-spiritualite",
+    "title": "Voyage Rishikesh · Varanasi · Bengale — circuit privé sur mesure | Indeora Voyages",
+    "description": "Le Gange traverse des paysages et des traditions vivantes. Nous proposons de les découvrir sans transformer les lieux de pratique en spectacles.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage Rishikesh · Varanasi · Bengale — circuit privé sur mesure",
+      "voyage Gange",
+      "Varanasi",
+      "Rishikesh"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/gange-spiritualite.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/gange-spiritualite.html",
+            "name": "Voyage Rishikesh · Varanasi · Bengale — circuit privé sur mesure | Indeora Voyages",
+            "description": "Le Gange traverse des paysages et des traditions vivantes. Nous proposons de les découvrir sans transformer les lieux de pratique en spectacles.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage Rishikesh · Varanasi · Bengale — circuit privé sur mesure, voyage Gange, Varanasi, Rishikesh"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyage Rishikesh · Varanasi · Bengale — circuit privé sur mesure",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/gange-spiritualite.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "hebergements-charme",
+    "route": "/hebergements-charme",
+    "title": "Hôtels de charme en Inde | Indeora Voyages",
+    "description": "Une adresse ne se résume pas à une catégorie. Son atmosphère, son emplacement et la qualité de l’accueil comptent autant que sa décoration.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Hôtels de charme en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/hebergements-charme.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/hebergements-charme.html",
+            "name": "Hôtels de charme en Inde | Indeora Voyages",
+            "description": "Une adresse ne se résume pas à une catégorie. Son atmosphère, son emplacement et la qualité de l’accueil comptent autant que sa décoration.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Hôtels de charme en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Hôtels de charme en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/hebergements-charme.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "himalaya-ladakh",
+    "route": "/himalaya-ladakh",
+    "title": "Voyage Ladakh · Himalaya — circuit privé sur mesure | Indeora Voyages",
+    "description": "Grands espaces et monastères invitent à ralentir. Un voyage d’altitude demande du temps, une préparation individuelle et un programme adapté aux conditions.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage Ladakh · Himalaya — circuit privé sur mesure",
+      "voyage Ladakh",
+      "Himalaya",
+      "Leh"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html",
+            "name": "Voyage Ladakh · Himalaya — circuit privé sur mesure | Indeora Voyages",
+            "description": "Grands espaces et monastères invitent à ralentir. Un voyage d’altitude demande du temps, une préparation individuelle et un programme adapté aux conditions.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage Ladakh · Himalaya — circuit privé sur mesure, voyage Ladakh, Himalaya, Leh"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyage Ladakh · Himalaya — circuit privé sur mesure",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "holi",
+    "route": "/holi",
+    "title": "Holi, le printemps en couleurs — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "La fête des couleurs marque le printemps. Elle se vit différemment d’une ville à l’autre, entre rencontres, musique et célébrations.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Holi",
+      "le printemps en couleurs — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/holi.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/holi.html",
+            "name": "Holi, le printemps en couleurs — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "La fête des couleurs marque le printemps. Elle se vit différemment d’une ville à l’autre, entre rencontres, musique et célébrations.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Holi, le printemps en couleurs — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Holi, le printemps en couleurs — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/holi.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "inde-du-nord",
+    "route": "/inde-du-nord",
+    "title": "Voyage Inde du Nord : Rajasthan et Triangle d’Or | Indeora",
+    "description": "Comparez les parcours en Inde du Nord : palais du Rajasthan, villages, désert et Triangle d’Or. Découvrez les étapes et choisissez votre rythme.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage Inde du Nord : Rajasthan et Triangle d’Or"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inde-du-nord.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inde-du-nord.html",
+            "name": "Voyage Inde du Nord : Rajasthan et Triangle d’Or | Indeora",
+            "description": "Comparez les parcours en Inde du Nord : palais du Rajasthan, villages, désert et Triangle d’Or. Découvrez les étapes et choisissez votre rythme.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage Inde du Nord : Rajasthan et Triangle d’Or"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyage Forteresses, villes peintes et routes du désert. — circuit privé sur mesure",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inde-du-nord.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "inde-du-sud",
+    "route": "/inde-du-sud",
+    "title": "Voyage Tamil Nadu · Kerala · Karnataka — circuit privé sur mesure | Indeora Voyages",
+    "description": "Au Sud, les cultures et les paysages changent d’une étape à l’autre. Temples vivants, maisons de caractère, collines et backwaters invitent à varier les découvertes.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage Tamil Nadu · Kerala · Karnataka — circuit privé sur mesure",
+      "circuit Inde du Sud",
+      "Tamil Nadu",
+      "Kerala"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inde-du-sud.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inde-du-sud.html",
+            "name": "Voyage Tamil Nadu · Kerala · Karnataka — circuit privé sur mesure | Indeora Voyages",
+            "description": "Au Sud, les cultures et les paysages changent d’une étape à l’autre. Temples vivants, maisons de caractère, collines et backwaters invitent à varier les découvertes.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage Tamil Nadu · Kerala · Karnataka — circuit privé sur mesure, circuit Inde du Sud, Tamil Nadu, Kerala"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyage Tamil Nadu · Kerala · Karnataka — circuit privé sur mesure",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inde-du-sud.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "index",
+    "route": "/",
+    "title": "Voyage sur mesure en Inde — agence francophone | Indeora",
+    "description": "Découvrez l’Inde avec une agence locale francophone : itinéraires privés, régions, expériences et conseils pour préparer un voyage à votre rythme.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage sur mesure en Inde — agence francophone"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TravelAgency",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#agency",
+            "name": "Indeora Voyages",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/",
+            "email": "bonjour@indeoravoyages.com",
+            "description": "Découvrez l’Inde avec Indeora Voyages : circuits privés au Rajasthan, Kerala, Ladakh et Gange, chauffeur et guides francophones. Votre voyage sur mesure.",
+            "areaServed": "India"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website",
+            "name": "Indeora Voyages",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/",
+            "inLanguage": "fr",
+            "publisher": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#agency"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/",
+            "name": "Voyage sur mesure en Inde — agence francophone | Indeora",
+            "description": "Découvrez l’Inde avec une agence locale francophone : itinéraires privés, régions, expériences et conseils pour préparer un voyage à votre rythme.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage sur mesure en Inde — agence francophone"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "inspirations",
+    "route": "/inspirations",
+    "title": "Festivals en Inde — inspirations de voyage | Indeora Voyages",
+    "description": "Holi, Diwali, Onam, Pushkar : découvrez les fêtes de l’Inde par saison et imaginez votre voyage sur mesure avec une agence locale francophone.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Festivals en Inde — inspirations de voyage"
+    ],
+    "bodyClass": "journal-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inspirations.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inspirations.html",
+            "name": "Festivals en Inde — inspirations de voyage | Indeora Voyages",
+            "description": "Holi, Diwali, Onam, Pushkar : découvrez les fêtes de l’Inde par saison et imaginez votre voyage sur mesure avec une agence locale francophone.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Festivals en Inde — inspirations de voyage"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Festivals en Inde — inspirations de voyage",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/inspirations.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "karnataka",
+    "route": "/karnataka",
+    "title": "Le Karnataka, terres de royaumes — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Palais, caféiers et paysages de granit : un voyage du Karnataka jusqu’aux rivages de Goa.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Le Karnataka",
+      "terres de royaumes — voyage sur mesure en Inde",
+      "voyage Karnataka",
+      "Mysore",
+      "Hampi"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/karnataka.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/karnataka.html",
+            "name": "Le Karnataka, terres de royaumes — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Palais, caféiers et paysages de granit : un voyage du Karnataka jusqu’aux rivages de Goa.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Le Karnataka, terres de royaumes — voyage sur mesure en Inde, voyage Karnataka, Mysore, Hampi"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le Karnataka, terres de royaumes — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/karnataka.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kerala-bien-etre",
+    "route": "/kerala-bien-etre",
+    "title": "Le Kerala, prendre soin autrement — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Un séjour paisible au Kerala, entre patrimoine, eau et bord de mer.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Le Kerala",
+      "prendre soin autrement — voyage sur mesure en Inde"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/kerala-bien-etre.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/kerala-bien-etre.html",
+            "name": "Le Kerala, prendre soin autrement — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Un séjour paisible au Kerala, entre patrimoine, eau et bord de mer.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Le Kerala, prendre soin autrement — voyage sur mesure en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le Kerala, prendre soin autrement — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/kerala-bien-etre.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ladakh-essentiel",
+    "route": "/ladakh-essentiel",
+    "title": "Le Ladakh, l’essentiel — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Monastères, vallées et horizons minéraux, avec un programme qui laisse sa place à l’acclimatation.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Le Ladakh",
+      "l’essentiel — voyage sur mesure en Inde",
+      "voyage Ladakh",
+      "Himalaya",
+      "Leh"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/ladakh-essentiel.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/ladakh-essentiel.html",
+            "name": "Le Ladakh, l’essentiel — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Monastères, vallées et horizons minéraux, avec un programme qui laisse sa place à l’acclimatation.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Le Ladakh, l’essentiel — voyage sur mesure en Inde, voyage Ladakh, Himalaya, Leh"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le Ladakh, l’essentiel — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/ladakh-essentiel.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ladakh-route",
+    "route": "/ladakh-route",
+    "title": "Vers le Ladakh, par la route — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Vers le Ladakh",
+      "par la route — voyage sur mesure en Inde",
+      "voyage Ladakh",
+      "Himalaya",
+      "Leh"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/ladakh-route.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/ladakh-route.html",
+            "name": "Vers le Ladakh, par la route — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Vers le Ladakh, par la route — voyage sur mesure en Inde, voyage Ladakh, Himalaya, Leh"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Vers le Ladakh, par la route — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/ladakh-route.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "onam",
+    "route": "/onam",
+    "title": "Onam, le Kerala en partage — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "Au Kerala, Onam réunit traditions, décors floraux et repas de fête. Une découverte de la culture locale à travers ses gestes et ses saveurs.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Onam",
+      "le Kerala en partage — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/onam.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/onam.html",
+            "name": "Onam, le Kerala en partage — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "Au Kerala, Onam réunit traditions, décors floraux et repas de fête. Une découverte de la culture locale à travers ses gestes et ses saveurs.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Onam, le Kerala en partage — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Onam, le Kerala en partage — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/onam.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "parfums-du-sud",
+    "route": "/parfums-du-sud",
+    "title": "Circuit Inde du Sud 12 jours : Tamil Nadu et Kerala | Indeora",
+    "description": "Un parcours de 12 jours de Chennai à Kochi : Pondichéry, pays tamoul, Madurai, Thekkady et backwaters. Étapes détaillées et voyage privé à personnaliser.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Circuit Inde du Sud 12 jours : Tamil Nadu et Kerala",
+      "circuit Inde du Sud",
+      "Tamil Nadu",
+      "Kerala"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/parfums-du-sud.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/parfums-du-sud.html",
+            "name": "Circuit Inde du Sud 12 jours : Tamil Nadu et Kerala | Indeora",
+            "description": "Un parcours de 12 jours de Chennai à Kochi : Pondichéry, pays tamoul, Madurai, Thekkady et backwaters. Étapes détaillées et voyage privé à personnaliser.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Circuit Inde du Sud 12 jours : Tamil Nadu et Kerala, circuit Inde du Sud, Tamil Nadu, Kerala"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Les parfums du Sud.",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/parfums-du-sud.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "plan-du-site",
+    "route": "/plan-du-site",
+    "title": "Plan du site Indeora Voyages | Indeora Voyages",
+    "description": "Toutes les destinations, voyages, festivals et informations pratiques pour préparer votre séjour sur mesure en Inde.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Plan du site Indeora Voyages"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/plan-du-site.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/plan-du-site.html",
+            "name": "Plan du site Indeora Voyages | Indeora Voyages",
+            "description": "Toutes les destinations, voyages, festivals et informations pratiques pour préparer votre séjour sur mesure en Inde.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Plan du site Indeora Voyages"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Plan du site Indeora Voyages",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/plan-du-site.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "premier-voyage-inde",
+    "route": "/premier-voyage-inde",
+    "title": "Votre premier voyage en Inde | Indeora Voyages",
+    "description": "Les bons choix pour découvrir l’Inde avec une agence locale francophone.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Votre premier voyage en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/premier-voyage-inde.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/premier-voyage-inde.html",
+            "name": "Votre premier voyage en Inde | Indeora Voyages",
+            "description": "Les bons choix pour découvrir l’Inde avec une agence locale francophone.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Votre premier voyage en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Votre premier voyage en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/premier-voyage-inde.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pushkar",
+    "route": "/pushkar",
+    "title": "Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "La foire et le pèlerinage de Pushkar réunissent plusieurs facettes du Rajasthan. Le voyage demande de distinguer les manifestations et les temps religieux.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Pushkar",
+      "le Rajasthan se rassemble — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/pushkar.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/pushkar.html",
+            "name": "Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "La foire et le pèlerinage de Pushkar réunissent plusieurs facettes du Rajasthan. Le voyage demande de distinguer les manifestations et les temps religieux.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/pushkar.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "quand-partir-inde",
+    "route": "/quand-partir-inde",
+    "title": "Quand partir en Inde ? | Indeora Voyages",
+    "description": "Choisir une saison pour votre circuit en Inde.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Quand partir en Inde ?"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/quand-partir-inde.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/quand-partir-inde.html",
+            "name": "Quand partir en Inde ? | Indeora Voyages",
+            "description": "Choisir une saison pour votre circuit en Inde.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Quand partir en Inde ?"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Quand partir en Inde ?",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/quand-partir-inde.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "rajasthan-rural",
+    "route": "/rajasthan-rural",
+    "title": "Le Rajasthan, à hauteur de village — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Maisons peintes, désert, villages et paysages sauvages : une autre traversée du Rajasthan.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Le Rajasthan",
+      "à hauteur de village — voyage sur mesure en Inde",
+      "circuit Rajasthan",
+      "voyage Rajasthan",
+      "Jaipur",
+      "Udaipur"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rajasthan-rural.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rajasthan-rural.html",
+            "name": "Le Rajasthan, à hauteur de village — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Maisons peintes, désert, villages et paysages sauvages : une autre traversée du Rajasthan.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Le Rajasthan, à hauteur de village — voyage sur mesure en Inde, circuit Rajasthan, voyage Rajasthan, Jaipur, Udaipur"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le Rajasthan, à hauteur de village — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rajasthan-rural.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "rajasthan",
+    "route": "/rajasthan",
+    "title": "Circuit Rajasthan 15 jours : palais et villages | Indeora",
+    "description": "Découvrez un itinéraire de 15 jours au Rajasthan : Delhi, Mandawa, Bikaner, Jodhpur, Udaipur, Jaipur et Agra. Programme détaillé et conseils de voyage.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Circuit Rajasthan 15 jours : palais et villages",
+      "circuit Rajasthan",
+      "voyage Rajasthan",
+      "Jaipur",
+      "Udaipur"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rajasthan.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rajasthan.html",
+            "name": "Circuit Rajasthan 15 jours : palais et villages | Indeora",
+            "description": "Découvrez un itinéraire de 15 jours au Rajasthan : Delhi, Mandawa, Bikaner, Jodhpur, Udaipur, Jaipur et Agra. Programme détaillé et conseils de voyage.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Circuit Rajasthan 15 jours : palais et villages, circuit Rajasthan, voyage Rajasthan, Jaipur, Udaipur"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "De palais en villages.",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rajasthan.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "rencontres-artisans",
+    "route": "/rencontres-artisans",
+    "title": "Rencontres avec les artisans en Inde | Indeora Voyages",
+    "description": "Un tissu imprimé au tampon, une pièce façonnée, un savoir-faire transmis : découvrir l’Inde en regardant ceux qui la créent.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Rencontres avec les artisans en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rencontres-artisans.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rencontres-artisans.html",
+            "name": "Rencontres avec les artisans en Inde | Indeora Voyages",
+            "description": "Un tissu imprimé au tampon, une pièce façonnée, un savoir-faire transmis : découvrir l’Inde en regardant ceux qui la créent.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Rencontres avec les artisans en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Rencontres avec les artisans en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/rencontres-artisans.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "safaris-inde",
+    "route": "/safaris-inde",
+    "title": "Safaris et voyages nature en Inde | Indeora Voyages",
+    "description": "Observer un paysage vivant : les animaux, les oiseaux, la lumière et les traces laissées dans la forêt.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Safaris et voyages nature en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/safaris-inde.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/safaris-inde.html",
+            "name": "Safaris et voyages nature en Inde | Indeora Voyages",
+            "description": "Observer un paysage vivant : les animaux, les oiseaux, la lumière et les traces laissées dans la forêt.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Safaris et voyages nature en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Safaris et voyages nature en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/safaris-inde.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "saveurs-inde",
+    "route": "/saveurs-inde",
+    "title": "Cuisine et découvertes en Inde | Indeora Voyages",
+    "description": "Un marché, une recette et le temps de parler de ce qui se partage à table. La cuisine devient une porte d’entrée dans une région.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Cuisine et découvertes en Inde"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/saveurs-inde.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/saveurs-inde.html",
+            "name": "Cuisine et découvertes en Inde | Indeora Voyages",
+            "description": "Un marché, une recette et le temps de parler de ce qui se partage à table. La cuisine devient une porte d’entrée dans une région.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Cuisine et découvertes en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Cuisine et découvertes en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/saveurs-inde.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "sources-gange",
+    "route": "/sources-gange",
+    "title": "Aux sources du Gange — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Des contreforts de l’Himalaya aux ghats de Varanasi, un voyage pour observer et comprendre.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Aux sources du Gange — voyage sur mesure en Inde",
+      "voyage Gange",
+      "Varanasi",
+      "Rishikesh"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sources-gange.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sources-gange.html",
+            "name": "Aux sources du Gange — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Des contreforts de l’Himalaya aux ghats de Varanasi, un voyage pour observer et comprendre.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Aux sources du Gange — voyage sur mesure en Inde, voyage Gange, Varanasi, Rishikesh"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Aux sources du Gange — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sources-gange.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "sur-les-pas-bouddha",
+    "route": "/sur-les-pas-bouddha",
+    "title": "Sur les pas du Bouddha — voyage sur mesure en Inde | Indeora Voyages",
+    "description": "Une traversée de lieux majeurs de la tradition bouddhique, ouverte à la découverte culturelle.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Sur les pas du Bouddha — voyage sur mesure en Inde"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sur-les-pas-bouddha.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sur-les-pas-bouddha.html",
+            "name": "Sur les pas du Bouddha — voyage sur mesure en Inde | Indeora Voyages",
+            "description": "Une traversée de lieux majeurs de la tradition bouddhique, ouverte à la découverte culturelle.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Sur les pas du Bouddha — voyage sur mesure en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sur les pas du Bouddha — voyage sur mesure en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/sur-les-pas-bouddha.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "triangle-or-tigres",
+    "route": "/triangle-or-tigres",
+    "title": "Triangle d’Or et Ranthambore : circuit Inde 9 jours | Indeora",
+    "description": "Delhi, Agra, Ranthambore, Pachewar et Jaipur en 9 jours : découvrez le parcours, les visites et l’organisation d’un voyage privé entre patrimoine et nature.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Triangle d’Or et Ranthambore : circuit Inde 9 jours"
+    ],
+    "bodyClass": "journey-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/triangle-or-tigres.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/triangle-or-tigres.html",
+            "name": "Triangle d’Or et Ranthambore : circuit Inde 9 jours | Indeora",
+            "description": "Delhi, Agra, Ranthambore, Pachewar et Jaipur en 9 jours : découvrez le parcours, les visites et l’organisation d’un voyage privé entre patrimoine et nature.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Triangle d’Or et Ranthambore : circuit Inde 9 jours"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le Taj Mahal & les tigres.",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/triangle-or-tigres.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "voyage-chauffeur",
+    "route": "/voyage-chauffeur",
+    "title": "Voyage en Inde avec chauffeur privé | Indeora Voyages",
+    "description": "La liberté de s’arrêter, de prendre son temps et de relier les étapes avec un professionnel qui connaît le terrain.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage en Inde avec chauffeur privé"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-chauffeur.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-chauffeur.html",
+            "name": "Voyage en Inde avec chauffeur privé | Indeora Voyages",
+            "description": "La liberté de s’arrêter, de prendre son temps et de relier les étapes avec un professionnel qui connaît le terrain.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage en Inde avec chauffeur privé"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyage en Inde avec chauffeur privé",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-chauffeur.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "voyage-famille-inde",
+    "route": "/voyage-famille-inde",
+    "title": "Voyager en Inde en famille | Indeora Voyages",
+    "description": "Un voyage privé en Inde adapté aux enfants et aux adultes.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyager en Inde en famille"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-famille-inde.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-famille-inde.html",
+            "name": "Voyager en Inde en famille | Indeora Voyages",
+            "description": "Un voyage privé en Inde adapté aux enfants et aux adultes.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyager en Inde en famille"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyager en Inde en famille",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-famille-inde.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "voyage-sur-mesure",
+    "route": "/voyage-sur-mesure",
+    "title": "Voyage sur mesure en Inde — agence locale francophone | Indeora Voyages",
+    "description": "Créez votre voyage privé en Inde avec Indeora : chauffeur, guides francophones, hébergements choisis et itinéraire adapté à vos envies.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Voyage sur mesure en Inde — agence locale francophone"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-sur-mesure.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-sur-mesure.html",
+            "name": "Voyage sur mesure en Inde — agence locale francophone | Indeora Voyages",
+            "description": "Créez votre voyage privé en Inde avec Indeora : chauffeur, guides francophones, hébergements choisis et itinéraire adapté à vos envies.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Voyage sur mesure en Inde — agence locale francophone"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Voyage sur mesure en Inde — agence locale francophone",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyage-sur-mesure.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "voyages",
+    "route": "/voyages",
+    "title": "Itinéraires en Inde : circuits privés sur mesure | Indeora",
+    "description": "Comparez nos idées de circuits en Inde : Rajasthan, Kerala, Tamil Nadu, Karnataka, Ladakh et Gange. Programmes détaillés, durées et expériences.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Itinéraires en Inde : circuits privés sur mesure"
+    ],
+    "bodyClass": "general-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyages.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyages.html",
+            "name": "Itinéraires en Inde : circuits privés sur mesure | Indeora",
+            "description": "Comparez nos idées de circuits en Inde : Rajasthan, Kerala, Tamil Nadu, Karnataka, Ladakh et Gange. Programmes détaillés, durées et expériences.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Itinéraires en Inde : circuits privés sur mesure"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Nos voyages",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/voyages.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "yoga-ayurveda",
+    "route": "/yoga-ayurveda",
+    "title": "Yoga et Ayurveda en Inde : préparer votre séjour | Indeora",
+    "description": "Découvrez nos idées de séjours autour du yoga et de l’Ayurveda en Inde. Lieux, rythmes et accompagnement pour construire un voyage adapté à vos envies.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Yoga et Ayurveda en Inde : préparer votre séjour"
+    ],
+    "bodyClass": "yoga-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/yoga-ayurveda.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/yoga-ayurveda.html",
+            "name": "Yoga et Ayurveda en Inde : préparer votre séjour | Indeora",
+            "description": "Découvrez nos idées de séjours autour du yoga et de l’Ayurveda en Inde. Lieux, rythmes et accompagnement pour construire un voyage adapté à vos envies.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Yoga et Ayurveda en Inde : préparer votre séjour"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Yoga & Ayurveda",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/yoga-ayurveda.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "yoga-day",
+    "route": "/yoga-day",
+    "title": "Le yoga au bord du Gange — voyage autour des festivals en Inde | Indeora Voyages",
+    "description": "Un temps pour découvrir la pratique du yoga dans son contexte indien, au-delà d’une simple séance.",
+    "keywords": [
+      "Indeora Voyages",
+      "voyage en Inde",
+      "Le yoga au bord du Gange — voyage autour des festivals en Inde"
+    ],
+    "bodyClass": "festival-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/yoga-day.html#page",
+            "url": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/yoga-day.html",
+            "name": "Le yoga au bord du Gange — voyage autour des festivals en Inde | Indeora Voyages",
+            "description": "Un temps pour découvrir la pratique du yoga dans son contexte indien, au-delà d’une simple séance.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website"
+            },
+            "keywords": "Indeora Voyages, voyage en Inde, Le yoga au bord du Gange — voyage autour des festivals en Inde"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Le yoga au bord du Gange — voyage autour des festivals en Inde",
+                "item": "https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/yoga-day.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cookies",
+    "route": "/cookies",
+    "title": "Cookies et préférences | Indeora Voyages",
+    "description": "Comprendre et gérer vos préférences cookies sur le site Indeora Voyages.",
+    "keywords": [
+      "Indeora Voyages",
+      "Cookies et préférences"
+    ],
+    "bodyClass": "agency-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Cookies et préférences",
+        "url": "https://indeoravoyages.com/cookies"
+      }
+    ]
+  },
+  {
+    "key": "mentions-legales-cgu",
+    "route": "/mentions-legales-cgu",
+    "title": "Mentions légales & CGU | Indeora Voyages",
+    "description": "Informations légales, immatriculation et utilisation du site Indeora Voyages.",
+    "keywords": [
+      "Indeora Voyages",
+      "Mentions légales & CGU"
+    ],
+    "bodyClass": "agency-page",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Mentions légales & CGU",
+        "url": "https://indeoravoyages.com/mentions-legales-cgu"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+/* Payment section only. No existing page selectors are modified. */
+.indeora-payment{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:7%;align-items:start;background:#fff;color:#4b4e4d;border-top:1px solid #dedede}
+.indeora-payment-copy,.indeora-payment-form{min-width:0}
+.indeora-payment-copy>.eyebrow,.indeora-payment-heading .eyebrow{color:#92784e}
+.indeora-payment-copy h2{font-size:clamp(32px,3.2vw,46px);line-height:1.18;color:#202222;margin-bottom:24px}
+.indeora-payment-copy p:not(.eyebrow){font-size:17px;line-height:1.85;margin-bottom:20px}
+.indeora-payment-copy .text-link{font-size:13px;line-height:1.8}
+.indeora-payment-form{padding:32px;border:1px solid #dedede;background:#fff}
+.indeora-payment-heading{display:flex;gap:18px;align-items:center;margin-bottom:25px}
+.indeora-payment-heading .eyebrow{margin:0 0 5px;font-size:12px}
+.indeora-payment-heading h3{color:#202222;font-size:30px;margin:0}
+.indeora-payment-euro{font:42px/1 'Playfair Display',serif;color:#92784e}
+.indeora-payment-form label{display:block;font-size:15px;line-height:1.7;color:#303637;margin-bottom:18px}
+.indeora-payment-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.indeora-payment-form input:not([type=checkbox]),.indeora-payment-form select{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:48px;margin-top:7px;padding:12px 13px;font:16px/1.4 'DM Sans',sans-serif;color:#202222;background:#fff;border:1px solid #dedede;border-radius:0}
+.indeora-payment-form input:focus-visible,.indeora-payment-form select:focus-visible,.indeora-payment-form button:focus-visible{outline:2px solid #92784e;outline-offset:3px}
+.indeora-payment-amount{position:relative}
+.indeora-payment-amount input{padding-right:56px!important}
+.indeora-payment-amount>span{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:13px;color:#92784e;pointer-events:none}
+.indeora-payment-help{font-size:14px;line-height:1.7;margin:0 0 22px;color:#4b4e4d}
+.indeora-payment-form .indeora-payment-consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin-bottom:24px}
+.indeora-payment-consent input{flex:0 0 18px;width:18px;height:18px;margin:4px 0 0;accent-color:#92784e}
+.indeora-payment-consent a{text-decoration:underline;text-underline-offset:3px}
+.indeora-payment-form .button{width:100%;min-height:48px;background:#c7ac78;color:#171919}
+.indeora-payment-form .button:disabled{opacity:.65;cursor:not-allowed}
+.indeora-payment-status{font-size:14px;line-height:1.75;color:#4b4e4d;margin:18px 0 0}
+.indeora-payment-provider{font-size:13px;line-height:1.6;color:#4b4e4d;padding-top:16px;margin:18px 0 0;border-top:1px solid #dedede}
+@media(max-width:850px){.indeora-payment{grid-template-columns:1fr;gap:30px}.indeora-payment-copy h2{max-width:650px}.indeora-payment-form{max-width:760px;width:100%;box-sizing:border-box}}
+@media(max-width:600px){.indeora-payment-form{padding:22px 18px}.indeora-payment-row{grid-template-columns:1fr;gap:0}.indeora-payment-copy p:not(.eyebrow){font-size:16px}.indeora-payment-heading h3{font-size:27px}}
