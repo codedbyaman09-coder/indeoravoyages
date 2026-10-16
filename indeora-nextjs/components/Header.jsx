@@ -10,6 +10,9 @@ async function fetchNavbarData() {
     }
     return await res.json();
   } catch (error) {
+    if (error.digest === 'DYNAMIC_SERVER_USAGE') {
+      throw error;
+    }
     console.error("Error fetching navbar via API:", error);
     return null;
   }

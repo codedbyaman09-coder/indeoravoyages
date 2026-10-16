@@ -1,0 +1,3042 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+
+const DEFAULT_HERO = {
+  eyebrow: "RAJASTHAN · CULTURE & RENCONTRES",
+  title: "De palais\nen villages.",
+  desc: "Quinze jours pour relier les grandes villes du Rajasthan à des étapes plus intimes.",
+  image: "/jaipur-opt-1600.webp",
+  imageAlt: "Le Hawa Mahal à Jaipur, au Rajasthan"
+};
+
+const DEFAULT_POSTAGE = {
+  eyebrow: "VOYAGER AUTREMENT",
+  title: "L’Inde commence là où les itinéraires s’arrêtent.",
+  desc: "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."
+};
+
+const DEFAULT_FACTS = {
+  dureeLabel: "DURÉE SUGGÉRÉE",
+  dureeValue: "15 jours / 14 nuits",
+  faconLabel: "LA FAÇON DE VOYAGER",
+  faconValue: "Privé · Sur mesure",
+  equipeLabel: "VOTRE ÉQUIPE",
+  equipeValue: "Accompagnement francophone"
+};
+
+const DEFAULT_CHAPTERS = {
+  link1: "L’essentiel",
+  link2: "Le parcours détaillé",
+  link3: "Votre confort",
+  link4: "D’autres idées de voyage",
+  link5: "Personnaliser ce voyage"
+};
+
+const DEFAULT_HIGHLIGHTS = {
+  eyebrow: "LES MOMENTS DU VOYAGE",
+  title: "Ce qui donne son caractère au parcours.",
+  item1Number: "01",
+  item1Text: "Les havelis du Shekhawati",
+  item2Number: "02",
+  item2Text: "Les lacs et les ruelles d’Udaipur",
+  item3Number: "03",
+  item3Text: "L’architecture de Jaipur et le Taj Mahal"
+};
+
+const DEFAULT_FIL_VOYAGE = {
+  title: "Le fil du voyage.",
+  route: "Delhi · Mandawa · Bikaner · Bikaner ou environs · Jodhpur · Ranakpur · Udaipur · Jaipur · Agra",
+  desc: "Le programme ci-dessous est une proposition à personnaliser. Les horaires, les prestations et les visites seront précisés avant confirmation."
+};
+
+const DEFAULT_RYTHME = {
+  eyebrow: "LE RYTHME DE CE PARCOURS",
+  title: "Les palais, les villes et les villages",
+  desc1: "Privilégier les visites aux heures les plus agréables et équilibrer les étapes culturelles avec des pauses. Le Rajasthan se découvre aussi entre deux monuments.",
+  desc2: "Le programme est un point de départ. Nous précisons les nuits, les moyens de transport et les journées accompagnées dans votre proposition, puis ajustons le parcours à vos dates et à votre façon de voyager."
+};
+
+const DEFAULT_ADVICE = {
+  eyebrow: "POUR PRÉPARER CE PARCOURS",
+  desc: "Une durée est un repère : regardez les étapes, les journées de route et les temps libres avant de choisir. Les prestations et les hébergements seront précisés dans votre proposition.",
+  link1Text: "Choisir la saison",
+  link1Url: "/quand-partir-inde",
+  link2Text: "Comprendre l’accompagnement",
+  link2Url: "/voyage-chauffeur",
+  link3Text: "Préparer le départ",
+  link3Url: "/conseils-pratiques"
+};
+
+const DEFAULT_PROGRAMME = {
+  eyebrow: "VOTRE VOYAGE, JOUR APRÈS JOUR",
+  title: "Le programme, jour par jour.",
+  ctaText: "PERSONNALISER CE PARCOURS",
+  ctaLink: "/creer-mon-voyage",
+  days: [
+    { dayNumber: "01", title: "Arrivée à Delhi", desc: "Accueil à l’aéroport, transfert et installation. Une première promenade peut être prévue selon l’heure d’arrivée.", night: "Nuit : Delhi" },
+    { dayNumber: "02", title: "Les visages de Delhi", desc: "Découvrez Old Delhi et les grands monuments de la capitale, avec des pauses pour prendre vos premiers repères.", night: "Nuit : Delhi" },
+    { dayNumber: "03", title: "Delhi  Mandawa", desc: "Route vers le Shekhawati et découverte des anciennes demeures marchandes de Mandawa, de leurs fresques et de leurs cours.", night: "Nuit : Mandawa" },
+    { dayNumber: "04", title: "Mandawa  Bikaner", desc: "Rejoignez Bikaner. Une première découverte de la vieille ville laisse place à la vie locale et aux marchés.", night: "Nuit : Bikaner" },
+    { dayNumber: "05", title: "Bikaner et ses environs", desc: "Visite du fort Junagarh puis découverte des paysages et villages des environs. Une soirée dans le désert peut être ajoutée.", night: "Nuit : Bikaner ou environs" },
+    { dayNumber: "06", title: "Bikaner  Jodhpur", desc: "Route vers Jodhpur. Installation et premières impressions de la ville bleue, au rythme de votre arrivée.", night: "Nuit : Jodhpur" },
+    { dayNumber: "07", title: "Jodhpur", desc: "Découvrez Mehrangarh et les ruelles de la vieille ville. Une rencontre dans les environs peut compléter la journée.", night: "Nuit : Jodhpur" },
+    { dayNumber: "08", title: "Jodhpur  Ranakpur", desc: "Traversez les paysages des Aravalli et découvrez le temple jaïn de Ranakpur selon ses horaires d’accès.", night: "Nuit : Ranakpur" },
+    { dayNumber: "09", title: "Ranakpur  Udaipur", desc: "Route vers Udaipur, installation puis promenade dans les rues qui bordent le lac Pichola.", night: "Nuit : Udaipur" },
+    { dayNumber: "10", title: "Udaipur", desc: "City Palace, ateliers et temps libre. Une balade sur le lac peut être organisée lorsque les conditions le permettent.", night: "Nuit : Udaipur" },
+    { dayNumber: "11", title: "Udaipur  Jaipur", desc: "Journée de route avec des pauses adaptées. Installation à Jaipur et soirée libre.", night: "Nuit : Jaipur" },
+    { dayNumber: "12", title: "Jaipur", desc: "Fort d’Amber, palais, bazars et façade du Hawa Mahal. Découvrez un savoir-faire local selon vos envies.", night: "Nuit : Jaipur" },
+    { dayNumber: "13", title: "Jaipur  Agra", desc: "Route vers Agra. Une visite de Fatehpur Sikri peut être intégrée selon le rythme choisi.", night: "Nuit : Agra" },
+    { dayNumber: "14", title: "Le Taj Mahal  Delhi", desc: "Découvrez le Taj Mahal, hors vendredi, puis retour vers Delhi. Dernière soirée dans la capitale.", night: "Nuit : Delhi" },
+    { dayNumber: "15", title: "Départ de Delhi", desc: "Transfert vers l’aéroport en fonction de vos horaires.", night: "Fin du voyage" }
+  ]
+};
+
+const DEFAULT_ORGANISATION = {
+  title: "Hébergements, visites et organisation.",
+  desc1: "Hôtels de caractère, véhicule privé, guides et activités : nous composons la formule selon vos goûts et votre budget. Les repas, les entrées et les prestations incluses seront détaillés dans le devis.",
+  desc2: "Les journées peuvent être allégées, prolongées ou réorganisées. Nous tenons compte des contraintes de visite et des temps de trajet avant de finaliser le parcours."
+};
+
+const DEFAULT_LOGISTICS = {
+  card1Eyebrow: "HÉBERGEMENTS",
+  card1Title: "Des adresses à votre image.",
+  card1Desc: "Le niveau de confort, le style et l’emplacement sont choisis avec vous. Les établissements retenus figurent dans votre proposition, sous réserve de disponibilité jusqu’à confirmation.",
+  card2Eyebrow: "ACCOMPAGNEMENT",
+  card2Title: "La bonne présence.",
+  card2Desc: "Chauffeur privé, guides pour les visites choisies et échanges en français avec notre équipe. Chaque rôle, la langue et les étapes accompagnées sont précisés au devis.",
+  card3Eyebrow: "BUDGET & PRESTATIONS",
+  card3Title: "Une proposition détaillée.",
+  card3Desc: "Le prix dépend de vos dates, du nombre de voyageurs et des prestations. Transports, repas, entrées et éventuels vols inclus sont identifiés avant validation."
+};
+
+const DEFAULT_FAQ = {
+  eyebrow: "AVANT DE CHOISIR",
+  title: "Questions pour préparer ce voyage.",
+  bottomLinkText: "Toutes les questions fréquentes →",
+  bottomLinkUrl: "/faq",
+  items: [
+    {
+      question: "Peut-on modifier les étapes et la durée ?",
+      answer: "Oui. Vous pouvez ajouter une nuit, réduire les étapes ou prévoir davantage de temps libre. Nous vérifions la cohérence des distances et des liaisons avant de vous proposer le nouveau parcours."
+    },
+    {
+      question: "Comment choisir nos hébergements ?",
+      answer: "Nous parlons du style, du confort et de l’emplacement que vous recherchez. Les noms des établissements et les catégories de chambres retenues figurent dans la proposition, avec leurs disponibilités au moment de la réservation."
+    },
+    {
+      question: "Comment connaître le prix et les prestations ?",
+      answer: "Partagez vos dates, le nombre de voyageurs et vos préférences. Votre devis détaille les transports, les visites, les accompagnements et les repas inclus, ainsi que les prestations à prévoir séparément."
+    }
+  ]
+};
+
+const DEFAULT_RELATED_JOURNEYS = {
+  eyebrow: "PROLONGER L’INSPIRATION",
+  title: "D’autres itinéraires à découvrir.",
+  allLinkText: "Toute notre collection →",
+  allLinkUrl: "/voyages",
+  journeys: [
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "Le Rajasthan, à hauteur de village",
+      desc: "Maisons peintes, désert, villages et paysages sauvages : une autre traversée du Rajasthan.",
+      image: "/jaipur-opt-960.webp",
+      link: "/rajasthan-rural",
+      linkText: "Découvrir le parcours →"
+    },
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "Le Taj Mahal & les tigres.",
+      desc: "Neuf jours entre patrimoine moghol, jungle et villages du Rajasthan.",
+      image: "/taj-opt-960.webp",
+      link: "/triangle-or-tigres",
+      linkText: "Découvrir le parcours →"
+    },
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "Les parfums du Sud.",
+      desc: "Douze jours du pays tamoul aux backwaters, avec le temps de vivre chaque étape.",
+      image: "/south-reference-opt-942.webp",
+      link: "/parfums-du-sud",
+      linkText: "Découvrir le parcours →"
+    }
+  ]
+};
+
+const DEFAULT_CTA = {
+  eyebrow: "IMAGINONS LA SUITE ENSEMBLE",
+  title: "Ce voyage peut devenir le vôtre.",
+  desc: "Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.",
+  buttonText: "PARLONS DE VOTRE VOYAGE",
+  buttonLink: "/creer-mon-voyage"
+};
+
+const DEFAULT_WHY_INDEORA = {
+  eyebrow: "L’ATTENTION INDEORA",
+  title: "Pourquoi voyager ",
+  titleHighlight: "avec Indeora ?",
+  linkText: "Rencontrer notre équipe →",
+  linkUrl: "/a-propos",
+  features: [
+    {
+      title: "Experts locaux",
+      desc: "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.",
+      illustrationClass: "why-illustration-1",
+      icon: "/why-icon-local.svg"
+    },
+    {
+      title: "Voyages sur mesure",
+      desc: "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme.",
+      illustrationClass: "why-illustration-2",
+      icon: "/why-icon-tailored.svg"
+    },
+    {
+      title: "Guides privés",
+      desc: "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.",
+      illustrationClass: "why-illustration-3",
+      icon: "/why-icon-guides.svg"
+    },
+    {
+      title: "Assistance voyage 24h/24 et 7j/7",
+      desc: "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci.",
+      illustrationClass: "why-illustration-4",
+      icon: "/why-icon-assistance.svg"
+    }
+  ]
+};
+
+export default function RajasthanAdminPage() {
+  const [heroData, setHeroData] = useState(DEFAULT_HERO);
+  const [postageData, setPostageData] = useState(DEFAULT_POSTAGE);
+  const [factsData, setFactsData] = useState(DEFAULT_FACTS);
+  const [chaptersData, setChaptersData] = useState(DEFAULT_CHAPTERS);
+  const [highlightsData, setHighlightsData] = useState(DEFAULT_HIGHLIGHTS);
+  const [filVoyageData, setFilVoyageData] = useState(DEFAULT_FIL_VOYAGE);
+  const [rythmeData, setRythmeData] = useState(DEFAULT_RYTHME);
+  const [adviceData, setAdviceData] = useState(DEFAULT_ADVICE);
+  const [programmeData, setProgrammeData] = useState(DEFAULT_PROGRAMME);
+  const [organisationData, setOrganisationData] = useState(DEFAULT_ORGANISATION);
+  const [logisticsData, setLogisticsData] = useState(DEFAULT_LOGISTICS);
+  const [faqData, setFaqData] = useState(DEFAULT_FAQ);
+  const [relatedJourneysData, setRelatedJourneysData] = useState(DEFAULT_RELATED_JOURNEYS);
+  const [ctaData, setCtaData] = useState(DEFAULT_CTA);
+  const [whyIndeoraData, setWhyIndeoraData] = useState(DEFAULT_WHY_INDEORA);
+  const [loading, setLoading] = useState(true);
+  const [savingHero, setSavingHero] = useState(false);
+  const [savingPostage, setSavingPostage] = useState(false);
+  const [savingFacts, setSavingFacts] = useState(false);
+  const [savingChapters, setSavingChapters] = useState(false);
+  const [savingHighlights, setSavingHighlights] = useState(false);
+  const [savingFilVoyage, setSavingFilVoyage] = useState(false);
+  const [savingRythme, setSavingRythme] = useState(false);
+  const [savingAdvice, setSavingAdvice] = useState(false);
+  const [savingProgramme, setSavingProgramme] = useState(false);
+  const [savingOrganisation, setSavingOrganisation] = useState(false);
+  const [savingLogistics, setSavingLogistics] = useState(false);
+  const [savingFaq, setSavingFaq] = useState(false);
+  const [savingRelatedJourneys, setSavingRelatedJourneys] = useState(false);
+  const [savingCta, setSavingCta] = useState(false);
+  const [savingWhyIndeora, setSavingWhyIndeora] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+
+  useEffect(() => {
+    Promise.all([
+      fetch('/api/admin/rajasthan/hero').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/postage').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/facts').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/chapters').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/highlights').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/fil-voyage').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/rythme').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/reading-advice').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/programme').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/organisation').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/logistics').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/faq').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/related-journeys').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/cta').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/why-indeora').then((res) => res.json()).catch(() => null)
+    ])
+      .then(([heroRes, postageRes, factsRes, chaptersRes, highlightsRes, filRes, rythmeRes, adviceRes, progRes, orgRes, logRes, faqRes, relRes, ctaRes, whyRes]) => {
+        if (heroRes?.success && heroRes.data) {
+          setHeroData({ ...DEFAULT_HERO, ...heroRes.data });
+        }
+        if (postageRes?.success && postageRes.data) {
+          setPostageData({ ...DEFAULT_POSTAGE, ...postageRes.data });
+        }
+        if (factsRes?.success && factsRes.data) {
+          setFactsData({ ...DEFAULT_FACTS, ...factsRes.data });
+        }
+        if (chaptersRes?.success && chaptersRes.data) {
+          setChaptersData({ ...DEFAULT_CHAPTERS, ...chaptersRes.data });
+        }
+        if (highlightsRes?.success && highlightsRes.data) {
+          setHighlightsData({ ...DEFAULT_HIGHLIGHTS, ...highlightsRes.data });
+        }
+        if (filRes?.success && filRes.data) {
+          setFilVoyageData({ ...DEFAULT_FIL_VOYAGE, ...filRes.data });
+        }
+        if (rythmeRes?.success && rythmeRes.data) {
+          setRythmeData({ ...DEFAULT_RYTHME, ...rythmeRes.data });
+        }
+        if (adviceRes?.success && adviceRes.data) {
+          setAdviceData({ ...DEFAULT_ADVICE, ...adviceRes.data });
+        }
+        if (progRes?.success && progRes.data) {
+          setProgrammeData({ ...DEFAULT_PROGRAMME, ...progRes.data });
+        }
+        if (orgRes?.success && orgRes.data) {
+          setOrganisationData({ ...DEFAULT_ORGANISATION, ...orgRes.data });
+        }
+        if (logRes?.success && logRes.data) {
+          setLogisticsData({ ...DEFAULT_LOGISTICS, ...logRes.data });
+        }
+        if (faqRes?.success && faqRes.data) {
+          setFaqData({ ...DEFAULT_FAQ, ...faqRes.data });
+        }
+        if (relRes?.success && relRes.data) {
+          setRelatedJourneysData({ ...DEFAULT_RELATED_JOURNEYS, ...relRes.data });
+        }
+        if (ctaRes?.success && ctaRes.data) {
+          setCtaData({ ...DEFAULT_CTA, ...ctaRes.data });
+        }
+        if (whyRes?.success && whyRes.data) {
+          setWhyIndeoraData({ ...DEFAULT_WHY_INDEORA, ...whyRes.data });
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error('Failed to load rajasthan data:', err);
+        setLoading(false);
+      });
+  }, []);
+
+  const handleHeroSubmit = async (e) => {
+    e.preventDefault();
+    setSavingHero(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/hero', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(heroData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingHero(false);
+    }
+  };
+
+  const handlePostageSubmit = async (e) => {
+    e.preventDefault();
+    setSavingPostage(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/postage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(postageData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingPostage(false);
+    }
+  };
+
+  const handlePostageReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les valeurs par défaut de la signature ?')) return;
+    setPostageData(DEFAULT_POSTAGE);
+    setSavingPostage(true);
+    try {
+      await fetch('/api/admin/rajasthan/postage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_POSTAGE)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingPostage(false);
+    }
+  };
+
+  const handleFactsSubmit = async (e) => {
+    e.preventDefault();
+    setSavingFacts(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/facts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(factsData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingFacts(false);
+    }
+  };
+
+  const handleFactsReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les repères du voyage ?')) return;
+    setFactsData(DEFAULT_FACTS);
+    setSavingFacts(true);
+    try {
+      await fetch('/api/admin/rajasthan/facts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_FACTS)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingFacts(false);
+    }
+  };
+
+  const handleChaptersSubmit = async (e) => {
+    e.preventDefault();
+    setSavingChapters(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/chapters', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(chaptersData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingChapters(false);
+    }
+  };
+
+  const handleChaptersReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser le sommaire du voyage ?')) return;
+    setChaptersData(DEFAULT_CHAPTERS);
+    setSavingChapters(true);
+    try {
+      await fetch('/api/admin/rajasthan/chapters', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_CHAPTERS)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingChapters(false);
+    }
+  };
+
+  const handleHighlightsSubmit = async (e) => {
+    e.preventDefault();
+    setSavingHighlights(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/highlights', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(highlightsData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingHighlights(false);
+    }
+  };
+
+  const handleHighlightsReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les moments du voyage ?')) return;
+    setHighlightsData(DEFAULT_HIGHLIGHTS);
+    setSavingHighlights(true);
+    try {
+      await fetch('/api/admin/rajasthan/highlights', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_HIGHLIGHTS)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingHighlights(false);
+    }
+  };
+
+  const handleFilVoyageSubmit = async (e) => {
+    e.preventDefault();
+    setSavingFilVoyage(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/fil-voyage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(filVoyageData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingFilVoyage(false);
+    }
+  };
+
+  const handleFilVoyageReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser le fil du voyage ?')) return;
+    setFilVoyageData(DEFAULT_FIL_VOYAGE);
+    setSavingFilVoyage(true);
+    try {
+      await fetch('/api/admin/rajasthan/fil-voyage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_FIL_VOYAGE)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingFilVoyage(false);
+    }
+  };
+
+  const handleRythmeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingRythme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/rythme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(rythmeData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingRythme(false);
+    }
+  };
+
+  const handleRythmeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser le rythme du parcours ?')) return;
+    setRythmeData(DEFAULT_RYTHME);
+    setSavingRythme(true);
+    try {
+      await fetch('/api/admin/rajasthan/rythme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_RYTHME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingRythme(false);
+    }
+  };
+
+  const handleAdviceSubmit = async (e) => {
+    e.preventDefault();
+    setSavingAdvice(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/reading-advice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(adviceData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingAdvice(false);
+    }
+  };
+
+  const handleAdviceReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les conseils de lecture (Pour préparer ce parcours) ?')) return;
+    setAdviceData(DEFAULT_ADVICE);
+    setSavingAdvice(true);
+    try {
+      await fetch('/api/admin/rajasthan/reading-advice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_ADVICE)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingAdvice(false);
+    }
+  };
+
+  const handleProgrammeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingProgramme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/programme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(programmeData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingProgramme(false);
+    }
+  };
+
+  const handleProgrammeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser tout le programme (jour après jour) ?')) return;
+    setProgrammeData(DEFAULT_PROGRAMME);
+    setSavingProgramme(true);
+    try {
+      await fetch('/api/admin/rajasthan/programme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_PROGRAMME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingProgramme(false);
+    }
+  };
+
+  const updateProgrammeDay = (index, field, value) => {
+    const updatedDays = [...(programmeData.days || [])];
+    updatedDays[index] = {
+      ...updatedDays[index],
+      [field]: value
+    };
+    setProgrammeData({ ...programmeData, days: updatedDays });
+  };
+
+  const addProgrammeDay = () => {
+    const currentDays = programmeData.days || [];
+    const nextNum = currentDays.length + 1;
+    const formattedNum = nextNum < 10 ? `0${nextNum}` : `${nextNum}`;
+    const newDay = {
+      dayNumber: formattedNum,
+      title: `Étape ${nextNum}`,
+      desc: "Description de la journée...",
+      night: `Nuit : Étape ${nextNum}`
+    };
+    setProgrammeData({
+      ...programmeData,
+      days: [...currentDays, newDay]
+    });
+  };
+
+  const removeProgrammeDay = (index) => {
+    if (!confirm(`Voulez-vous vraiment supprimer le jour ${index + 1} ?`)) return;
+    const currentDays = programmeData.days || [];
+    const updatedDays = currentDays.filter((_, i) => i !== index);
+    setProgrammeData({
+      ...programmeData,
+      days: updatedDays
+    });
+  };
+
+  const handleOrganisationSubmit = async (e) => {
+    e.preventDefault();
+    setSavingOrganisation(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/organisation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(organisationData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingOrganisation(false);
+    }
+  };
+
+  const handleOrganisationReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser la section Hébergements, visites et organisation ?')) return;
+    setOrganisationData(DEFAULT_ORGANISATION);
+    setSavingOrganisation(true);
+    try {
+      await fetch('/api/admin/rajasthan/organisation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_ORGANISATION)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingOrganisation(false);
+    }
+  };
+
+  const handleLogisticsSubmit = async (e) => {
+    e.preventDefault();
+    setSavingLogistics(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/logistics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(logisticsData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingLogistics(false);
+    }
+  };
+
+  const handleLogisticsReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les 3 blocs logistiques (Hébergements, Accompagnement, Budget) ?')) return;
+    setLogisticsData(DEFAULT_LOGISTICS);
+    setSavingLogistics(true);
+    try {
+      await fetch('/api/admin/rajasthan/logistics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_LOGISTICS)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingLogistics(false);
+    }
+  };
+
+  const handleFaqSubmit = async (e) => {
+    e.preventDefault();
+    setSavingFaq(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/faq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(faqData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingFaq(false);
+    }
+  };
+
+  const handleFaqReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser la section Questions Fréquentes (FAQ) ?')) return;
+    setFaqData(DEFAULT_FAQ);
+    setSavingFaq(true);
+    try {
+      await fetch('/api/admin/rajasthan/faq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_FAQ)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingFaq(false);
+    }
+  };
+
+  const updateFaqItem = (index, field, value) => {
+    const updatedItems = [...(faqData.items || [])];
+    updatedItems[index] = {
+      ...updatedItems[index],
+      [field]: value
+    };
+    setFaqData({ ...faqData, items: updatedItems });
+  };
+
+  const addFaqItem = () => {
+    const currentItems = faqData.items || [];
+    const newItem = {
+      question: "Nouvelle question ?",
+      answer: "Réponse détaillée à la question..."
+    };
+    setFaqData({
+      ...faqData,
+      items: [...currentItems, newItem]
+    });
+  };
+
+  const removeFaqItem = (index) => {
+    if (!confirm(`Voulez-vous vraiment supprimer la question ${index + 1} ?`)) return;
+    const currentItems = faqData.items || [];
+    const updatedItems = currentItems.filter((_, i) => i !== index);
+    setFaqData({
+      ...faqData,
+      items: updatedItems
+    });
+  };
+
+  const handleRelatedJourneysSubmit = async (e) => {
+    e.preventDefault();
+    setSavingRelatedJourneys(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/related-journeys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(relatedJourneysData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingRelatedJourneys(false);
+    }
+  };
+
+  const handleRelatedJourneysReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser la section D’autres itinéraires à découvrir ?')) return;
+    setRelatedJourneysData(DEFAULT_RELATED_JOURNEYS);
+    setSavingRelatedJourneys(true);
+    try {
+      await fetch('/api/admin/rajasthan/related-journeys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_RELATED_JOURNEYS)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingRelatedJourneys(false);
+    }
+  };
+
+  const updateRelatedJourneyCard = (index, field, value) => {
+    const updatedJourneys = [...(relatedJourneysData.journeys || [])];
+    updatedJourneys[index] = {
+      ...updatedJourneys[index],
+      [field]: value
+    };
+    setRelatedJourneysData({ ...relatedJourneysData, journeys: updatedJourneys });
+  };
+
+  const addRelatedJourneyCard = () => {
+    const currentJourneys = relatedJourneysData.journeys || [];
+    const newCard = {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "Nouvel itinéraire",
+      desc: "Description brève de ce parcours inspirant...",
+      image: "/jaipur-opt-960.webp",
+      link: "/voyages",
+      linkText: "Découvrir le parcours →"
+    };
+    setRelatedJourneysData({
+      ...relatedJourneysData,
+      journeys: [...currentJourneys, newCard]
+    });
+  };
+
+  const removeRelatedJourneyCard = (index) => {
+    if (!confirm(`Voulez-vous vraiment supprimer l'itinéraire ${index + 1} ?`)) return;
+    const currentJourneys = relatedJourneysData.journeys || [];
+    const updatedJourneys = currentJourneys.filter((_, i) => i !== index);
+    setRelatedJourneysData({
+      ...relatedJourneysData,
+      journeys: updatedJourneys
+    });
+  };
+
+  const handleCtaSubmit = async (e) => {
+    e.preventDefault();
+    setSavingCta(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/cta', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ctaData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingCta(false);
+    }
+  };
+
+  const handleCtaReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser la section Appel à l’action (CTA) ?')) return;
+    setCtaData(DEFAULT_CTA);
+    setSavingCta(true);
+    try {
+      await fetch('/api/admin/rajasthan/cta', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_CTA)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingCta(false);
+    }
+  };
+
+  const handleWhyIndeoraSubmit = async (e) => {
+    e.preventDefault();
+    setSavingWhyIndeora(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/why-indeora', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(whyIndeoraData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingWhyIndeora(false);
+    }
+  };
+
+  const handleWhyIndeoraReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser la section Pourquoi voyager avec Indeora ?')) return;
+    setWhyIndeoraData(DEFAULT_WHY_INDEORA);
+    setSavingWhyIndeora(true);
+    try {
+      await fetch('/api/admin/rajasthan/why-indeora', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_WHY_INDEORA)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingWhyIndeora(false);
+    }
+  };
+
+  const updateWhyIndeoraFeature = (index, field, value) => {
+    const updatedFeatures = [...(whyIndeoraData.features || [])];
+    updatedFeatures[index] = {
+      ...updatedFeatures[index],
+      [field]: value
+    };
+    setWhyIndeoraData({ ...whyIndeoraData, features: updatedFeatures });
+  };
+
+
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setHeroData((prev) => ({ ...prev, image: data.url }));
+      } else {
+        alert('Échec de téléchargement de l’image');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur lors du téléchargement');
+    }
+  };
+
+  const handleReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les valeurs par défaut ?')) return;
+    setHeroData(DEFAULT_HERO);
+    setSavingHero(true);
+    try {
+      await fetch('/api/admin/rajasthan/hero', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_HERO)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingHero(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="p-8 h-full overflow-y-auto w-full flex items-center justify-center min-h-[400px]">
+        <div className="text-gray-500 font-medium">Chargement des données du Rajasthan...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-8 h-full overflow-y-auto w-full">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-200">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Circuit Rajasthan : De palais en villages</h1>
+          <p className="text-sm text-gray-500 mt-1">
+            Gérez le contenu et le visuel de la page publique{' '}
+            <a
+              href="/rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-700 underline font-medium hover:text-emerald-800"
+            >
+              /rajasthan ↗
+            </a>
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/rajasthan"
+            target="_blank"
+            className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-50 transition"
+          >
+            Voir la page en direct ↗
+          </Link>
+          <Link
+            href="/admin/destinations"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-800 transition shadow-sm"
+          >
+            ← Retour à Destinations
+          </Link>
+        </div>
+      </div>
+
+      {saveSuccess && (
+        <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-sm flex items-center gap-2">
+          <span className="font-bold">✓</span> Les modifications ont été enregistrées avec succès et sont actives sur <code>/rajasthan</code> !
+        </div>
+      )}
+
+      {/* Hero Section Form */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">1. Hero Section (Haut de page)</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez le titre, surtitre, texte et l’image principale du circuit.</p>
+        </div>
+
+        <form onSubmit={handleHeroSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Eyebrow (Surtitre)
+              </label>
+              <input
+                type="text"
+                value={heroData.eyebrow}
+                onChange={(e) => setHeroData({ ...heroData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="RAJASTHAN · CULTURE & RENCONTRES"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Title (Titre principal)
+              </label>
+              <input
+                type="text"
+                value={heroData.title}
+                onChange={(e) => setHeroData({ ...heroData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="De palais en villages."
+              />
+              <span className="text-[11px] text-gray-400 mt-1 block">Conseil : sautez une ligne pour mettre la 2ème ligne en italique.</span>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Description (Sous-titre)
+              </label>
+              <textarea
+                value={heroData.desc}
+                onChange={(e) => setHeroData({ ...heroData, desc: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="2"
+                placeholder="Quinze jours pour relier les grandes villes du Rajasthan à des étapes plus intimes."
+              ></textarea>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Image d’arrière-plan (Hero Image)
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none text-sm"
+              />
+              <div className="mt-2 flex items-center gap-3">
+                <input
+                  type="text"
+                  value={heroData.image}
+                  onChange={(e) => setHeroData({ ...heroData, image: e.target.value })}
+                  className="flex-1 px-3 py-1.5 border border-gray-200 rounded text-xs text-gray-600 focus:outline-none"
+                  placeholder="URL de l'image (ex: /jaipur-opt-1600.webp)"
+                />
+              </div>
+              {heroData.image && (
+                <div className="mt-3 relative w-full h-44 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
+                  <img src={heroData.image} alt="Hero Preview" className="w-full h-full object-cover" />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingHero}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingHero ? 'Enregistrement...' : 'Enregistrer le Hero'}
+            </button>
+            <button
+              type="button"
+              disabled={savingHero}
+              onClick={handleReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Postage Section Form (Voyager Autrement) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">2. Notre Signature (Voyager Autrement)</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez le surtitre, titre et texte du bloc signature.</p>
+        </div>
+
+        <form onSubmit={handlePostageSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Eyebrow (Surtitre)
+              </label>
+              <input
+                type="text"
+                value={postageData.eyebrow}
+                onChange={(e) => setPostageData({ ...postageData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="VOYAGER AUTREMENT"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Title (Titre)
+              </label>
+              <input
+                type="text"
+                value={postageData.title}
+                onChange={(e) => setPostageData({ ...postageData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="L’Inde commence là où les itinéraires s’arrêtent."
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Description (Texte)
+              </label>
+              <textarea
+                value={postageData.desc}
+                onChange={(e) => setPostageData({ ...postageData, desc: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."
+              ></textarea>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingPostage}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingPostage ? 'Enregistrement...' : 'Enregistrer la Signature'}
+            </button>
+            <button
+              type="button"
+              disabled={savingPostage}
+              onClick={handlePostageReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Facts Section Form (Durée, Façon de voyager, Équipe) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">3. Repères du Voyage (Facts Strip)</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez les 3 blocs d’informations clés : Durée suggérée, Façon de voyager et Équipe.</p>
+        </div>
+
+        <form onSubmit={handleFactsSubmit} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Fact 1 */}
+            <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-3">
+              <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide block">Bloc 1</span>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Libellé (Label)
+                </label>
+                <input
+                  type="text"
+                  value={factsData.dureeLabel}
+                  onChange={(e) => setFactsData({ ...factsData, dureeLabel: e.target.value })}
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  placeholder="DURÉE SUGGÉRÉE"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Valeur (Valeur)
+                </label>
+                <input
+                  type="text"
+                  value={factsData.dureeValue}
+                  onChange={(e) => setFactsData({ ...factsData, dureeValue: e.target.value })}
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold text-gray-900"
+                  placeholder="15 jours / 14 nuits"
+                />
+              </div>
+            </div>
+
+            {/* Fact 2 */}
+            <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-3">
+              <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide block">Bloc 2</span>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Libellé (Label)
+                </label>
+                <input
+                  type="text"
+                  value={factsData.faconLabel}
+                  onChange={(e) => setFactsData({ ...factsData, faconLabel: e.target.value })}
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  placeholder="LA FAÇON DE VOYAGER"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Valeur (Valeur)
+                </label>
+                <input
+                  type="text"
+                  value={factsData.faconValue}
+                  onChange={(e) => setFactsData({ ...factsData, faconValue: e.target.value })}
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold text-gray-900"
+                  placeholder="Privé · Sur mesure"
+                />
+              </div>
+            </div>
+
+            {/* Fact 3 */}
+            <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-3">
+              <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide block">Bloc 3</span>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Libellé (Label)
+                </label>
+                <input
+                  type="text"
+                  value={factsData.equipeLabel}
+                  onChange={(e) => setFactsData({ ...factsData, equipeLabel: e.target.value })}
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  placeholder="VOTRE ÉQUIPE"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Valeur (Valeur)
+                </label>
+                <input
+                  type="text"
+                  value={factsData.equipeValue}
+                  onChange={(e) => setFactsData({ ...factsData, equipeValue: e.target.value })}
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold text-gray-900"
+                  placeholder="Accompagnement francophone"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingFacts}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingFacts ? 'Enregistrement...' : 'Enregistrer les Repères'}
+            </button>
+            <button
+              type="button"
+              disabled={savingFacts}
+              onClick={handleFactsReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Chapters Section Form (Navigation Sommaire) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">4. Sommaire du Voyage (Navigation Chapitres)</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez les liens d’accès rapide aux différentes parties du circuit.</p>
+        </div>
+
+        <form onSubmit={handleChaptersSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 1 (#moments)
+              </label>
+              <input
+                type="text"
+                value={chaptersData.link1}
+                onChange={(e) => setChaptersData({ ...chaptersData, link1: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="L’essentiel"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 2 (#programme)
+              </label>
+              <input
+                type="text"
+                value={chaptersData.link2}
+                onChange={(e) => setChaptersData({ ...chaptersData, link2: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Le parcours détaillé"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 3 (#organisation)
+              </label>
+              <input
+                type="text"
+                value={chaptersData.link3}
+                onChange={(e) => setChaptersData({ ...chaptersData, link3: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Votre confort"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 4 (#autres-voyages)
+              </label>
+              <input
+                type="text"
+                value={chaptersData.link4}
+                onChange={(e) => setChaptersData({ ...chaptersData, link4: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="D’autres idées de voyage"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 5 (Bouton Action)
+              </label>
+              <input
+                type="text"
+                value={chaptersData.link5}
+                onChange={(e) => setChaptersData({ ...chaptersData, link5: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Personnaliser ce voyage"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingChapters}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingChapters ? 'Enregistrement...' : 'Enregistrer le Sommaire'}
+            </button>
+            <button
+              type="button"
+              disabled={savingChapters}
+              onClick={handleChaptersReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Highlights Section Form (Les Moments du voyage) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">5. Les Moments du Voyage (Points Forts)</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez le surtitre, titre et les 3 moments phares du parcours.</p>
+        </div>
+
+        <form onSubmit={handleHighlightsSubmit} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Eyebrow (Surtitre)
+              </label>
+              <input
+                type="text"
+                value={highlightsData.eyebrow}
+                onChange={(e) => setHighlightsData({ ...highlightsData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="LES MOMENTS DU VOYAGE"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Title (Titre)
+              </label>
+              <input
+                type="text"
+                value={highlightsData.title}
+                onChange={(e) => setHighlightsData({ ...highlightsData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Ce qui donne son caractère au parcours."
+              />
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-gray-100 space-y-4">
+            <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Les 3 Étapes / Moments phares</span>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {/* Item 1 */}
+              <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-2">
+                <span className="text-xs font-bold text-emerald-800 block">Moment 01</span>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase text-gray-600 mb-1">Numéro</label>
+                  <input
+                    type="text"
+                    value={highlightsData.item1Number}
+                    onChange={(e) => setHighlightsData({ ...highlightsData, item1Number: e.target.value })}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-xs"
+                    placeholder="01"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase text-gray-600 mb-1">Titre du moment</label>
+                  <input
+                    type="text"
+                    value={highlightsData.item1Text}
+                    onChange={(e) => setHighlightsData({ ...highlightsData, item1Text: e.target.value })}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-xs font-medium text-gray-900"
+                    placeholder="Les havelis du Shekhawati"
+                  />
+                </div>
+              </div>
+
+              {/* Item 2 */}
+              <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-2">
+                <span className="text-xs font-bold text-emerald-800 block">Moment 02</span>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase text-gray-600 mb-1">Numéro</label>
+                  <input
+                    type="text"
+                    value={highlightsData.item2Number}
+                    onChange={(e) => setHighlightsData({ ...highlightsData, item2Number: e.target.value })}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-xs"
+                    placeholder="02"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase text-gray-600 mb-1">Titre du moment</label>
+                  <input
+                    type="text"
+                    value={highlightsData.item2Text}
+                    onChange={(e) => setHighlightsData({ ...highlightsData, item2Text: e.target.value })}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-xs font-medium text-gray-900"
+                    placeholder="Les lacs et les ruelles d’Udaipur"
+                  />
+                </div>
+              </div>
+
+              {/* Item 3 */}
+              <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-2">
+                <span className="text-xs font-bold text-emerald-800 block">Moment 03</span>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase text-gray-600 mb-1">Numéro</label>
+                  <input
+                    type="text"
+                    value={highlightsData.item3Number}
+                    onChange={(e) => setHighlightsData({ ...highlightsData, item3Number: e.target.value })}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-xs"
+                    placeholder="03"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase text-gray-600 mb-1">Titre du moment</label>
+                  <input
+                    type="text"
+                    value={highlightsData.item3Text}
+                    onChange={(e) => setHighlightsData({ ...highlightsData, item3Text: e.target.value })}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-xs font-medium text-gray-900"
+                    placeholder="L’architecture de Jaipur et le Taj Mahal"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingHighlights}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingHighlights ? 'Enregistrement...' : 'Enregistrer les Moments'}
+            </button>
+            <button
+              type="button"
+              disabled={savingHighlights}
+              onClick={handleHighlightsReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Fil du Voyage Section Form */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">6. Le Fil du Voyage (Itinéraire Global)</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez le titre, la liste des étapes principales et le descriptif introductif.</p>
+        </div>
+
+        <form onSubmit={handleFilVoyageSubmit} className="space-y-5">
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Title (Titre)
+              </label>
+              <input
+                type="text"
+                value={filVoyageData.title}
+                onChange={(e) => setFilVoyageData({ ...filVoyageData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Le fil du voyage."
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Route (Étapes du circuit)
+              </label>
+              <input
+                type="text"
+                value={filVoyageData.route}
+                onChange={(e) => setFilVoyageData({ ...filVoyageData, route: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium text-gray-900"
+                placeholder="Delhi · Mandawa · Bikaner · Bikaner ou environs · Jodhpur · Ranakpur · Udaipur · Jaipur · Agra"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Description (Texte informatif)
+              </label>
+              <textarea
+                value={filVoyageData.desc}
+                onChange={(e) => setFilVoyageData({ ...filVoyageData, desc: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Le programme ci-dessous est une proposition à personnaliser. Les horaires, les prestations et les visites seront précisés avant confirmation."
+              ></textarea>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingFilVoyage}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingFilVoyage ? 'Enregistrement...' : 'Enregistrer le Fil du Voyage'}
+            </button>
+            <button
+              type="button"
+              disabled={savingFilVoyage}
+              onClick={handleFilVoyageReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Rythme du parcours Section Form */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-gray-800">7. Le Rythme de ce Parcours</h2>
+          <p className="text-sm text-gray-500 mt-0.5">Modifiez le surtitre, titre et les paragraphes expliquant le rythme du voyage.</p>
+        </div>
+
+        <form onSubmit={handleRythmeSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Eyebrow (Surtitre)
+              </label>
+              <input
+                type="text"
+                value={rythmeData.eyebrow}
+                onChange={(e) => setRythmeData({ ...rythmeData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="LE RYTHME DE CE PARCOURS"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Title (Titre)
+              </label>
+              <input
+                type="text"
+                value={rythmeData.title}
+                onChange={(e) => setRythmeData({ ...rythmeData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Les palais, les villes et les villages"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Paragraphe 1
+              </label>
+              <textarea
+                value={rythmeData.desc1}
+                onChange={(e) => setRythmeData({ ...rythmeData, desc1: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Privilégier les visites aux heures les plus agréables..."
+              ></textarea>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Paragraphe 2
+              </label>
+              <textarea
+                value={rythmeData.desc2}
+                onChange={(e) => setRythmeData({ ...rythmeData, desc2: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Le programme est un point de départ. Nous précisons les nuits..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingRythme}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingRythme ? 'Enregistrement...' : 'Enregistrer le Rythme'}
+            </button>
+            <button
+              type="button"
+              disabled={savingRythme}
+              onClick={handleRythmeReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 8. Pour Préparer ce Parcours (Conseils de Lecture) */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">8. Pour Préparer ce Parcours (Conseils de Lecture)</h2>
+            <p className="text-xs text-gray-500 mt-0.5">Modifier le titre, la description et les liens de conseil pour préparer ce voyage</p>
+          </div>
+          <span className="text-xs px-2.5 py-1 bg-amber-50 text-amber-700 font-medium rounded-full border border-amber-100">
+            Section Conseils
+          </span>
+        </div>
+
+        <form onSubmit={handleAdviceSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Sur-titre (Eyebrow)
+              </label>
+              <input
+                type="text"
+                value={adviceData.eyebrow}
+                onChange={(e) => setAdviceData({ ...adviceData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="POUR PRÉPARER CE PARCOURS"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Description / Conseils
+              </label>
+              <textarea
+                value={adviceData.desc}
+                onChange={(e) => setAdviceData({ ...adviceData, desc: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Une durée est un repère : regardez les étapes, les journées de route et les temps libres avant de choisir..."
+              ></textarea>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 1 Texte (Choisir la saison)
+              </label>
+              <input
+                type="text"
+                value={adviceData.link1Text}
+                onChange={(e) => setAdviceData({ ...adviceData, link1Text: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Choisir la saison"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 1 Page URL
+              </label>
+              <input
+                type="text"
+                value={adviceData.link1Url || ''}
+                onChange={(e) => setAdviceData({ ...adviceData, link1Url: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="/quand-partir-inde"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 2 Texte (Comprendre l’accompagnement)
+              </label>
+              <input
+                type="text"
+                value={adviceData.link2Text}
+                onChange={(e) => setAdviceData({ ...adviceData, link2Text: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Comprendre l’accompagnement"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 2 Page URL
+              </label>
+              <input
+                type="text"
+                value={adviceData.link2Url || ''}
+                onChange={(e) => setAdviceData({ ...adviceData, link2Url: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="/voyage-chauffeur"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 3 Texte (Préparer le départ)
+              </label>
+              <input
+                type="text"
+                value={adviceData.link3Text}
+                onChange={(e) => setAdviceData({ ...adviceData, link3Text: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Préparer le départ"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien 3 Page URL
+              </label>
+              <input
+                type="text"
+                value={adviceData.link3Url || ''}
+                onChange={(e) => setAdviceData({ ...adviceData, link3Url: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="/conseils-pratiques"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingAdvice}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingAdvice ? 'Enregistrement...' : 'Enregistrer les Conseils'}
+            </button>
+            <button
+              type="button"
+              disabled={savingAdvice}
+              onClick={handleAdviceReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 9. Le Programme, Jour par Jour */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">9. Le Programme, Jour par Jour</h2>
+            <p className="text-xs text-gray-500 mt-0.5">Modifier le titre, le bouton de personnalisation et chaque étape/journée du voyage</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={addProgrammeDay}
+              className="px-3.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold rounded-lg text-xs transition border border-blue-200"
+            >
+              + Ajouter un jour
+            </button>
+            <span className="text-xs px-2.5 py-1 bg-purple-50 text-purple-700 font-medium rounded-full border border-purple-100">
+              {(programmeData.days || []).length} Étapes
+            </span>
+          </div>
+        </div>
+
+        <form onSubmit={handleProgrammeSubmit} className="space-y-6">
+          {/* Header fields */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Sur-titre (Eyebrow)
+              </label>
+              <input
+                type="text"
+                value={programmeData.eyebrow}
+                onChange={(e) => setProgrammeData({ ...programmeData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="VOTRE VOYAGE, JOUR APRÈS JOUR"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Titre Principal
+              </label>
+              <input
+                type="text"
+                value={programmeData.title}
+                onChange={(e) => setProgrammeData({ ...programmeData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="Le programme, jour par jour."
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Texte Bouton CTA
+              </label>
+              <input
+                type="text"
+                value={programmeData.ctaText}
+                onChange={(e) => setProgrammeData({ ...programmeData, ctaText: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="PERSONNALISER CE PARCOURS"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Lien Bouton CTA
+              </label>
+              <input
+                type="text"
+                value={programmeData.ctaLink}
+                onChange={(e) => setProgrammeData({ ...programmeData, ctaLink: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="/creer-mon-voyage"
+              />
+            </div>
+          </div>
+
+          {/* Days Accordion List */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">
+              Étapes du programme ({ (programmeData.days || []).length } jours)
+            </h3>
+
+            {(programmeData.days || []).map((day, idx) => (
+              <div key={idx} className="border border-gray-200 rounded-lg p-4 bg-white hover:border-gray-300 transition">
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">
+                      {day.dayNumber || (idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`)}
+                    </span>
+                    <span className="font-semibold text-gray-900 text-sm">
+                      Jour {idx + 1} : {day.title || `Étape ${idx + 1}`}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeProgrammeDay(idx)}
+                    className="text-xs text-red-500 hover:text-red-700 font-medium px-2.5 py-1 rounded hover:bg-red-50 transition"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="md:col-span-1">
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Numéro (ex: 01)
+                    </label>
+                    <input
+                      type="text"
+                      value={day.dayNumber || ''}
+                      onChange={(e) => updateProgrammeDay(idx, 'dayNumber', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="01"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Titre de l'étape
+                    </label>
+                    <input
+                      type="text"
+                      value={day.title || ''}
+                      onChange={(e) => updateProgrammeDay(idx, 'title', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Arrivée à Delhi"
+                    />
+                  </div>
+
+                  <div className="md:col-span-3">
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Description du jour
+                    </label>
+                    <textarea
+                      value={day.desc || ''}
+                      onChange={(e) => updateProgrammeDay(idx, 'desc', e.target.value)}
+                      rows="2"
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Accueil à l’aéroport, transfert et installation..."
+                    />
+                  </div>
+
+                  <div className="md:col-span-3">
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Nuitée / Hébergement (ex: Nuit : Delhi)
+                    </label>
+                    <input
+                      type="text"
+                      value={day.night || ''}
+                      onChange={(e) => updateProgrammeDay(idx, 'night', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Nuit : Delhi"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingProgramme}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingProgramme ? 'Enregistrement...' : 'Enregistrer le Programme'}
+            </button>
+            <button
+              type="button"
+              disabled={savingProgramme}
+              onClick={handleProgrammeReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 10. Hébergements, visites et organisation */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">10. Hébergements, Visites et Organisation</h2>
+            <p className="text-xs text-gray-500 mt-0.5">Modifier le grand titre et les 2 paragraphes explicatifs sur la formule et la logistique</p>
+          </div>
+          <span className="text-xs px-2.5 py-1 bg-cyan-50 text-cyan-700 font-medium rounded-full border border-cyan-100">
+            Section Organisation
+          </span>
+        </div>
+
+        <form onSubmit={handleOrganisationSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Titre Principal
+              </label>
+              <input
+                type="text"
+                value={organisationData.title}
+                onChange={(e) => setOrganisationData({ ...organisationData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                placeholder="Hébergements, visites et organisation."
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Paragraphe 1 (Formule, prestations, devis)
+              </label>
+              <textarea
+                value={organisationData.desc1}
+                onChange={(e) => setOrganisationData({ ...organisationData, desc1: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Hôtels de caractère, véhicule privé, guides et activités : nous composons la formule..."
+              ></textarea>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Paragraphe 2 (Organisation des journées et trajets)
+              </label>
+              <textarea
+                value={organisationData.desc2}
+                onChange={(e) => setOrganisationData({ ...organisationData, desc2: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                rows="3"
+                placeholder="Les journées peuvent être allégées, prolongées ou réorganisées..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingOrganisation}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingOrganisation ? 'Enregistrement...' : 'Enregistrer l’Organisation'}
+            </button>
+            <button
+              type="button"
+              disabled={savingOrganisation}
+              onClick={handleOrganisationReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 11. Logistique du Voyage (Hébergements, Accompagnement, Budget) */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">11. Logistique du Voyage (Bande Sombre)</h2>
+            <p className="text-xs text-gray-500 mt-0.5">Modifier les 3 blocs : Hébergements, Accompagnement, et Budget & Prestations</p>
+          </div>
+          <span className="text-xs px-2.5 py-1 bg-gray-900 text-amber-400 font-medium rounded-full">
+            3 Blocs Logistique
+          </span>
+        </div>
+
+        <form onSubmit={handleLogisticsSubmit} className="space-y-6">
+          {/* Bloc 1 : Hébergements */}
+          <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-4">
+            <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">
+              Bloc 1 : Hébergements
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Sur-titre (Eyebrow)
+                </label>
+                <input
+                  type="text"
+                  value={logisticsData.card1Eyebrow}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card1Eyebrow: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  placeholder="HÉBERGEMENTS"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Titre du Bloc
+                </label>
+                <input
+                  type="text"
+                  value={logisticsData.card1Title}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card1Title: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  placeholder="Des adresses à votre image."
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Description
+                </label>
+                <textarea
+                  value={logisticsData.card1Desc}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card1Desc: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  rows="2"
+                  placeholder="Le niveau de confort, le style et l’emplacement sont choisis avec vous..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          {/* Bloc 2 : Accompagnement */}
+          <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-4">
+            <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">
+              Bloc 2 : Accompagnement
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Sur-titre (Eyebrow)
+                </label>
+                <input
+                  type="text"
+                  value={logisticsData.card2Eyebrow}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card2Eyebrow: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  placeholder="ACCOMPAGNEMENT"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Titre du Bloc
+                </label>
+                <input
+                  type="text"
+                  value={logisticsData.card2Title}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card2Title: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  placeholder="La bonne présence."
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Description
+                </label>
+                <textarea
+                  value={logisticsData.card2Desc}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card2Desc: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  rows="2"
+                  placeholder="Chauffeur privé, guides pour les visites choisies..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          {/* Bloc 3 : Budget & Prestations */}
+          <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-4">
+            <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">
+              Bloc 3 : Budget & Prestations
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Sur-titre (Eyebrow)
+                </label>
+                <input
+                  type="text"
+                  value={logisticsData.card3Eyebrow}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card3Eyebrow: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  placeholder="BUDGET & PRESTATIONS"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Titre du Bloc
+                </label>
+                <input
+                  type="text"
+                  value={logisticsData.card3Title}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card3Title: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  placeholder="Une proposition détaillée."
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Description
+                </label>
+                <textarea
+                  value={logisticsData.card3Desc}
+                  onChange={(e) => setLogisticsData({ ...logisticsData, card3Desc: e.target.value })}
+                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                  rows="2"
+                  placeholder="Le prix dépend de vos dates, du nombre de voyageurs et des prestations..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingLogistics}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingLogistics ? 'Enregistrement...' : 'Enregistrer la Logistique'}
+            </button>
+            <button
+              type="button"
+              disabled={savingLogistics}
+              onClick={handleLogisticsReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 12. Questions pour préparer ce voyage (FAQ) */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">12. Questions Fréquentes (FAQ)</h2>
+            <p className="text-xs text-gray-500 mt-0.5">Modifier le titre, le sur-titre, le lien vers toutes les questions et les questions/réponses</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={addFaqItem}
+              className="px-3.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold rounded-lg text-xs transition border border-blue-200"
+            >
+              + Ajouter une question
+            </button>
+            <span className="text-xs px-2.5 py-1 bg-amber-50 text-amber-700 font-medium rounded-full border border-amber-100">
+              {(faqData.items || []).length} Questions
+            </span>
+          </div>
+        </div>
+
+        <form onSubmit={handleFaqSubmit} className="space-y-6">
+          {/* Header & Link fields */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Sur-titre (Eyebrow)
+              </label>
+              <input
+                type="text"
+                value={faqData.eyebrow}
+                onChange={(e) => setFaqData({ ...faqData, eyebrow: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="AVANT DE CHOISIR"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Titre Principal
+              </label>
+              <input
+                type="text"
+                value={faqData.title}
+                onChange={(e) => setFaqData({ ...faqData, title: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="Questions pour préparer ce voyage."
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                Texte du lien en bas
+              </label>
+              <input
+                type="text"
+                value={faqData.bottomLinkText}
+                onChange={(e) => setFaqData({ ...faqData, bottomLinkText: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="Toutes les questions fréquentes →"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                URL du lien en bas
+              </label>
+              <input
+                type="text"
+                value={faqData.bottomLinkUrl}
+                onChange={(e) => setFaqData({ ...faqData, bottomLinkUrl: e.target.value })}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"
+                placeholder="/faq"
+              />
+            </div>
+          </div>
+
+          {/* FAQ Items Accordion list */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">
+              Questions & Réponses
+            </h3>
+
+            {(faqData.items || []).map((item, idx) => (
+              <div key={idx} className="border border-gray-200 rounded-lg p-4 bg-white hover:border-gray-300 transition">
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
+                  <span className="font-semibold text-gray-900 text-sm">
+                    Question {idx + 1}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeFaqItem(idx)}
+                    className="text-xs text-red-500 hover:text-red-700 font-medium px-2.5 py-1 rounded hover:bg-red-50 transition"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={item.question || ''}
+                      onChange={(e) => updateFaqItem(idx, 'question', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Peut-on modifier les étapes et la durée ?"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Réponse
+                    </label>
+                    <textarea
+                      value={item.answer || ''}
+                      onChange={(e) => updateFaqItem(idx, 'answer', e.target.value)}
+                      rows="3"
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Oui. Vous pouvez ajouter une nuit, réduire les étapes..."
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingFaq}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingFaq ? 'Enregistrement...' : 'Enregistrer la FAQ'}
+            </button>
+            <button
+              type="button"
+              disabled={savingFaq}
+              onClick={handleFaqReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 13. D'AUTRES ITINÉRAIRES À DÉCOUVRIR (PROLONGER L’INSPIRATION) */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="border-b border-gray-200 bg-gray-50 px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">
+              13. D’autres Itinéraires à Découvrir (Prolonger l’inspiration)
+            </h2>
+            <p className="text-sm text-gray-500">
+              Gérez les cartes de voyages et suggestions en bas de page (3 itinéraires avec image, titre, description et lien).
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={addRelatedJourneyCard}
+            className="px-3.5 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 font-semibold rounded-lg transition text-xs shadow-sm"
+          >
+            + Ajouter un itinéraire
+          </button>
+        </div>
+
+        <form onSubmit={handleRelatedJourneysSubmit} className="p-6 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Sur-titre (Eyebrow)
+              </label>
+              <input
+                type="text"
+                value={relatedJourneysData.eyebrow || ''}
+                onChange={(e) => setRelatedJourneysData({ ...relatedJourneysData, eyebrow: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="PROLONGER L’INSPIRATION"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Titre principal de la section
+              </label>
+              <input
+                type="text"
+                value={relatedJourneysData.title || ''}
+                onChange={(e) => setRelatedJourneysData({ ...relatedJourneysData, title: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="D’autres itinéraires à découvrir."
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Lien haut à droite - Texte
+              </label>
+              <input
+                type="text"
+                value={relatedJourneysData.allLinkText || ''}
+                onChange={(e) => setRelatedJourneysData({ ...relatedJourneysData, allLinkText: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="Toute notre collection →"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Lien haut à droite - URL
+              </label>
+              <input
+                type="text"
+                value={relatedJourneysData.allLinkUrl || ''}
+                onChange={(e) => setRelatedJourneysData({ ...relatedJourneysData, allLinkUrl: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="/voyages"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4 pt-2">
+            <h3 className="text-sm font-bold text-gray-800">
+              Cartes des itinéraires ({relatedJourneysData.journeys?.length || 0})
+            </h3>
+
+            {(relatedJourneysData.journeys || []).map((journey, idx) => (
+              <div
+                key={idx}
+                className="p-5 border border-gray-200 rounded-xl bg-gray-50/50 hover:bg-gray-50 transition space-y-4"
+              >
+                <div className="flex items-center justify-between border-b border-gray-200 pb-2">
+                  <span className="font-semibold text-gray-900 text-sm">
+                    Itinéraire {idx + 1} : {journey.title || 'Sans titre'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeRelatedJourneyCard(idx)}
+                    className="text-xs text-red-500 hover:text-red-700 font-medium px-2.5 py-1 rounded hover:bg-red-50 transition"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Sur-titre de la carte
+                    </label>
+                    <input
+                      type="text"
+                      value={journey.eyebrow || ''}
+                      onChange={(e) => updateRelatedJourneyCard(idx, 'eyebrow', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="UNE AUTRE FAÇON DE VOYAGER"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Titre de l’itinéraire
+                    </label>
+                    <input
+                      type="text"
+                      value={journey.title || ''}
+                      onChange={(e) => updateRelatedJourneyCard(idx, 'title', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Le Rajasthan, à hauteur de village"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                    Image (URL ou chemin public)
+                  </label>
+                  <input
+                    type="text"
+                    value={journey.image || ''}
+                    onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                    placeholder="/jaipur-opt-960.webp"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                    Description
+                  </label>
+                  <textarea
+                    value={journey.desc || ''}
+                    onChange={(e) => updateRelatedJourneyCard(idx, 'desc', e.target.value)}
+                    rows="2"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                    placeholder="Maisons peintes, désert, villages et paysages sauvages : une autre traversée du Rajasthan."
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Lien (URL de destination)
+                    </label>
+                    <input
+                      type="text"
+                      value={journey.link || ''}
+                      onChange={(e) => updateRelatedJourneyCard(idx, 'link', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="/rajasthan-rural"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Texte du lien
+                    </label>
+                    <input
+                      type="text"
+                      value={journey.linkText || ''}
+                      onChange={(e) => updateRelatedJourneyCard(idx, 'linkText', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Découvrir le parcours →"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingRelatedJourneys}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingRelatedJourneys ? 'Enregistrement...' : 'Enregistrer les Itinéraires'}
+            </button>
+            <button
+              type="button"
+              disabled={savingRelatedJourneys}
+              onClick={handleRelatedJourneysReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 14. BANNIÈRE APPEL À L'ACTION (CTA) */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="border-b border-gray-200 bg-gray-50 px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">
+              14. Bannière Appel à l’Action (CTA)
+            </h2>
+            <p className="text-sm text-gray-500">
+              Personnalisez le bloc "Ce voyage peut devenir le vôtre" (Sur-titre, Titre, Description et Bouton doré).
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleCtaSubmit} className="p-6 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Sur-titre (Eyebrow)
+              </label>
+              <input
+                type="text"
+                value={ctaData.eyebrow || ''}
+                onChange={(e) => setCtaData({ ...ctaData, eyebrow: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="IMAGINONS LA SUITE ENSEMBLE"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Titre principal
+              </label>
+              <input
+                type="text"
+                value={ctaData.title || ''}
+                onChange={(e) => setCtaData({ ...ctaData, title: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="Ce voyage peut devenir le vôtre."
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">
+              Description / Texte d’accroche
+            </label>
+            <textarea
+              value={ctaData.desc || ''}
+              onChange={(e) => setCtaData({ ...ctaData, desc: e.target.value })}
+              rows="3"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+              placeholder="Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Texte du bouton doré
+              </label>
+              <input
+                type="text"
+                value={ctaData.buttonText || ''}
+                onChange={(e) => setCtaData({ ...ctaData, buttonText: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="PARLONS DE VOTRE VOYAGE"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Lien de redirection du bouton (URL)
+              </label>
+              <input
+                type="text"
+                value={ctaData.buttonLink || ''}
+                onChange={(e) => setCtaData({ ...ctaData, buttonLink: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="/creer-mon-voyage"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingCta}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingCta ? 'Enregistrement...' : 'Enregistrer le CTA'}
+            </button>
+            <button
+              type="button"
+              disabled={savingCta}
+              onClick={handleCtaReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* 15. POURQUOI VOYAGER AVEC INDEORA */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="border-b border-gray-200 bg-gray-50 px-6 py-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">
+              15. Pourquoi voyager avec Indeora (L’attention Indeora)
+            </h2>
+            <p className="text-sm text-gray-500">
+              Gérez les 4 piliers de réassurance (Experts locaux, Voyages sur mesure, Guides privés, Assistance 24/7).
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleWhyIndeoraSubmit} className="p-6 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Sur-titre (Eyebrow)
+              </label>
+              <input
+                type="text"
+                value={whyIndeoraData.eyebrow || ''}
+                onChange={(e) => setWhyIndeoraData({ ...whyIndeoraData, eyebrow: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="L’ATTENTION INDEORA"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Titre principal (Début)
+              </label>
+              <input
+                type="text"
+                value={whyIndeoraData.title || ''}
+                onChange={(e) => setWhyIndeoraData({ ...whyIndeoraData, title: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="Pourquoi voyager "
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Titre en italique (Mise en valeur)
+              </label>
+              <input
+                type="text"
+                value={whyIndeoraData.titleHighlight || ''}
+                onChange={(e) => setWhyIndeoraData({ ...whyIndeoraData, titleHighlight: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="avec Indeora ?"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Lien haut à droite - Texte
+              </label>
+              <input
+                type="text"
+                value={whyIndeoraData.linkText || ''}
+                onChange={(e) => setWhyIndeoraData({ ...whyIndeoraData, linkText: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="Rencontrer notre équipe →"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Lien haut à droite - URL
+              </label>
+              <input
+                type="text"
+                value={whyIndeoraData.linkUrl || ''}
+                onChange={(e) => setWhyIndeoraData({ ...whyIndeoraData, linkUrl: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                placeholder="/a-propos"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4 pt-2">
+            <h3 className="text-sm font-bold text-gray-800">
+              Les 4 piliers d’expérience
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(whyIndeoraData.features || []).map((feature, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 border border-gray-200 rounded-xl bg-gray-50/50 hover:bg-gray-50 transition space-y-3"
+                >
+                  <div className="flex items-center justify-between pb-2 border-b border-gray-200">
+                    <span className="font-semibold text-gray-900 text-xs uppercase tracking-wider block">
+                      Pilier {idx + 1}
+                    </span>
+                    {/* ICON PREVIEW */}
+                    <div className="flex items-center gap-2 bg-stone-900 px-3 py-1.5 rounded-lg border border-stone-700">
+                      <span className="text-[11px] text-stone-300 font-medium">Icône :</span>
+                      {feature.icon ? (
+                        <img
+                          src={feature.icon}
+                          alt="preview"
+                          className="w-6 h-6 object-contain"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <span className={`why-illustration why-illustration-${(idx % 4) + 1} !w-6 !h-6 !inline-block`} />
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Icône (URL ou fichier SVG)
+                    </label>
+                    <input
+                      type="text"
+                      value={feature.icon || (idx === 0 ? '/why-icon-local.svg' : idx === 1 ? '/why-icon-tailored.svg' : idx === 2 ? '/why-icon-guides.svg' : '/why-icon-assistance.svg')}
+                      onChange={(e) => updateWhyIndeoraFeature(idx, 'icon', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 font-mono text-xs"
+                      placeholder="/why-icon-local.svg"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Titre
+                    </label>
+                    <input
+                      type="text"
+                      value={feature.title || ''}
+                      onChange={(e) => updateWhyIndeoraFeature(idx, 'title', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Experts locaux"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      value={feature.desc || ''}
+                      onChange={(e) => updateWhyIndeoraFeature(idx, 'desc', e.target.value)}
+                      rows="3"
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="Nos spécialistes du voyage connaissent l’Inde..."
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 pt-5 border-t border-gray-100">
+            <button
+              type="submit"
+              disabled={savingWhyIndeora}
+              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+            >
+              {savingWhyIndeora ? 'Enregistrement...' : 'Enregistrer la section'}
+            </button>
+            <button
+              type="button"
+              disabled={savingWhyIndeora}
+              onClick={handleWhyIndeoraReset}
+              className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  );
+}
+
+
+
+
+

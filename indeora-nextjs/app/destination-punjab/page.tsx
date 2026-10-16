@@ -1,12 +1,146 @@
 import Content, { metadata as contentMetadata } from "../../content/pages/(destinations)/destination-punjab/page";
-import SitePage from '../../components/SitePage.jsx';
+import DestinationGuide from "../../backend/models/DestinationGuide.js";
+import DestinationPlace from "../../backend/models/DestinationPlace.js";
+import DestinationTheme from "../../backend/models/DestinationTheme.js";
+import DestinationPreparation from "../../backend/models/DestinationPreparation.js";
+import DestinationQuestion from "../../backend/models/DestinationQuestion.js";
+import DestinationMore from "../../backend/models/DestinationMore.js";
+import DestinationCta from "../../backend/models/DestinationCta.js";
+import DestinationWhy from "../../backend/models/DestinationWhy.js";
+import Setting from "../../backend/models/Setting.js";
 
 export const metadata = contentMetadata;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
-export default function Page() {
+export default async function Page() {
+    let heroData = null;
+    let heroTheme = null;
+    let stateTheme = null;
+    let navigationTheme = null;
+    let storyTheme = null;
+    let placesTheme = null;
+    let themesTheme = null;
+    let preparationTheme = null;
+    let questionsTheme = null;
+    let moreTheme = null;
+    let ctaTheme = null;
+    let whyTheme = null;
+    let guideData = null;
+    let placesData: any[] = [];
+    let themesData: any[] = [];
+    let prepData = null;
+    let questionData = null;
+    let moreData = null;
+    let ctaData = null;
+    let whyData = null;
+
+    try {
+        const heroThemeVal = await Setting.getByKey('page_punjab_theme_hero');
+        if (heroThemeVal) {
+            heroTheme = typeof heroThemeVal === 'string' ? JSON.parse(heroThemeVal) : heroThemeVal;
+        }
+
+        const stateThemeVal = await Setting.getByKey('page_punjab_theme_state');
+        if (stateThemeVal) {
+            stateTheme = typeof stateThemeVal === 'string' ? JSON.parse(stateThemeVal) : stateThemeVal;
+        }
+
+        const navigationThemeVal = await Setting.getByKey('page_punjab_theme_navigation');
+        if (navigationThemeVal) {
+            navigationTheme = typeof navigationThemeVal === 'string' ? JSON.parse(navigationThemeVal) : navigationThemeVal;
+        }
+
+        const storyThemeVal = await Setting.getByKey('page_punjab_theme_story');
+        if (storyThemeVal) {
+            storyTheme = typeof storyThemeVal === 'string' ? JSON.parse(storyThemeVal) : storyThemeVal;
+        }
+
+        const placesThemeVal = await Setting.getByKey('page_punjab_theme_places');
+        if (placesThemeVal) {
+            placesTheme = typeof placesThemeVal === 'string' ? JSON.parse(placesThemeVal) : placesThemeVal;
+        }
+
+        const themesThemeVal = await Setting.getByKey('page_punjab_theme_themes');
+        if (themesThemeVal) {
+            themesTheme = typeof themesThemeVal === 'string' ? JSON.parse(themesThemeVal) : themesThemeVal;
+        }
+
+        const preparationThemeVal = await Setting.getByKey('page_punjab_theme_preparation');
+        if (preparationThemeVal) {
+            preparationTheme = typeof preparationThemeVal === 'string' ? JSON.parse(preparationThemeVal) : preparationThemeVal;
+        }
+
+        const questionsThemeVal = await Setting.getByKey('page_punjab_theme_questions');
+        if (questionsThemeVal) {
+            questionsTheme = typeof questionsThemeVal === 'string' ? JSON.parse(questionsThemeVal) : questionsThemeVal;
+        }
+
+        const moreThemeVal = await Setting.getByKey('page_punjab_theme_more');
+        if (moreThemeVal) {
+            moreTheme = typeof moreThemeVal === 'string' ? JSON.parse(moreThemeVal) : moreThemeVal;
+        }
+
+        const ctaThemeVal = await Setting.getByKey('page_punjab_theme_cta');
+        if (ctaThemeVal) {
+            ctaTheme = typeof ctaThemeVal === 'string' ? JSON.parse(ctaThemeVal) : ctaThemeVal;
+        }
+
+        const whyThemeVal = await Setting.getByKey('page_punjab_theme_why');
+        if (whyThemeVal) {
+            whyTheme = typeof whyThemeVal === 'string' ? JSON.parse(whyThemeVal) : whyThemeVal;
+        }
+
+        heroData = await DestinationGuide.getHeroByRegion('punjab');
+        guideData = await DestinationGuide.getByRegion('punjab');
+
+        await DestinationPlace.initializeTable();
+        placesData = (await DestinationPlace.getByRegion('punjab')) as any[];
+
+        await DestinationTheme.initializeTable();
+        themesData = (await DestinationTheme.getByRegion('punjab')) as any[];
+
+        await DestinationPreparation.initializeTable();
+        prepData = await DestinationPreparation.getByRegion('punjab');
+
+        await DestinationQuestion.initializeTable();
+        questionData = await DestinationQuestion.getByRegion('punjab');
+
+        await DestinationMore.initializeTable();
+        moreData = await DestinationMore.getByRegion('punjab');
+
+        await DestinationCta.initializeTable();
+        ctaData = await DestinationCta.getByRegion('punjab');
+
+        await DestinationWhy.initializeTable();
+        whyData = await DestinationWhy.getByRegion('punjab');
+    } catch (e) {
+        console.error("Error fetching punjab destination data:", e);
+    }
+
     return (
-        <SitePage pageKey="destination-punjab">
-            <Content />
-        </SitePage>
+        <Content
+            heroData={heroData}
+            heroTheme={heroTheme}
+            stateTheme={stateTheme}
+            navigationTheme={navigationTheme}
+            storyTheme={storyTheme}
+            placesTheme={placesTheme}
+            themesTheme={themesTheme}
+            preparationTheme={preparationTheme}
+            questionsTheme={questionsTheme}
+            moreTheme={moreTheme}
+            ctaTheme={ctaTheme}
+            whyTheme={whyTheme}
+            guideData={guideData}
+            placesData={placesData}
+            themesData={themesData}
+            prepData={prepData}
+            questionData={questionData}
+            moreData={moreData}
+            ctaData={ctaData}
+            whyData={whyData}
+        />
     );
 }
+

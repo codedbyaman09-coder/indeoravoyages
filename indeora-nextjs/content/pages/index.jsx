@@ -637,11 +637,11 @@ export default function Page({ themeData, heroData, welcomeData, introData, coll
                             const tSize = themeData?.details?.[`detailsItem${num}TitleFontSize`] ? `${themeData.details[`detailsItem${num}TitleFontSize`]}px` : undefined;
                             const dColor = themeData?.details?.[`detailsItem${num}DescColor`] || undefined;
                             const dSize = themeData?.details?.[`detailsItem${num}DescFontSize`] ? `${themeData.details[`detailsItem${num}DescFontSize`]}px` : undefined;
-                            const iHeight = themeData?.details?.[`detailsItem${num}ImageHeight`] ? `${themeData.details[`detailsItem${num}ImageHeight`]}px` : (idx === 1 ? "3024px" : (idx === 0 ? "414px" : "698px"));
+                            const iHeight = themeData?.details?.[`detailsItem${num}ImageHeight`] ? `${themeData.details[`detailsItem${num}ImageHeight`]}px` : undefined;
 
                             return (
                                 <article key={idx}>
-                                    <img src={item.img} alt={item.imgAlt} loading="lazy" width={idx === 1 ? "4032" : (idx === 0 ? "582" : "942")} height={idx === 1 ? "3024" : (idx === 0 ? "414" : "698")} decoding="async" style={{ objectFit: 'cover', height: iHeight }} />
+                                    <img src={item.img} alt={item.imgAlt} loading="lazy" width={idx === 1 ? "4032" : (idx === 0 ? "582" : "942")} height={idx === 1 ? "3024" : (idx === 0 ? "414" : "698")} decoding="async" style={{ objectFit: 'cover', ...(iHeight ? { height: iHeight } : {}) }} />
                                     <h3 style={{ color: tColor, fontSize: tSize }}>
                                         {item.title}
                                     </h3>

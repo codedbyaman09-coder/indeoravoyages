@@ -34,7 +34,137 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+
+const generateHeroCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-cover",
+    "Background Image": ".state-guide-cover img",
+    "Hero Content": ".state-guide-cover-caption",
+    "Eyebrow": ".state-guide-cover-caption .eyebrow",
+    "Description": ".state-guide-cover-caption p:not(.eyebrow)",
+    "Title": ".state-guide-cover-caption h1",
+    "Button": ".state-guide-cover-caption a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value};\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStateCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-opening",
+    "Breadcrumb": ".state-guide-lead > a:first-child",
+    "Eyebrow": ".state-guide-lead .eyebrow",
+    "State Title": ".state-guide-lead h1",
+    "Tagline": ".state-guide-tagline",
+    "Description": ".state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline)",
+    "Explore Link": ".state-guide-lead > a:last-child",
+    "Map Image": ".state-guide-locator svg, .state-guide-locator img"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value};\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+export default function Page({ heroData, heroTheme, stateTheme, guideData, placesData, themesData, prepData, questionData, moreData, ctaData, whyData }: { heroData?: any, heroTheme?: any, stateTheme?: any, guideData?: any, placesData?: any[], themesData?: any[], prepData?: any, questionData?: any, moreData?: any, ctaData?: any, whyData?: any }) {
+  const heroImage = heroData?.bgImage || "/state-hero-rajasthan-1600.webp";
+  const heroEyebrow = heroData?.eyebrow || "RAJASTHAN";
+  const heroCaption = heroData?.caption || "Le fort d’Amber, près de Jaipur";
+  const heroCreditLabel = heroData?.creditLabel || "Crédit photo";
+  
+  const title = guideData?.title || "Rajasthan";
+  const tagline = guideData?.tagline || "Palais, villes peintes et routes du désert.";
+  const description = guideData?.description || "Le Rajasthan attire par ses palais, mais son intérêt se prolonge dans les marchés, les ateliers et les campagnes. Les grandes villes peuvent former l’ossature du voyage ; les étapes intermédiaires lui donnent une dimension plus personnelle.";
+  const breadcrumb = guideData?.breadcrumb || "Toutes les destinations";
+  const eyebrow = guideData?.eyebrow || "État de l’Inde";
+  const exploreLink = guideData?.exploreLink || "Explorer cette destination";
+
+  const getTheme = (id) => themesData?.find(t => t.theme_id === id) || null;
+  const themeCulture = getTheme('culture');
+  const themeSaveurs = getTheme('saveurs');
+  const themeFetes = getTheme('fetes');
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -42,6 +172,8 @@ export default function Page() {
       <link rel="stylesheet" href="/indeora-chat.css" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-rajasthan.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-rajasthan.html\", \"name\": \"Rajasthan — Guide de voyage | Indeora Voyages\", \"description\": \"Palais, villes peintes et routes du désert. Lieux à découvrir, culture, saveurs et repères pour préparer votre voyage avec Indeora.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Rajasthan\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-rajasthan.html\"}]}]}" }} />
       <PageBehaviour {...behaviour} />
+      {heroTheme && <style dangerouslySetInnerHTML={{ __html: generateHeroCss(heroTheme) }} />}
+      {stateTheme && <style dangerouslySetInnerHTML={{ __html: generateStateCss(stateTheme) }} />}
       <a className="skip-link" href="#main-content">
         {"Aller au contenu"}
       </a>
@@ -49,26 +181,27 @@ export default function Page() {
       <main id="main-content">
         <section className="state-guide-cover" aria-label="Le fort d’Amber, près de Jaipur">
           <img
-            src="/state-hero-rajasthan-1600.webp"
+            src={heroImage}
             width="1600"
             height="986"
             alt="Le fort d’Amber, près de Jaipur · Rajasthan"
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            srcSet="/state-hero-rajasthan-800.webp 800w, /state-hero-rajasthan-1600.webp 1600w"
+            srcSet={`${heroImage} 1600w`}
             sizes="100vw"
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
           />
           <div className="state-guide-cover-caption">
             <p className="eyebrow">
-              {"Rajasthan"}
+              {heroEyebrow}
             </p>
             <p>
-              {"Le fort d’Amber, près de Jaipur"}
+              {heroCaption}
             </p>
             <details className="state-guide-photo-credit">
               <summary>
-                {"Crédit photo"}
+                {heroCreditLabel}
               </summary>
               <p>
                 <a
@@ -90,26 +223,29 @@ export default function Page() {
         <section className="state-guide-opening">
           <div className="state-guide-lead">
             <a className="text-link" href="/destinations">
-              {"Toutes les destinations"}
+              {breadcrumb}
             </a>
             <p className="eyebrow">
-              {"État de l’Inde"}
+              {eyebrow}
             </p>
             <h1>
-              {"Rajasthan"}
+              {title}
             </h1>
             <p className="state-guide-tagline">
-              {"Palais, villes peintes et routes du désert."}
+              {tagline}
             </p>
             <p>
-              {"Le Rajasthan attire par ses palais, mais son intérêt se prolonge dans les marchés, les ateliers et les campagnes. Les grandes villes peuvent former l’ossature du voyage ; les étapes intermédiaires lui donnent une dimension plus personnelle."}
+              {description}
             </p>
             <a className="text-link" href="#decouvrir">
-              {"Explorer cette destination"}
+              {exploreLink}
             </a>
           </div>
           <figure className="state-guide-locator">
-            <svg
+            {guideData?.mapImage ? (
+              <img src={guideData.mapImage} alt={`${title} map`} style={{ width: '100%', height: 'auto', marginBottom: '1rem' }} />
+            ) : (
+              <svg
               viewBox="0 0 800 860"
               xmlns="http://www.w3.org/2000/svg"
               role="img"
@@ -290,8 +426,9 @@ export default function Page() {
               >
               </path>
             </svg>
+            )}
             <figcaption>
-              {"Rajasthan · un repère sur la carte"}
+              {title} · un repère sur la carte
             </figcaption>
           </figure>
         </section>
@@ -306,56 +443,56 @@ export default function Page() {
           />
           <div className="state-guide-index-inner">
             <a href="#histoire">
-              {"Histoire"}
+              {guideData?.nav1 || "Histoire"}
             </a>
             <a href="#decouvrir">
-              {"Lieux à découvrir"}
+              {guideData?.nav2 || "Lieux à découvrir"}
             </a>
             <a href="#culture">
-              {"Arts & métiers"}
+              {guideData?.nav3 || "Arts & métiers"}
             </a>
             <a href="#saveurs">
-              {"À table"}
+              {guideData?.nav4 || "À table"}
             </a>
             <a href="#fetes">
-              {"Fêtes"}
+              {guideData?.nav5 || "Fêtes"}
             </a>
             <a href="#preparer">
-              {"Votre voyage"}
+              {guideData?.nav6 || "Votre voyage"}
             </a>
           </div>
         </nav>
         <section className="state-guide-section state-guide-history" id="histoire">
           <div className="state-guide-story-heading">
             <p className="eyebrow">
-              {"COMPRENDRE LE TERRITOIRE"}
+              {guideData?.storyEyebrow || "COMPRENDRE LE TERRITOIRE"}
             </p>
             <h2>
-              {"Une histoire, plusieurs regards."}
+              {guideData?.storyTitle || "Une histoire, plusieurs regards."}
             </h2>
           </div>
           <div className="state-guide-story-grid">
             <div className="state-guide-story-copy">
               <p>
-                {"Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne."}
+                {guideData?.storyDesc1 || "Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne."}
               </p>
               <p>
-                {"Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
+                {guideData?.storyDesc2 || "Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
               </p>
             </div>
             <figure className="state-guide-story-photo">
               <img
-                src="/state-editorial-rajasthan-960.webp"
+                src={guideData?.storyImage || "/state-editorial-rajasthan-960.webp"}
                 width="1600"
                 height="1064"
-                alt="Le fort de Mehrangarh, à Jodhpur"
+                alt={guideData?.storyImageCaption || "Le fort de Mehrangarh, à Jodhpur"}
                 loading="lazy"
                 decoding="async"
-                srcSet="/state-editorial-rajasthan-480.webp 480w, /state-editorial-rajasthan-960.webp 960w"
-                sizes="(max-width: 800px) 86vw, 43vw"
+                srcSet={guideData?.storyImage ? undefined : "/state-editorial-rajasthan-480.webp 480w, /state-editorial-rajasthan-960.webp 960w"}
+                sizes={guideData?.storyImage ? undefined : "(max-width: 800px) 86vw, 43vw"}
               />
               <figcaption>
-                {"Le fort de Mehrangarh, à Jodhpur"}
+                {guideData?.storyImageCaption || "Le fort de Mehrangarh, à Jodhpur"}
               </figcaption>
               <details className="state-guide-photo-credit">
                 <summary>
@@ -381,361 +518,371 @@ export default function Page() {
         </section>
         <section className="state-guide-section" id="decouvrir">
           <p className="eyebrow">
-            {"DES ÉTAPES À CHOISIR SELON VOS ENVIES"}
+            {guideData?.placesEyebrow || "DES ÉTAPES À CHOISIR SELON VOS ENVIES"}
           </p>
           <h2>
-            {"Les lieux, leurs histoires et votre regard."}
+            {guideData?.placesTitle || "Les lieux, leurs histoires et votre regard."}
           </h2>
           <div className="state-guide-stops state-guide-stops-expanded">
-            <article>
-              <span className="state-stop-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Jaipur, une capitale organisée"}
-              </h3>
-              <p>
-                {"Jaipur fut fondée par Jai Singh II au XVIIIe siècle. Le plan de la ville, les marchés et les monuments donnent une lecture de l’organisation d’une capitale rajpute. Le City Palace, le Hawa Mahal et les ensembles voisins constituent des portes d’entrée différentes vers son histoire et ses usages."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Répartissez le programme entre architecture et vie urbaine. Une promenade dans un secteur choisi apporte des détails qui échappent à une journée consacrée uniquement aux grands monuments."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/rajasthan/jaipur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Jodhpur, autour de Mehrangarh"}
-              </h3>
-              <p>
-                {"Jodhpur s’est développée autour de l’histoire des Rathore et du Marwar. Mehrangarh domine la ville et donne un repère majeur pour comprendre les collections, l’architecture et les paysages. Les quartiers anciens et les marchés offrent ensuite une approche plus proche des activités et des usages quotidiens."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Associez la lecture du fort à une promenade dans la ville. Prévoyez des pauses et un temps suffisant pour les collections, afin de ne pas réduire cette étape à un simple panorama."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/rajasthan/jodhpur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Udaipur, les lacs et la mémoire du Mewar"}
-              </h3>
-              <p>
-                {"Udaipur associe l’histoire du Mewar aux paysages des Aravalli et de ses lacs. Le City Palace et le lac Pichola offrent deux lectures complémentaires : patrimoine architectural et géographie urbaine. Les rues, les lieux de culte et les espaces de création permettent d’élargir la découverte au-delà des vues les plus connues."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Une étape plus lente laisse la possibilité de marcher et de revenir vers les lieux appréciés. Nous choisissons les visites et les pauses selon votre curiosité, sans imposer une activité à chaque heure."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/rajasthan/udaipur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"04"}
-              </span>
-              <h3>
-                {"Jaisalmer, la ville et les paysages du Thar"}
-              </h3>
-              <p>
-                {"Jaisalmer associe un fort habité, des demeures sculptées et des lieux religieux à son histoire dans les échanges du désert. Le grès donne une unité visuelle aux monuments et aux quartiers. Les excursions vers le Thar offrent une autre expérience, qui ne se confond pas avec la découverte de la ville."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Prévoyez des temps distincts pour l’architecture et les paysages. Nous choisissons les sorties selon vos envies, avec un accueil et un programme précis plutôt qu’une activité de désert ajoutée sans contexte."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
+            {placesData && placesData.length > 0 ? placesData.map((place, index) => (
+              <article key={index}>
+                <span className="state-stop-number">
+                  {place.place_number}
+                </span>
+                <h3>
+                  {place.place_name}
+                </h3>
+                {place.description1 && (
+                  <p>
+                    {place.description1}
+                  </p>
+                )}
+                {place.description2 && (
+                  <p className="state-guide-visit-note">
+                    {place.description2}
+                  </p>
+                )}
+                {place.link_url && place.link_text && (
+                  <a
+                    className="text-link state-guide-official-link"
+                    href={place.link_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {place.link_text}
+                  </a>
+                )}
+              </article>
+            )) : (
+              <>
+                <article>
+                  <span className="state-stop-number">{"01"}</span>
+                  <h3>{"Jaipur, une capitale organisée"}</h3>
+                  <p>{"Jaipur fut fondée par Jai Singh II au XVIIIe siècle. Le plan de la ville, les marchés et les monuments donnent une lecture de l’organisation d’une capitale rajpute. Le City Palace, le Hawa Mahal et les ensembles voisins constituent des portes d’entrée différentes vers son histoire et ses usages."}</p>
+                  <p className="state-guide-visit-note">{"Répartissez le programme entre architecture et vie urbaine. Une promenade dans un secteur choisi apporte des détails qui échappent à une journée consacrée uniquement aux grands monuments."}</p>
+                  <a className="text-link state-guide-official-link" href="#" target="_blank" rel="noopener noreferrer">{"Repères sur Incredible India"}</a>
+                </article>
+                <article>
+                  <span className="state-stop-number">{"02"}</span>
+                  <h3>{"Jodhpur, autour de Mehrangarh"}</h3>
+                  <p>{"Jodhpur s’est développée autour de l’histoire des Rathore et du Marwar. Mehrangarh domine la ville et donne un repère majeur pour comprendre les collections, l’architecture et les paysages. Les quartiers anciens et les marchés offrent ensuite une approche plus proche des activités et des usages quotidiens."}</p>
+                  <p className="state-guide-visit-note">{"Associez la lecture du fort à une promenade dans la ville. Prévoyez des pauses et un temps suffisant pour les collections, afin de ne pas réduire cette étape à un simple panorama."}</p>
+                  <a className="text-link state-guide-official-link" href="#" target="_blank" rel="noopener noreferrer">{"Repères sur Incredible India"}</a>
+                </article>
+                <article>
+                  <span className="state-stop-number">{"03"}</span>
+                  <h3>{"Udaipur, les lacs et la mémoire du Mewar"}</h3>
+                  <p>{"Udaipur associe l’histoire du Mewar aux paysages des Aravalli et de ses lacs. Le City Palace et le lac Pichola offrent deux lectures complémentaires : patrimoine architectural et géographie urbaine. Les rues, les lieux de culte et les espaces de création permettent d’élargir la découverte au-delà des vues les plus connues."}</p>
+                  <p className="state-guide-visit-note">{"Une étape plus lente laisse la possibilité de marcher et de revenir vers les lieux appréciés. Nous choisissons les visites et les pauses selon votre curiosité, sans imposer une activité à chaque heure."}</p>
+                  <a className="text-link state-guide-official-link" href="#" target="_blank" rel="noopener noreferrer">{"Repères sur Incredible India"}</a>
+                </article>
+                <article>
+                  <span className="state-stop-number">{"04"}</span>
+                  <h3>{"Jaisalmer, la ville et les paysages du Thar"}</h3>
+                  <p>{"Jaisalmer associe un fort habité, des demeures sculptées et des lieux religieux à son histoire dans les échanges du désert. Le grès donne une unité visuelle aux monuments et aux quartiers. Les excursions vers le Thar offrent une autre expérience, qui ne se confond pas avec la découverte de la ville."}</p>
+                  <p className="state-guide-visit-note">{"Prévoyez des temps distincts pour l’architecture et les paysages. Nous choisissons les sorties selon vos envies, avec un accueil et un programme précis plutôt qu’une activité de désert ajoutée sans contexte."}</p>
+                  <a className="text-link state-guide-official-link" href="#" target="_blank" rel="noopener noreferrer">{"Repères sur Incredible India"}</a>
+                </article>
+              </>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="culture">
           <div>
             <p className="eyebrow">
-              {"LES GESTES ET LES RÉCITS"}
+              {themeCulture?.eyebrow || "LES GESTES ET LES RÉCITS"}
             </p>
             <h2>
-              {"Arts, métiers et rencontres."}
+              {themeCulture?.title || "Arts, métiers et rencontres."}
             </h2>
           </div>
           <div>
             <p>
-              {"Les cours, les façades et les décors des palais constituent un premier langage visuel. Pour prolonger cette lecture, choisissez une rencontre autour d’une matière ou d’un objet, plutôt qu’une succession de boutiques sans explication des techniques."}
+              {themeCulture?.desc1 || "Les cours, les façades et les décors des palais constituent un premier langage visuel. Pour prolonger cette lecture, choisissez une rencontre autour d’une matière ou d’un objet, plutôt qu’une succession de boutiques sans explication des techniques."}
             </p>
             <p>
-              {"Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent."}
+              {themeCulture?.desc2 || "Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent."}
             </p>
-            <a className="text-link" href="/rencontres-artisans">
-              {"Découvrir les rencontres d’artisans"}
-            </a>
+            {(themeCulture?.link_text || themeCulture?.link_url) ? (
+              <a className="text-link" href={themeCulture?.link_url || '#'}>
+                {themeCulture?.link_text || ''}
+              </a>
+            ) : (
+              <a className="text-link" href="/rencontres-artisans">
+                {"Découvrir les rencontres d’artisans"}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="saveurs">
           <div>
             <p className="eyebrow">
-              {"DÉCOUVRIR AUSSI PAR LE GOÛT"}
+              {themeSaveurs?.eyebrow || "DÉCOUVRIR AUSSI PAR LE GOÛT"}
             </p>
             <h2>
-              {"À table, un autre récit du lieu."}
+              {themeSaveurs?.title || "À table, un autre récit du lieu."}
             </h2>
           </div>
           <div>
             <p>
-              {"Dal baati churma réunit lentilles, pains de blé et préparation sucrée. Le laal maas propose des saveurs plus relevées ; le ghevar accompagne certaines célébrations. Ces préparations permettent de parler du climat et des habitudes régionales."}
+              {themeSaveurs?.desc1 || "Dal baati churma réunit lentilles, pains de blé et préparation sucrée. Le laal maas propose des saveurs plus relevées ; le ghevar accompagne certaines célébrations. Ces préparations permettent de parler du climat et des habitudes régionales."}
             </p>
             <p>
-              {"Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage."}
+              {themeSaveurs?.desc2 || "Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage."}
             </p>
+            {themeSaveurs?.link_text && themeSaveurs?.link_url && (
+              <a className="text-link" href={themeSaveurs?.link_url}>
+                {themeSaveurs?.link_text}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="fetes">
           <div>
             <p className="eyebrow">
-              {"LES TEMPS FORTS DU CALENDRIER"}
+              {themeFetes?.eyebrow || "LES TEMPS FORTS DU CALENDRIER"}
             </p>
             <h2>
-              {"Fêtes et traditions vivantes."}
+              {themeFetes?.title || "Fêtes et traditions vivantes."}
             </h2>
           </div>
           <div>
             <p>
-              {"Gangaur, Teej et la foire de Pushkar donnent des visages différents au calendrier. Une fête dans une ville et un grand rassemblement ne produisent pas la même expérience ; le choix dépend de votre curiosité et de votre aisance dans la foule."}
+              {themeFetes?.desc1 || "Gangaur, Teej et la foire de Pushkar donnent des visages différents au calendrier. Une fête dans une ville et un grand rassemblement ne produisent pas la même expérience ; le choix dépend de votre curiosité et de votre aisance dans la foule."}
             </p>
             <p>
-              {"Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière."}
+              {themeFetes?.desc2 || "Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière."}
             </p>
-            <a className="text-link" href="/inspirations">
-              {"Explorer les inspirations culturelles"}
-            </a>
+            {(themeFetes?.link_text || themeFetes?.link_url) ? (
+              <a className="text-link" href={themeFetes?.link_url || '#'}>
+                {themeFetes?.link_text || ''}
+              </a>
+            ) : (
+              <a className="text-link" href="/inspirations">
+                {"Explorer les inspirations culturelles"}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section" id="preparer">
           <p className="eyebrow">
-            {"VOTRE VOYAGE, À VOTRE RYTHME"}
+            {prepData?.eyebrow || "VOTRE VOYAGE, À VOTRE RYTHME"}
           </p>
           <h2>
-            {"Les repères pour préparer."}
+            {prepData?.title || "Les repères pour préparer."}
           </h2>
           <div className="state-guide-planning">
             <article>
               <h3>
-                {"Choisir la période"}
+                {prepData?.art1_title || "Choisir la période"}
               </h3>
               <p>
-                {"De novembre à février pour une première traversée ; les journées et les nuits n’ont pas toujours la même température."}
+                {prepData?.art1_desc1 || "De novembre à février pour une première traversée ; les journées et les nuits n’ont pas toujours la même température."}
               </p>
               <p>
-                {"La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme."}
+                {prepData?.art1_desc2 || "La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme."}
               </p>
-              <a className="text-link" href="/quand-partir-inde">
-                {"Comprendre les saisons"}
+              <a className="text-link" href={prepData?.art1_link_url || "/quand-partir-inde"}>
+                {prepData?.art1_link_text || "Comprendre les saisons"}
               </a>
             </article>
             <article>
               <h3>
-                {"Dessiner le parcours"}
+                {prepData?.art2_title || "Dessiner le parcours"}
               </h3>
               <p>
-                {"Choisir trois ou quatre bases selon la durée. Ajouter des villages qui s’inscrivent réellement sur la route, plutôt que des détours dictés par une longue liste de sites."}
+                {prepData?.art2_desc1 || "Choisir trois ou quatre bases selon la durée. Ajouter des villages qui s’inscrivent réellement sur la route, plutôt que des détours dictés par une longue liste de sites."}
               </p>
               <p>
-                {"Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme."}
+                {prepData?.art2_desc2 || "Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme."}
               </p>
-              <a className="text-link" href="/creer-mon-voyage">
-                {"Parlons de votre voyage"}
+              <a className="text-link" href={prepData?.art2_link_url || "/creer-mon-voyage"}>
+                {prepData?.art2_link_text || "Parlons de votre voyage"}
               </a>
             </article>
           </div>
         </section>
         <section className="state-guide-section state-guide-questions">
           <p className="eyebrow">
-            {"POUR PRÉCISER VOS ENVIES"}
+            {questionData?.eyebrow || "POUR PRÉCISER VOS ENVIES"}
           </p>
           <h2>
-            {"Deux questions avant de partir."}
+            {questionData?.title || "Deux questions avant de partir."}
           </h2>
           <div className="state-guide-planning">
             <article>
               <h3>
-                {"Quelles étapes choisir pour une première découverte ?"}
+                {questionData?.q1_title || "Quelles étapes choisir pour une première découverte ?"}
               </h3>
               <p>
-                {"Jaipur et Udaipur proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes."}
+                {questionData?.q1_desc || "Jaipur et Udaipur proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes."}
               </p>
             </article>
             <article>
               <h3>
-                {"Faut-il suivre exactement les lieux de ce guide ?"}
+                {questionData?.q2_title || "Faut-il suivre exactement les lieux de ce guide ?"}
               </h3>
               <p>
-                {"Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place."}
+                {questionData?.q2_desc || "Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place."}
               </p>
             </article>
           </div>
         </section>
         <section className="state-guide-more">
           <p className="eyebrow">
-            {"POURSUIVRE LA DÉCOUVERTE"}
+            {moreData?.eyebrow || "POURSUIVRE LA DÉCOUVERTE"}
           </p>
           <h2>
-            {"D’autres visages de l’Inde."}
+            {moreData?.title || "D’autres visages de l’Inde."}
           </h2>
           <div>
-            <a className="text-link" href="/destination-punjab">
-              {"Punjab"}
+            <a className="text-link" href={moreData?.nav1_url || "/destination-punjab"}>
+              {moreData?.nav1_text || "Punjab"}
             </a>
-            <a className="text-link" href="/destination-sikkim">
-              {"Sikkim"}
+            <a className="text-link" href={moreData?.nav2_url || "/destination-sikkim"}>
+              {moreData?.nav2_text || "Sikkim"}
             </a>
-            <a className="text-link" href="/destinations">
-              {"Revenir à la carte"}
+            <a className="text-link" href={moreData?.nav3_url || "/destinations"}>
+              {moreData?.nav3_text || "Revenir à la carte"}
             </a>
           </div>
           <p className="state-guide-reference">
-            {"Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ."}
+            {moreData?.description || "Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ."}
           </p>
           <ul className="state-guide-sources">
-            <li>
-              <a href="https://www.incredibleindia.gov.in/en/rajasthan" target="_blank" rel="noopener noreferrer">
-                {"Rajasthan · vue d’ensemble"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/rajasthan/jaipur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Jaipur, une capitale organisée"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/rajasthan/jodhpur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Jodhpur, autour de Mehrangarh"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/rajasthan/udaipur"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Udaipur, les lacs et la mémoire du Mewar"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Jaisalmer, la ville et les paysages du Thar"}
-              </a>
-            </li>
+            {(moreData?.source1_text || moreData?.source1_url) && (
+              <li>
+                <a href={moreData?.source1_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source1_text || "Rajasthan · vue d’ensemble"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source2_text || moreData?.source2_url) && (
+              <li>
+                <a href={moreData?.source2_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source2_text || "Jaipur, une capitale organisée"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source3_text || moreData?.source3_url) && (
+              <li>
+                <a href={moreData?.source3_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source3_text || "Jodhpur, autour de Mehrangarh"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source4_text || moreData?.source4_url) && (
+              <li>
+                <a href={moreData?.source4_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source4_text || "Udaipur, les lacs et la mémoire du Mewar"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source5_text || moreData?.source5_url) && (
+              <li>
+                <a href={moreData?.source5_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source5_text || "Jaisalmer, la ville et les paysages du Thar"}
+                </a>
+              </li>
+            )}
+            {/* Fallback to original links if no moreData (on initial run) */}
+            {!moreData && (
+              <>
+                <li>
+                  <a href="https://www.incredibleindia.gov.in/en/rajasthan" target="_blank" rel="noopener noreferrer">
+                    {"Rajasthan · vue d’ensemble"}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.incredibleindia.gov.in/en/rajasthan/jaipur" target="_blank" rel="noopener noreferrer">
+                    {"Jaipur, une capitale organisée"}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.incredibleindia.gov.in/en/rajasthan/jodhpur" target="_blank" rel="noopener noreferrer">
+                    {"Jodhpur, autour de Mehrangarh"}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.incredibleindia.gov.in/en/rajasthan/udaipur" target="_blank" rel="noopener noreferrer">
+                    {"Udaipur, les lacs et la mémoire du Mewar"}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer" target="_blank" rel="noopener noreferrer">
+                    {"Jaisalmer, la ville et les paysages du Thar"}
+                  </a>
+                </li>
+              </>
+            )}
           </ul>
         </section>
         <section className="page-cta section">
           <p className="eyebrow">
-            {"IMAGINONS LA SUITE ENSEMBLE"}
+            {ctaData?.eyebrow || "IMAGINONS LA SUITE ENSEMBLE"}
           </p>
           <h2>
-            {"Et si le Rajasthan devenait votre prochain voyage ?"}
+            {ctaData?.title || "Et si le Rajasthan devenait votre prochain voyage ?"}
           </h2>
           <p>
-            {"Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."}
+            {ctaData?.description || "Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."}
           </p>
-          <a className="button gold" href="/creer-mon-voyage">
-            {"PARLONS DE VOTRE VOYAGE"}
+          <a className="button gold" href={ctaData?.button_url || "/creer-mon-voyage"}>
+            {ctaData?.button_text || "PARLONS DE VOTRE VOYAGE"}
           </a>
         </section>
         <section className="why-indeora section" aria-label="Pourquoi voyager avec Indeora">
           <div className="why-heading">
             <div>
               <p className="eyebrow">
-                {"L’ATTENTION INDEORA"}
+                {whyData?.eyebrow || "L’ATTENTION INDEORA"}
               </p>
               <h2>
-                {"Pourquoi voyager "}
+                {whyData?.title_start || "Pourquoi voyager "}
                 <em>
-                  {"avec Indeora ?"}
+                  {whyData?.title_em || "avec Indeora ?"}
                 </em>
               </h2>
             </div>
-            <a className="text-link" href="/a-propos">
-              {"Rencontrer notre équipe →"}
+            <a className="text-link" href={whyData?.link_url || "/a-propos"}>
+              {whyData?.link_text || "Rencontrer notre équipe →"}
             </a>
           </div>
           <div className="why-grid">
             <article>
-              <span className="why-illustration why-illustration-1" aria-hidden="true">
-              </span>
+              <img src={whyData?.box1_img || '/why-icon-local.svg'} alt={whyData?.box1_title || "Icon"} className="why-illustration" />
               <h3>
-                {"Experts locaux"}
+                {whyData?.box1_title || "Experts locaux"}
               </h3>
               <p>
-                {"Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
+                {whyData?.box1_desc || "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-2" aria-hidden="true">
-              </span>
+              <img src={whyData?.box2_img || '/why-icon-tailored.svg'} alt={whyData?.box2_title || "Icon"} className="why-illustration" />
               <h3>
-                {"Voyages sur mesure"}
+                {whyData?.box2_title || "Voyages sur mesure"}
               </h3>
               <p>
-                {"Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
+                {whyData?.box2_desc || "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-3" aria-hidden="true">
-              </span>
+              <img src={whyData?.box3_img || '/why-icon-guides.svg'} alt={whyData?.box3_title || "Icon"} className="why-illustration" />
               <h3>
-                {"Guides privés"}
+                {whyData?.box3_title || "Guides privés"}
               </h3>
               <p>
-                {"Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
+                {whyData?.box3_desc || "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-4" aria-hidden="true">
-              </span>
+              <img src={whyData?.box4_img || '/why-icon-assistance.svg'} alt={whyData?.box4_title || "Icon"} className="why-illustration" />
               <h3>
-                {"Assistance voyage 24h/24 et 7j/7"}
+                {whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"}
               </h3>
               <p>
-                {"Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
+                {whyData?.box4_desc || "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
               </p>
             </article>
           </div>

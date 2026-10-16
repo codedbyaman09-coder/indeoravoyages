@@ -1,0 +1,2612 @@
+'use client';
+import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
+
+export default function RegionAdminPage() {
+  const params = useParams();
+  const region = params?.region || '';
+
+  const [heroImage, setHeroImage] = useState('');
+  const [guideData, setGuideData] = useState({
+    title: '',
+    tagline: '',
+    description: '',
+    breadcrumb: '',
+    eyebrow: '',
+    exploreLink: '',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-rajasthan-960.webp',
+    storyImageCaption: 'Le fort de Mehrangarh, à Jodhpur',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  });
+  const [placesData, setPlacesData] = useState([]);
+  const [themesData, setThemesData] = useState([]);
+  const [prepData, setPrepData] = useState(null);
+  const [questionData, setQuestionData] = useState(null);
+  const [moreData, setMoreData] = useState(null);
+  const [ctaData, setCtaData] = useState(null);
+  const [whyData, setWhyData] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (!region) return;
+    // Fetch existing hero image for this region
+    fetch(`/api/admin/settings?key=page_${region}_hero`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.value) {
+          const parsed = JSON.parse(data.value);
+          if (parsed.bgImage) setHeroImage(parsed.bgImage);
+        } else {
+          setHeroImage(region === 'rajasthan' ? '/state-hero-rajasthan-1600.webp' : '');
+        }
+      })
+      .catch(console.error);
+
+    // Fetch guide details
+    fetch(`/api/admin/settings?key=page_${region}_guide`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.value) {
+          const parsed = JSON.parse(data.value);
+          setGuideData({
+            title: parsed.title || region.charAt(0).toUpperCase() + region.slice(1),
+            tagline: parsed.tagline || 'Palais, villes peintes et routes du désert.',
+            description: parsed.description || 'Le Rajasthan attire par ses palais, mais son intérêt se prolonge dans les marchés, les ateliers et les campagnes. Les grandes villes peuvent former l’ossature du voyage ; les étapes intermédiaires lui donnent une dimension plus personnelle.',
+            breadcrumb: parsed.breadcrumb || 'Toutes les destinations',
+            eyebrow: parsed.eyebrow || "État de l'Inde",
+            exploreLink: parsed.exploreLink || 'Explorer cette destination',
+            mapImage: parsed.mapImage || '/india-map-transparent.png',
+            nav1: parsed.nav1 || 'Histoire',
+            nav2: parsed.nav2 || 'Lieux à découvrir',
+            nav3: parsed.nav3 || 'Arts & métiers',
+            nav4: parsed.nav4 || 'À table',
+            nav5: parsed.nav5 || 'Fêtes',
+            nav6: parsed.nav6 || 'Votre voyage',
+            storyEyebrow: parsed.storyEyebrow || 'COMPRENDRE LE TERRITOIRE',
+            storyTitle: parsed.storyTitle || 'Une histoire, plusieurs regards.',
+            storyDesc1: parsed.storyDesc1 || 'Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne.',
+            storyDesc2: parsed.storyDesc2 || 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+            storyImage: parsed.storyImage || '/state-editorial-rajasthan-960.webp',
+            storyImageCaption: parsed.storyImageCaption || 'Le fort de Mehrangarh, à Jodhpur',
+            placesEyebrow: parsed.placesEyebrow || 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+            placesTitle: parsed.placesTitle || 'Les lieux, leurs histoires et votre regard.'
+          });
+        } else {
+          setGuideData({ 
+            title: region.charAt(0).toUpperCase() + region.slice(1),
+            tagline: 'Palais, villes peintes et routes du désert.',
+            description: 'Le Rajasthan attire par ses palais, mais son intérêt se prolonge dans les marchés, les ateliers et les campagnes. Les grandes villes peuvent former l’ossature du voyage ; les étapes intermédiaires lui donnent une dimension plus personnelle.',
+            breadcrumb: 'Toutes les destinations',
+            eyebrow: "État de l'Inde",
+            exploreLink: 'Explorer cette destination',
+            mapImage: '/india-map-transparent.png',
+            nav1: 'Histoire',
+            nav2: 'Lieux à découvrir',
+            nav3: 'Arts & métiers',
+            nav4: 'À table',
+            nav5: 'Fêtes',
+            nav6: 'Votre voyage',
+            storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+            storyTitle: 'Une histoire, plusieurs regards.',
+            storyDesc1: 'Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne.',
+            storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+            storyImage: '/state-editorial-rajasthan-960.webp',
+            storyImageCaption: 'Le fort de Mehrangarh, à Jodhpur',
+            placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+            placesTitle: 'Les lieux, leurs histoires et votre regard.'
+          });
+        }
+      })
+      .catch(console.error);
+
+    // Fetch places
+    fetch(`/api/admin/destinations/${region}/places`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data && data.data.length > 0) {
+          setPlacesData(data.data);
+        } else {
+          // Default data
+          setPlacesData([
+            { place_number: '01', place_name: 'Jaipur, une capitale organisée', description1: 'Jaipur fut fondée par Jai Singh II au XVIIIe siècle. Le plan de la ville, les marchés et les monuments donnent une lecture de l\'organisation d\'une capitale rajpute. Le City Palace, le Hawa Mahal et les ensembles voisins constituent des portes d\'entrée différentes vers son histoire et ses usages.', description2: 'Répartissez le programme entre architecture et vie urbaine. Une promenade dans un secteur choisi apporte des détails qui échappent à une journée consacrée uniquement aux grands monuments.', link_text: 'Repères sur Incredible India', link_url: '#' },
+            { place_number: '02', place_name: 'Jodhpur, autour de Mehrangarh', description1: 'Jodhpur s\'est développée autour de l\'histoire des Rathore et du Marwar. Mehrangarh domine la ville et donne un repère majeur pour comprendre les collections, l\'architecture et les paysages. Les quartiers anciens et les marchés offrent ensuite une approche plus proche des activités et des usages quotidiens.', description2: 'Associez la lecture du fort à une promenade dans la ville. Prévoyez des pauses et un temps suffisant pour les collections, afin de ne pas réduire cette étape à un simple panorama.', link_text: 'Repères sur Incredible India', link_url: '#' },
+            { place_number: '03', place_name: 'Udaipur, les lacs et la mémoire du Mewar', description1: 'Udaipur associe l\'histoire du Mewar aux paysages des Aravalli et de ses lacs. Le City Palace et le lac Pichola offrent deux lectures complémentaires : patrimoine architectural et géographie urbaine. Les rues, les lieux de culte et les espaces de création permettent d\'élargir la découverte au-delà des vues les plus connues.', description2: 'Une étape plus lente laisse la possibilité de marcher et de revenir vers les lieux appréciés. Nous choisissons les visites et les pauses selon votre curiosité, sans imposer une activité à chaque heure.', link_text: 'Repères sur Incredible India', link_url: '#' },
+            { place_number: '04', place_name: 'Jaisalmer, la ville et les paysages du Thar', description1: 'Jaisalmer associe un fort habité, des demeures sculptées et des lieux religieux à son histoire dans les échanges du désert. Le grès donne une unité visuelle aux monuments et aux quartiers. Les excursions vers le Thar offrent une autre expérience, qui ne se confond pas avec la découverte de la ville.', description2: 'Prévoyez des temps distincts pour l\'architecture et les paysages. Nous choisissons les sorties selon vos envies, avec un accueil et un programme précis plutôt qu\'une activité de désert ajoutée sans contexte.', link_text: 'Repères sur Incredible India', link_url: '#' }
+          ]);
+        }
+      })
+      .catch(console.error);
+
+    // Fetch themes
+    fetch(`/api/admin/destinations/${region}/themes`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data && data.data.length > 0) {
+          setThemesData(data.data);
+        } else {
+          setThemesData([
+            { theme_id: 'culture', eyebrow: 'LES GESTES ET LES RÉCITS', title: 'Arts, métiers et rencontres.', desc1: 'Les cours, les façades et les décors des palais constituent un premier langage visuel. Pour prolonger cette lecture, choisissez une rencontre autour d’une matière ou d’un objet, plutôt qu’une succession de boutiques sans explication des techniques.', desc2: 'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.', link_text: 'Découvrir les rencontres d’artisans', link_url: '/rencontres-artisans' },
+            { theme_id: 'saveurs', eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT', title: 'À table, un autre récit du lieu.', desc1: 'Dal baati churma réunit lentilles, pains de blé et préparation sucrée. Le laal maas propose des saveurs plus relevées ; le ghevar accompagne certaines célébrations. Ces préparations permettent de parler du climat et des habitudes régionales.', desc2: 'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.', link_text: '', link_url: '' },
+            { theme_id: 'fetes', eyebrow: 'LES TEMPS FORTS DU CALENDRIER', title: 'Fêtes et traditions vivantes.', desc1: 'Gangaur, Teej et la foire de Pushkar donnent des visages différents au calendrier. Une fête dans une ville et un grand rassemblement ne produisent pas la même expérience ; le choix dépend de votre curiosité et de votre aisance dans la foule.', desc2: 'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.', link_text: 'Explorer les inspirations culturelles', link_url: '/inspirations' }
+          ]);
+        }
+      })
+      .catch(console.error);
+
+    // Fetch preparation
+    fetch(`/api/admin/destinations/${region}/preparations`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setPrepData(data.data);
+        } else {
+          setPrepData({
+            eyebrow: 'VOTRE VOYAGE, À VOTRE RYTHME',
+            title: 'Les repères pour préparer.',
+            art1_title: 'Choisir la période',
+            art1_desc1: 'De novembre à février pour une première traversée ; les journées et les nuits n’ont pas toujours la même température.',
+            art1_desc2: 'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+            art1_link_text: 'Comprendre les saisons',
+            art1_link_url: '/quand-partir-inde',
+            art2_title: 'Dessiner le parcours',
+            art2_desc1: 'Choisir trois ou quatre bases selon la durée. Ajouter des villages qui s’inscrivent réellement sur la route, plutôt que des détours dictés par une longue liste de sites.',
+            art2_desc2: 'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+            art2_link_text: 'Parlons de votre voyage',
+            art2_link_url: '/creer-mon-voyage'
+          });
+        }
+      })
+      .catch(console.error);
+
+    // Fetch questions
+    fetch(`/api/admin/destinations/${region}/questions`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setQuestionData(data.data);
+        } else {
+          setQuestionData({
+            eyebrow: 'POUR PRÉCISER VOS ENVIES',
+            title: 'Deux questions avant de partir.',
+            q1_title: 'Quelles étapes choisir pour une première découverte ?',
+            q1_desc: 'Jaipur et Udaipur proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+            q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+            q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+          });
+        }
+      })
+      .catch(console.error);
+
+    // Fetch more
+    fetch(`/api/admin/destinations/${region}/more`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setMoreData(data.data);
+        } else {
+          setMoreData({
+            eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+            title: 'D’autres visages de l’Inde.',
+            nav1_text: 'Punjab',
+            nav1_url: '/destination-punjab',
+            nav2_text: 'Sikkim',
+            nav2_url: '/destination-sikkim',
+            nav3_text: 'Revenir à la carte',
+            nav3_url: '/destinations',
+            description: 'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+            source1_text: 'Rajasthan · vue d’ensemble',
+            source1_url: 'https://www.incredibleindia.gov.in/en/rajasthan',
+            source2_text: 'Jaipur, une capitale organisée',
+            source2_url: 'https://www.incredibleindia.gov.in/en/rajasthan/jaipur',
+            source3_text: 'Jodhpur, autour de Mehrangarh',
+            source3_url: 'https://www.incredibleindia.gov.in/en/rajasthan/jodhpur',
+            source4_text: 'Udaipur, les lacs et la mémoire du Mewar',
+            source4_url: 'https://www.incredibleindia.gov.in/en/rajasthan/udaipur',
+            source5_text: 'Jaisalmer, la ville et les paysages du Thar',
+            source5_url: 'https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer'
+          });
+        }
+      })
+      .catch(console.error);
+
+    // Fetch CTA
+    fetch(`/api/admin/destinations/${region}/cta`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setCtaData(data.data);
+        } else {
+          setCtaData({
+            eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+            title: 'Et si le Rajasthan devenait votre prochain voyage ?',
+            description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+            button_text: 'Parlons de votre voyage',
+            button_url: '/creer-mon-voyage'
+          });
+        }
+      })
+      .catch(console.error);
+
+    // Fetch Why
+    fetch(`/api/admin/destinations/${region}/why`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setWhyData(data.data);
+        } else {
+          setWhyData({
+            eyebrow: 'L’ATTENTION INDEORA',
+            title_start: 'Pourquoi voyager ',
+            title_em: 'avec Indeora ?',
+            link_text: 'Rencontrer notre équipe →',
+            link_url: '/a-propos',
+            box1_title: 'Experts locaux',
+            box1_desc: 'Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.',
+            box1_img: '',
+            box2_title: 'Voyages sur mesure',
+            box2_desc: 'Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme.',
+            box2_img: '',
+            box3_title: 'Guides privés',
+            box3_desc: 'Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.',
+            box3_img: '',
+            box4_title: 'Assistance voyage 24h/24 et 7j/7',
+            box4_desc: 'Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une experiencia fluide et sans souci.',
+            box4_img: ''
+          });
+        }
+      })
+      .catch(console.error);
+
+  }, [region]);
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('logo', file);
+    try {
+      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        setHeroImage(data.url);
+        setMessage('Image uploaded successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Upload failed.');
+      }
+    } catch (error) {
+      alert('Error uploading image.');
+    }
+  };
+
+  const handleMapImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('logo', file);
+    try {
+      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        setGuideData(prev => ({ ...prev, mapImage: data.url }));
+        setMessage('Map Image uploaded successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Upload failed.');
+      }
+    } catch (error) {
+      alert('Error uploading map image.');
+    }
+  };
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: `page_${region}_hero`,
+          value: { bgImage: heroImage }
+        })
+      });
+      if (res.ok) {
+        setMessage('Hero settings saved!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save settings.');
+      }
+    } catch (err) {
+      alert('Error saving settings.');
+    }
+    setIsSaving(false);
+  };
+
+  const handleSaveGuide = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: `page_${region}_guide`,
+          value: guideData
+        })
+      });
+      if (res.ok) {
+        setMessage('State Details saved!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save settings.');
+      }
+    } catch (err) {
+      alert('Error saving settings.');
+    }
+    setIsSaving(false);
+  };
+
+  const handleSavePlaces = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      // First save the places header texts inside guideData
+      await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: `page_${region}_guide`,
+          value: guideData
+        })
+      });
+
+      // Then save the places array
+      const res = await fetch(`/api/admin/destinations/${region}/places`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ places: placesData })
+      });
+      if (res.ok) {
+        setMessage('Places & Headers saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save places.');
+      }
+    } catch (err) {
+      alert('Error saving places.');
+    }
+    setIsSaving(false);
+  };
+
+  const updatePlace = (index, field, value) => {
+    const newPlaces = [...placesData];
+    newPlaces[index][field] = value;
+    setPlacesData(newPlaces);
+  };
+const resetPlace1 = () => {
+  setPlacesData(prev =>
+    prev.map((place, index) =>
+      index === 0
+        ? {
+            ...place,
+            place_number: '01',
+            place_name: 'Jaipur, une capitale organisée',
+            description1:
+              'Jaipur fut fondée par Jai Singh II au XVIIIe siècle. Le plan de la ville, les marchés et les monuments donnent une lecture de l’organisation d’une capitale rajpute. Le City Palace, le Hawa Mahal et les ensembles voisins constituent des portes d’entrée différentes vers son histoire et ses usages.',
+            description2:
+              'Répartissez le programme entre architecture et vie urbaine. Une promenade dans un secteur choisi apporte des détails qui échappent à une journée consacrée uniquement aux grands monuments.',
+            link_text: 'Repères sur Incredible India',
+            link_url: '#'
+          }
+        : place
+    )
+  );
+  setMessage('');
+};
+
+const savePlace1 = async () => {
+  if (!placesData[0] || !region) return;
+
+  setIsSaving(true);
+  setMessage('');
+
+  try {
+    const url = `/api/admin/destinations/${region}/places`;
+
+    const currentRes = await fetch(url, { cache: 'no-store' });
+    if (!currentRes.ok) {
+      throw new Error('Could not load saved places.');
+    }
+
+    const current = await currentRes.json();
+    if (!current.success || !Array.isArray(current.data)) {
+      throw new Error('Could not load saved places.');
+    }
+
+    const savedPlaces = [...current.data];
+    savedPlaces[0] = {
+      ...(savedPlaces[0] || {}),
+      ...placesData[0]
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ places: savedPlaces })
+    });
+
+    if (!res.ok) throw new Error('Failed to save Place 1.');
+
+    setMessage('Place 1 saved successfully!');
+  } catch (error) {
+    setMessage(error.message || 'Error saving Place 1.');
+  } finally {
+    setIsSaving(false);
+  }
+};
+const resetPlace2 = () => {
+  setPlacesData(prev =>
+    prev.map((place, index) =>
+      index === 1
+        ? {
+            ...place,
+            place_number: '02',
+            place_name: 'Jodhpur, autour de Mehrangarh',
+            description1:
+              'Jodhpur s’est développée autour de l’histoire des Rathore et du Marwar. Mehrangarh domine la ville et donne un repère majeur pour comprendre les collections, l’architecture et les paysages. Les quartiers anciens et les marchés offrent ensuite une approche plus proche des activités et des usages quotidiens.',
+            description2:
+              'Associez la lecture du fort à une promenade dans la ville. Prévoyez des pauses et un temps suffisant pour les collections, afin de ne pas réduire cette étape à un simple panorama.',
+            link_text: 'Repères sur Incredible India',
+            link_url: '#'
+          }
+        : place
+    )
+  );
+  setMessage('');
+};
+
+const savePlace2 = async () => {
+  if (!placesData[1] || !region) return;
+
+  setIsSaving(true);
+  setMessage('');
+
+  try {
+    const url = `/api/admin/destinations/${region}/places`;
+    const currentRes = await fetch(url, { cache: 'no-store' });
+
+    if (!currentRes.ok) {
+      throw new Error('Could not load saved places.');
+    }
+
+    const current = await currentRes.json();
+
+    if (!current.success || !Array.isArray(current.data)) {
+      throw new Error('Could not load saved places.');
+    }
+
+    const savedPlaces = [...current.data];
+
+    if (!savedPlaces[0]) {
+      throw new Error('Please save Place 1 first.');
+    }
+
+    savedPlaces[1] = {
+      ...(savedPlaces[1] || {}),
+      ...placesData[1]
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ places: savedPlaces })
+    });
+
+    if (!res.ok) throw new Error('Failed to save Place 2.');
+
+    setMessage('Place 2 saved successfully!');
+  } catch (error) {
+    setMessage(error.message || 'Error saving Place 2.');
+  } finally {
+    setIsSaving(false);
+  }
+};
+const resetPlace3 = () => {
+  setPlacesData(prev =>
+    prev.map((place, index) =>
+      index === 2
+        ? {
+            ...place,
+            place_number: '03',
+            place_name: 'Udaipur, les lacs et la mémoire du Mewar',
+            description1:
+              "Udaipur associe l'histoire du Mewar aux paysages des Aravalli et de ses lacs. Le City Palace et le lac Pichola offrent deux lectures complémentaires : patrimoine architectural et géographie urbaine. Les rues, les lieux de culte et les espaces de création permettent d'élargir la découverte au-delà des vues les plus connues.",
+            description2:
+              'Une étape plus lente laisse la possibilité de marcher et de revenir vers les lieux appréciés. Nous choisissons les visites et les pauses selon votre curiosité, sans imposer une activité à chaque heure.',
+            link_text: 'Repères sur Incredible India',
+            link_url: '#'
+          }
+        : place
+    )
+  );
+  setMessage('');
+};
+
+const savePlace3 = async () => {
+  if (!placesData[2] || !region) return;
+
+  setIsSaving(true);
+  setMessage('');
+
+  try {
+    const url = `/api/admin/destinations/${region}/places`;
+    const currentRes = await fetch(url, { cache: 'no-store' });
+
+    if (!currentRes.ok) {
+      throw new Error('Could not load saved places.');
+    }
+
+    const current = await currentRes.json();
+
+    if (!current.success || !Array.isArray(current.data)) {
+      throw new Error('Could not load saved places.');
+    }
+
+    const savedPlaces = [...current.data];
+
+    if (!savedPlaces[0] || !savedPlaces[1]) {
+      throw new Error('Please save Place 1 and Place 2 first.');
+    }
+
+    savedPlaces[2] = {
+      ...(savedPlaces[2] || {}),
+      ...placesData[2]
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ places: savedPlaces })
+    });
+
+    if (!res.ok) throw new Error('Failed to save Place 3.');
+
+    setMessage('Place 3 saved successfully!');
+  } catch (error) {
+    setMessage(error.message || 'Error saving Place 3.');
+  } finally {
+    setIsSaving(false);
+  }
+};
+  const resetPlace4 = () => {
+    setPlacesData(prev =>
+      prev.map((place, index) =>
+        index === 3
+          ? {
+              ...place,
+              place_number: '04',
+              place_name: 'Jaisalmer, la ville et les paysages du Thar',
+              description1:
+                "Jaisalmer associe un fort habité, des demeures sculptées et des lieux religieux à son histoire dans les échanges du désert. Le grès donne une unité visuelle aux monuments et aux quartiers. Les excursions vers le Thar offrent une autre expérience, qui ne se confond pas avec la découverte de la ville.",
+              description2:
+                "Prévoyez des temps distincts pour l'architecture et les paysages. Nous choisissons les sorties selon vos envies, avec un accueil et un programme précis plutôt qu'une activité de désert ajoutée sans contexte.",
+              link_text: 'Repères sur Incredible India',
+              link_url: '#'
+            }
+          : place
+      )
+    );
+
+    setMessage('');
+  };
+
+  const savePlace4 = async () => {
+    if (!placesData[3] || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/places`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved places.');
+      }
+
+      const current = await currentRes.json();
+
+      if (!current.success || !Array.isArray(current.data)) {
+        throw new Error('Could not load saved places.');
+      }
+
+      const savedPlaces = [...current.data];
+
+      if (!savedPlaces[0] || !savedPlaces[1] || !savedPlaces[2]) {
+        throw new Error('Please save Place 1, Place 2 and Place 3 first.');
+      }
+
+      savedPlaces[3] = {
+        ...(savedPlaces[3] || {}),
+        ...placesData[3]
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ places: savedPlaces })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Place 4.');
+      }
+      setMessage('Place 4 saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Place 4.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const resetCulture = () => {
+    setThemesData(prev =>
+      prev.map(theme =>
+        theme.theme_id === 'culture'
+          ? {
+              ...theme,
+              eyebrow: 'LES GESTES ET LES RÉCITS',
+              title: 'Arts, métiers et rencontres.',
+              desc1:
+                'Les cours, les façades et les décors des palais constituent un premier langage visuel. Pour prolonger cette lecture, choisissez une rencontre autour d’une matière ou d’un objet, plutôt qu’une succession de boutiques sans explication des techniques.',
+              desc2:
+                'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.',
+              link_text: 'Découvrir les rencontres d’artisans',
+              link_url: '/rencontres-artisans'
+            }
+          : theme
+      )
+    );
+
+    setMessage('');
+  };
+
+  const saveCulture = async () => {
+    const culture = themesData.find(
+      theme => theme.theme_id === 'culture'
+    );
+
+    if (!culture || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/themes`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved themes.');
+      }
+
+      const current = await currentRes.json();
+
+      if (!current.success || !Array.isArray(current.data)) {
+        throw new Error('Could not load saved themes.');
+      }
+
+      const savedThemes = [...current.data];
+      const cultureIndex = savedThemes.findIndex(
+        theme => theme.theme_id === 'culture'
+      );
+
+      if (cultureIndex === -1) {
+        savedThemes.push({ ...culture });
+      } else {
+        savedThemes[cultureIndex] = {
+          ...savedThemes[cultureIndex],
+          ...culture
+        };
+      }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ themes: savedThemes })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Culture.');
+      }
+
+      setMessage('Culture saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Culture.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const resetSaveurs = () => {
+    setThemesData(prev =>
+      prev.map(theme =>
+        theme.theme_id === 'saveurs'
+          ? {
+              ...theme,
+              eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT',
+              title: 'À table, un autre récit du lieu.',
+              desc1:
+                'Dal baati churma réunit lentilles, pains de blé et préparation sucrée. Le laal maas propose des saveurs plus relevées ; le ghevar accompagne certaines célébrations. Ces préparations permettent de parler du climat et des habitudes régionales.',
+              desc2:
+                'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.',
+              link_text: '',
+              link_url: ''
+            }
+          : theme
+      )
+    );
+
+    setMessage('');
+  };
+
+  const saveSaveurs = async () => {
+    const saveurs = themesData.find(
+      theme => theme.theme_id === 'saveurs'
+    );
+
+    if (!saveurs || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/themes`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved themes.');
+      }
+
+      const current = await currentRes.json();
+
+      if (!current.success || !Array.isArray(current.data)) {
+        throw new Error('Could not load saved themes.');
+      }
+
+      const savedThemes = [...current.data];
+      const saveursIndex = savedThemes.findIndex(
+        theme => theme.theme_id === 'saveurs'
+      );
+
+      if (saveursIndex === -1) {
+        savedThemes.push({ ...saveurs });
+      } else {
+        savedThemes[saveursIndex] = {
+          ...savedThemes[saveursIndex],
+          ...saveurs
+        };
+      }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ themes: savedThemes })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Saveurs.');
+      }
+
+      setMessage('Saveurs saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Saveurs.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+    const resetFetes = () => {
+    setThemesData(prev =>
+      prev.map(theme =>
+        theme.theme_id === 'fetes'
+          ? {
+              ...theme,
+              eyebrow: 'LES TEMPS FORTS DU CALENDRIER',
+              title: 'Fêtes et traditions vivantes.',
+              desc1:
+                'Gangaur, Teej et la foire de Pushkar donnent des visages différents au calendrier. Une fête dans une ville et un grand rassemblement ne produisent pas la même expérience ; le choix dépend de votre curiosité et de votre aisance dans la foule.',
+              desc2:
+                'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.',
+              link_text: 'Explorer les inspirations culturelles',
+              link_url: '/inspirations'
+            }
+          : theme
+      )
+    );
+
+    setMessage('');
+  };
+
+  const saveFetes = async () => {
+    const fetes = themesData.find(
+      theme => theme.theme_id === 'fetes'
+    );
+
+    if (!fetes || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/themes`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved themes.');
+      }
+
+      const current = await currentRes.json();
+
+      if (!current.success || !Array.isArray(current.data)) {
+        throw new Error('Could not load saved themes.');
+      }
+
+      const savedThemes = [...current.data];
+      const fetesIndex = savedThemes.findIndex(
+        theme => theme.theme_id === 'fetes'
+      );
+
+      if (fetesIndex === -1) {
+        savedThemes.push({ ...fetes });
+      } else {
+        savedThemes[fetesIndex] = {
+          ...savedThemes[fetesIndex],
+          ...fetes
+        };
+      }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ themes: savedThemes })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Fêtes.');
+      }
+
+      setMessage('Fêtes saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Fêtes.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const handleSaveThemes = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${region}/themes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ themes: themesData })
+      });
+      if (res.ok) {
+        setMessage('Themes saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save themes.');
+      }
+    } catch (err) {
+      alert('Error saving themes.');
+    }
+    setIsSaving(false);
+  };
+
+  const updateTheme = (index, field, value) => {
+    const newThemes = [...themesData];
+    newThemes[index][field] = value;
+    setThemesData(newThemes);
+  };
+  const resetPrepArticle1 = () => {
+    setPrepData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        art1_title: 'Choisir la période',
+        art1_desc1:
+          'De novembre à février pour une première traversée ; les journées et les nuits n’ont pas toujours la même température.',
+        art1_desc2:
+          'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+        art1_link_text: 'Comprendre les saisons',
+        art1_link_url: '/quand-partir-inde'
+      };
+    });
+
+    setMessage('');
+  };
+
+  const savePrepArticle1 = async () => {
+    if (!prepData || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/preparations`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved preparation.');
+      }
+
+      const current = await currentRes.json();
+
+      if (
+        !current.success ||
+        !current.data ||
+        typeof current.data !== 'object' ||
+        Array.isArray(current.data)
+      ) {
+        throw new Error('Please save Preparation once first.');
+      }
+
+      const preparation = {
+        ...current.data,
+        art1_title: prepData.art1_title,
+        art1_desc1: prepData.art1_desc1,
+        art1_desc2: prepData.art1_desc2,
+        art1_link_text: prepData.art1_link_text,
+        art1_link_url: prepData.art1_link_url
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preparation })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Article 1.');
+      }
+
+      setMessage('Article 1 saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Article 1.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const handleSavePrep = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${region}/preparations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preparation: prepData })
+      });
+      if (res.ok) {
+        setMessage('Preparation saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save preparation.');
+      }
+    } catch (err) {
+      alert('Error saving preparation.');
+    }
+    setIsSaving(false);
+  };
+  const resetPrepArticle2 = () => {
+    setPrepData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        art2_title: 'Dessiner le parcours',
+        art2_desc1:
+          'Choisir trois ou quatre bases selon la durée. Ajouter des villages qui s’inscrivent réellement sur la route, plutôt que des détours dictés par une longue liste de sites.',
+        art2_desc2:
+          'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+        art2_link_text: 'Parlons de votre voyage',
+        art2_link_url: '/creer-mon-voyage'
+      };
+    });
+
+    setMessage('');
+  };
+
+  const savePrepArticle2 = async () => {
+    if (!prepData || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/preparations`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved preparation.');
+      }
+
+      const current = await currentRes.json();
+
+      if (
+        !current.success ||
+        !current.data ||
+        typeof current.data !== 'object' ||
+        Array.isArray(current.data)
+      ) {
+        throw new Error('Please save Preparation once first.');
+      }
+
+      const preparation = {
+        ...current.data,
+        art2_title: prepData.art2_title,
+        art2_desc1: prepData.art2_desc1,
+        art2_desc2: prepData.art2_desc2,
+        art2_link_text: prepData.art2_link_text,
+        art2_link_url: prepData.art2_link_url
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preparation })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Article 2.');
+      }
+
+      setMessage('Article 2 saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Article 2.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+    const resetQuestion1 = () => {
+    setQuestionData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        q1_title: 'Quelles étapes choisir pour une première découverte ?',
+        q1_desc:
+          'Jaipur et Udaipur proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.'
+      };
+    });
+
+    setMessage('');
+  };
+  const resetMoreDescription = () => {
+    setMoreData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        description:
+          'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.'
+      };
+    });
+
+    setMessage('');
+  };
+
+  const saveMoreDescription = async () => {
+    if (!moreData || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/more`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved More section.');
+      }
+
+      const current = await currentRes.json();
+
+      if (
+        !current.success ||
+        !current.data ||
+        typeof current.data !== 'object' ||
+        Array.isArray(current.data)
+      ) {
+        throw new Error('Please save More section once first.');
+      }
+
+      const more = {
+        ...current.data,
+        description: moreData.description
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ more })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Description.');
+      }
+
+      setMessage('Description saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Description.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const saveQuestion1 = async () => {
+    if (!questionData || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/questions`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved questions.');
+      }
+
+      const current = await currentRes.json();
+
+      if (
+        !current.success ||
+        !current.data ||
+        typeof current.data !== 'object' ||
+        Array.isArray(current.data)
+      ) {
+        throw new Error('Please save Questions once first.');
+      }
+
+      const question = {
+        ...current.data,
+        q1_title: questionData.q1_title,
+        q1_desc: questionData.q1_desc
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Question 1.');
+      }
+
+      setMessage('Question 1 saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Question 1.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const resetQuestion2 = () => {
+    setQuestionData(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+        q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+      };
+    });
+    setMessage('');
+  };
+
+  const saveQuestion2 = async () => {
+    if (!questionData || !region) return;
+    setIsSaving(true);
+    setMessage('');
+    try {
+      const url = `/api/admin/destinations/${region}/questions`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+      if (!currentRes.ok) throw new Error('Could not load saved questions.');
+      const current = await currentRes.json();
+      if (!current.success || !current.data || typeof current.data !== 'object' || Array.isArray(current.data)) {
+        throw new Error('Please save Questions once first.');
+      }
+      const question = {
+        ...current.data,
+        q2_title: questionData.q2_title,
+        q2_desc: questionData.q2_desc
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      if (!res.ok) throw new Error('Failed to save Question 2.');
+      setMessage('Question 2 saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Question 2.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleSaveQuestion = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${region}/questions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: questionData })
+      });
+      if (res.ok) {
+        setMessage('Questions saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save questions.');
+      }
+    } catch (err) {
+      alert('Error saving questions.');
+    }
+    setIsSaving(false);
+  };
+  const resetTopLinks = () => {
+    setMoreData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        nav1_text: 'Punjab',
+        nav1_url: '/destination-punjab',
+        nav2_text: 'Sikkim',
+        nav2_url: '/destination-sikkim',
+        nav3_text: 'Revenir à la carte',
+        nav3_url: '/destinations'
+      };
+    });
+
+    setMessage('');
+  };
+
+  const saveTopLinks = async () => {
+    if (!moreData || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/more`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved More section.');
+      }
+
+      const current = await currentRes.json();
+
+      if (
+        !current.success ||
+        !current.data ||
+        typeof current.data !== 'object' ||
+        Array.isArray(current.data)
+      ) {
+        throw new Error('Please save More section once first.');
+      }
+
+      const more = {
+        ...current.data,
+        nav1_text: moreData.nav1_text,
+        nav1_url: moreData.nav1_url,
+        nav2_text: moreData.nav2_text,
+        nav2_url: moreData.nav2_url,
+        nav3_text: moreData.nav3_text,
+        nav3_url: moreData.nav3_url
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ more })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Top Links.');
+      }
+
+      setMessage('Top Links saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Top Links.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+    const resetSourceLinks = () => {
+    setMoreData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        source1_text: 'Rajasthan · vue d’ensemble',
+        source1_url: 'https://www.incredibleindia.gov.in/en/rajasthan',
+        source2_text: 'Jaipur, une capitale organisée',
+        source2_url: 'https://www.incredibleindia.gov.in/en/rajasthan/jaipur',
+        source3_text: 'Jodhpur, autour de Mehrangarh',
+        source3_url: 'https://www.incredibleindia.gov.in/en/rajasthan/jodhpur',
+        source4_text: 'Udaipur, les lacs et la mémoire du Mewar',
+        source4_url: 'https://www.incredibleindia.gov.in/en/rajasthan/udaipur',
+        source5_text: 'Jaisalmer, la ville et les paysages du Thar',
+        source5_url: 'https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer'
+      };
+    });
+
+    setMessage('');
+  };
+  const resetCta = () => {
+    setCtaData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+        title: 'Et si le Rajasthan devenait votre prochain voyage ?',
+        description:
+          'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+        button_text: 'Parlons de votre voyage',
+        button_url: '/creer-mon-voyage'
+      };
+    });
+
+    setMessage('');
+  };
+  const saveSourceLinks = async () => {
+    if (!moreData || !region) return;
+
+    setIsSaving(true);
+    setMessage('');
+
+    try {
+      const url = `/api/admin/destinations/${region}/more`;
+      const currentRes = await fetch(url, { cache: 'no-store' });
+
+      if (!currentRes.ok) {
+        throw new Error('Could not load saved More section.');
+      }
+
+      const current = await currentRes.json();
+
+      if (
+        !current.success ||
+        !current.data ||
+        typeof current.data !== 'object' ||
+        Array.isArray(current.data)
+      ) {
+        throw new Error('Please save More section once first.');
+      }
+
+      const more = {
+        ...current.data,
+        source1_text: moreData.source1_text,
+        source1_url: moreData.source1_url,
+        source2_text: moreData.source2_text,
+        source2_url: moreData.source2_url,
+        source3_text: moreData.source3_text,
+        source3_url: moreData.source3_url,
+        source4_text: moreData.source4_text,
+        source4_url: moreData.source4_url,
+        source5_text: moreData.source5_text,
+        source5_url: moreData.source5_url
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ more })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to save Sources Links.');
+      }
+
+      setMessage('Sources Links saved successfully!');
+    } catch (error) {
+      setMessage(error.message || 'Error saving Sources Links.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+  const handleSaveMore = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${region}/more`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ more: moreData })
+      });
+      if (res.ok) {
+        setMessage('More section saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save more section.');
+      }
+    } catch (err) {
+      alert('Error saving more section.');
+    }
+    setIsSaving(false);
+  };
+
+  const handleSaveCta = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${region}/cta`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cta: ctaData })
+      });
+      if (res.ok) {
+        setMessage('CTA section saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save CTA section.');
+      }
+    } catch (err) {
+      alert('Error saving CTA section.');
+    }
+    setIsSaving(false);
+  };
+  const resetWhyIndeora = () => {
+    setWhyData(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        eyebrow: 'L’ATTENTION INDEORA',
+        title_start: 'Pourquoi voyager ',
+        title_em: 'avec Indeora ?',
+        link_text: 'Rencontrer notre équipe →',
+        link_url: '/a-propos',
+
+        box1_title: 'Experts locaux',
+        box1_desc:
+          'Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.',
+        box1_img: '',
+
+        box2_title: 'Voyages sur mesure',
+        box2_desc:
+          'Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme.',
+        box2_img: '',
+
+        box3_title: 'Guides privés',
+        box3_desc:
+          'Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.',
+        box3_img: '',
+
+        box4_title: 'Assistance voyage 24h/24 et 7j/7',
+        box4_desc:
+          'Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une experiencia fluide et sans souci.',
+        box4_img: ''
+      };
+    });
+
+    setMessage('');
+  };
+  const handleSaveWhy = async (e) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/admin/destinations/${region}/why`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ why: whyData })
+      });
+      if (res.ok) {
+        setMessage('Why section saved successfully!');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Failed to save Why section.');
+      }
+    } catch (err) {
+      alert('Error saving Why section.');
+    }
+    setIsSaving(false);
+  };
+
+  const handleWhyImageUpload = async (e, boxIndex) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('image', file);
+    try {
+      const res = await fetch('/api/admin/destinations/upload-image', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        setWhyData(prev => ({ ...prev, [`box${boxIndex}_img`]: data.url }));
+        setMessage(`Image uploaded for box ${boxIndex}!`);
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        alert('Upload failed.');
+      }
+    } catch (error) {
+      alert('Error uploading image.');
+    }
+  };
+
+  return (
+    <div className="flex-1 bg-gray-50 overflow-y-auto">
+      <div className="p-8 w-full mx-auto space-y-8">
+        <div className="flex items-center gap-4">
+          <a href="/admin/destinations" className="text-gray-500 hover:text-gray-900 transition flex items-center gap-2 font-medium">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Destinations
+          </a>
+          <h1 className="text-3xl font-bold text-gray-900 capitalize ml-4">
+            Manage {region}
+          </h1>
+        </div>
+
+        {message && (
+          <div className="bg-green-50 text-green-700 p-4 rounded-lg border border-green-200">
+            {message}
+          </div>
+        )}
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Hero Section</h3>
+          <form onSubmit={handleSave} className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Background Image</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+              {(heroImage || (region === 'rajasthan' ? '/state-hero-rajasthan-1600.webp' : '')) && (
+                <div className="mt-4">
+                  <p className="text-sm text-gray-500 mb-2">Current Image Preview:</p>
+                  <img src={heroImage || (region === 'rajasthan' ? '/state-hero-rajasthan-1600.webp' : '')} alt="Hero Preview" className="h-40 w-auto object-cover rounded-lg shadow-sm border" />
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+  
+
+  <button
+    type="button"
+    disabled={isSaving}
+    onClick={(e) => {
+      setHeroImage(
+        region === 'rajasthan'
+          ? '/state-hero-rajasthan-1600.webp'
+          : ''
+      );
+      setMessage('');
+      e.currentTarget.form?.reset();
+    }}
+    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+  >
+    Reset Hero Settings
+  </button>
+</div>
+          </form>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">State Details</h3>
+          <form onSubmit={handleSaveGuide} className="space-y-6">
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Breadcrumb (e.g. Toutes les destinations)</label>
+                  <input type="text" value={guideData.breadcrumb || ''} onChange={e => setGuideData(prev => ({...prev, breadcrumb: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Toutes les destinations" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Eyebrow (e.g. État de l'Inde)</label>
+                  <input type="text" value={guideData.eyebrow || ''} onChange={e => setGuideData(prev => ({...prev, eyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="État de l'Inde" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">State Title</label>
+                <input type="text" value={guideData.title} onChange={e => setGuideData(prev => ({...prev, title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="e.g. Rajasthan" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
+                <input type="text" value={guideData.tagline} onChange={e => setGuideData(prev => ({...prev, tagline: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="e.g. Palais, villes peintes..." />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea rows="4" value={guideData.description} onChange={e => setGuideData(prev => ({...prev, description: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Le Rajasthan attire..."></textarea>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Explore Link Text</label>
+                <input type="text" value={guideData.exploreLink || ''} onChange={e => setGuideData(prev => ({...prev, exploreLink: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Explorer cette destination" />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Map Image Upload</label>
+                <input type="file" accept="image/*" onChange={handleMapImageUpload} className="w-full px-4 py-2 border rounded-lg focus:outline-none" />
+                {guideData.mapImage && (
+                  <div className="mt-4">
+                    <p className="text-sm text-gray-500 mb-2">Current Map Image:</p>
+                    <img src={guideData.mapImage} alt="Map Preview" className="h-32 w-auto object-contain border rounded-lg" />
+                  </div>
+                )}
+                <p className="text-xs text-gray-500 mt-1">Leave empty to keep the default SVG map.</p>
+<div className="flex flex-wrap gap-4">
+  <button
+    type="submit"
+    disabled={isSaving}
+    className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+  >
+    {isSaving ? 'Saving...' : 'Save Story Details'}
+  </button>
+
+  <button
+    type="button"
+    disabled={isSaving}
+    onClick={() => {
+      setGuideData(prev => ({
+        ...prev,
+        storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+        storyTitle: 'Une histoire, plusieurs regards.',
+        storyDesc1:
+          'Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne.',
+        storyDesc2:
+          'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+        storyImage: '/state-editorial-rajasthan-960.webp',
+        storyImageCaption: 'Le fort de Mehrangarh, à Jodhpur'
+      }));
+      setMessage('');
+    }}
+    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+  >
+    Reset Story Details
+  </button>
+</div>                                  
+              </div>
+
+              <div className="border-t pt-6 mt-6">
+                <h4 className="text-lg font-medium text-gray-800 mb-4">Navigation Menu</h4>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nav Item 1</label>
+                    <input type="text" value={guideData.nav1 || ''} onChange={e => setGuideData(prev => ({...prev, nav1: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Histoire" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nav Item 2</label>
+                    <input type="text" value={guideData.nav2 || ''} onChange={e => setGuideData(prev => ({...prev, nav2: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Lieux à découvrir" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nav Item 3</label>
+                    <input type="text" value={guideData.nav3 || ''} onChange={e => setGuideData(prev => ({...prev, nav3: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Arts & métiers" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nav Item 4</label>
+                    <input type="text" value={guideData.nav4 || ''} onChange={e => setGuideData(prev => ({...prev, nav4: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="À table" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nav Item 5</label>
+                    <input type="text" value={guideData.nav5 || ''} onChange={e => setGuideData(prev => ({...prev, nav5: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Fêtes" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nav Item 6</label>
+                    <input type="text" value={guideData.nav6 || ''} onChange={e => setGuideData(prev => ({...prev, nav6: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Votre voyage" />
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-4">
+  <button
+    type="button"
+    disabled={isSaving}
+    onClick={() => {
+      setGuideData(prev => ({
+        ...prev,
+        nav1: 'Histoire',
+        nav2: 'Lieux à découvrir',
+        nav3: 'Arts & métiers',
+        nav4: 'À table',
+        nav5: 'Fêtes',
+        nav6: 'Votre voyage'
+      }));
+      setMessage('');
+    }}
+    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+  >
+    Reset Navigation
+  </button>
+</div>
+              </div>
+
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Navigation </button>
+
+              <div className="border-t pt-6 mt-6">
+                <h4 className="text-lg font-medium text-gray-800 mb-4">Story Section (Histoire)</h4>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Eyebrow</label>
+                    <input type="text" value={guideData.storyEyebrow || ''} onChange={e => setGuideData(prev => ({...prev, storyEyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="COMPRENDRE LE TERRITOIRE" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                    <input type="text" value={guideData.storyTitle || ''} onChange={e => setGuideData(prev => ({...prev, storyTitle: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Une histoire, plusieurs regards." />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Description Paragraph 1</label>
+                    <textarea rows="3" value={guideData.storyDesc1 || ''} onChange={e => setGuideData(prev => ({...prev, storyDesc1: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Le Rajasthan relie..."></textarea>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Description Paragraph 2</label>
+                    <textarea rows="3" value={guideData.storyDesc2 || ''} onChange={e => setGuideData(prev => ({...prev, storyDesc2: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Un monument devient plus lisible..."></textarea>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Image Upload</label>
+                    <input type="file" accept="image/*" onChange={async (e) => {
+                      const file = e.target.files[0];
+                      if (!file) return;
+                      const formData = new FormData();
+                      formData.append('logo', file);
+                      try {
+                        const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                        const data = await res.json();
+                        if (data.success) {
+                          setGuideData(prev => ({ ...prev, storyImage: data.url }));
+                          setMessage('Story Image uploaded successfully!');
+                          setTimeout(() => setMessage(''), 3000);
+                        } else {
+                          alert('Upload failed.');
+                        }
+                      } catch (error) {
+                        alert('Error uploading story image.');
+                      }
+                    }} className="w-full px-4 py-2 border rounded-lg focus:outline-none" />
+                    {(guideData.storyImage || '/state-editorial-rajasthan-960.webp') && (
+                      <div className="mt-4">
+                        <p className="text-sm text-gray-500 mb-2">Current Image Preview:</p>
+                        <img src={guideData.storyImage || '/state-editorial-rajasthan-960.webp'} alt="Story Preview" className="h-40 w-auto object-cover rounded-lg shadow-sm border" />
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Image Caption</label>
+                    <input type="text" value={guideData.storyImageCaption || ''} onChange={e => setGuideData(prev => ({...prev, storyImageCaption: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Le fort de Mehrangarh, à Jodhpur" />
+                  </div>
+         <div className="flex flex-wrap gap-4">
+  <button
+    type="submit"
+    disabled={isSaving}
+    className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+  >
+    Story Section (Histoire)
+  </button>
+
+  <button
+    type="button"
+    disabled={isSaving}
+    onClick={() => {
+      setGuideData(prev => ({
+        ...prev,
+        storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+        storyTitle: 'Une histoire, plusieurs regards.',
+        storyDesc1:
+          'Le Rajasthan relie les anciennes cours rajputes aux paysages du Thar et des Aravalli. Les forts et les palais racontent l’organisation du pouvoir, mais les villes habitées, les marchés et les villages donnent au patrimoine sa dimension quotidienne.',
+        storyDesc2:
+          'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+        storyImage: '/state-editorial-rajasthan-960.webp',
+        storyImageCaption: 'Le fort de Mehrangarh, à Jodhpur'
+      }));
+      setMessage('');
+    }}
+    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+  >
+    Reset Story Sections
+  </button>
+</div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Places to Visit</h3>
+          <form onSubmit={handleSavePlaces} className="space-y-6">
+            <div className="grid grid-cols-1 gap-6 mb-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Eyebrow</label>
+                <input type="text" value={guideData.placesEyebrow || ''} onChange={e => setGuideData(prev => ({...prev, placesEyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="DES ÉTAPES À CHOISIR SELON VOS ENVIES" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+                <input type="text" value={guideData.placesTitle || ''} onChange={e => setGuideData(prev => ({...prev, placesTitle: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" placeholder="Les lieux, leurs histoires et votre regard." />
+              </div>
+            </div>
+            
+            {placesData.map((place, index) => (
+              <div key={index} className="p-4 border rounded-lg bg-gray-50 space-y-4">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="font-semibold text-gray-700">Place {index + 1}</h4>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Number (e.g. 01)</label>
+                    <input type="text" value={place.place_number || ''} onChange={e => updatePlace(index, 'place_number', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Name / Title</label>
+                    <input type="text" value={place.place_name || ''} onChange={e => updatePlace(index, 'place_name', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description Paragraph 1</label>
+                  <textarea rows="3" value={place.description1 || ''} onChange={e => updatePlace(index, 'description1', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description Paragraph 2</label>
+                  <textarea rows="3" value={place.description2 || ''} onChange={e => updatePlace(index, 'description2', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Link Text</label>
+                    <input type="text" value={place.link_text || ''} onChange={e => updatePlace(index, 'link_text', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Link URL</label>
+                    <input type="text" value={place.link_url || ''} onChange={e => updatePlace(index, 'link_url', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+
+                {index === 0 && (
+                  <div className="flex flex-wrap gap-4">
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={savePlace1}
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                    >
+                      {isSaving ? 'Saving...' : 'Save Place 1'}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={resetPlace1}
+                      className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                    >
+                      Reset Place 1
+                    </button>
+                  </div>
+                )}
+              {index === 1 && (
+  <div className="flex flex-wrap gap-4">
+    <button
+      type="button"
+      disabled={isSaving}
+      onClick={savePlace2}
+      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+    >
+      {isSaving ? 'Saving...' : 'Save Place 2'}
+    </button>
+
+    <button
+      type="button"
+      disabled={isSaving}
+      onClick={resetPlace2}
+      className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+    >
+      Reset Place 2
+    </button>
+  </div>
+)}
+              {index === 2 && (
+  <div className="flex flex-wrap gap-4">
+    <button
+      type="button"
+      disabled={isSaving}
+      onClick={savePlace3}
+      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+    >
+      {isSaving ? 'Saving...' : 'Save Place 3'}
+    </button>
+
+    <button
+      type="button"
+      disabled={isSaving}
+      onClick={resetPlace3}
+      className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+    >
+      Reset Place 3
+    </button>
+  </div>
+)}
+              {index === 3 && (
+                <div className="flex flex-wrap gap-4">
+                  <button
+                    type="button"
+                    disabled={isSaving}
+                    onClick={savePlace4}
+                    className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                  >
+                    {isSaving ? 'Saving...' : 'Save Place 4'}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isSaving}
+                    onClick={resetPlace4}
+                    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                  >
+                    Reset Place 4
+                  </button>
+                </div>
+              )}
+              </div>
+            ))}
+            <div className="flex gap-4">
+              <button type="button" onClick={() => setPlacesData([...placesData, { place_number: '', place_name: '', description1: '', description2: '', link_text: '', link_url: '' }])} className="px-6 py-3 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300 transition">Add Place</button>
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Places</button>
+            </div>
+          </form>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Themes (Culture, Saveurs, Fêtes)</h3>
+          <form onSubmit={handleSaveThemes} className="space-y-6">
+            {themesData.map((theme, index) => (
+              <div key={index} className="p-4 border rounded-lg bg-gray-50 space-y-4">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="font-semibold text-gray-700">Theme: {theme.theme_id}</h4>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Eyebrow</label>
+                    <input type="text" value={theme.eyebrow || ''} onChange={e => updateTheme(index, 'eyebrow', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                    <input type="text" value={theme.title || ''} onChange={e => updateTheme(index, 'title', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description Paragraph 1</label>
+                  <textarea rows="3" value={theme.desc1 || ''} onChange={e => updateTheme(index, 'desc1', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description Paragraph 2</label>
+                  <textarea rows="3" value={theme.desc2 || ''} onChange={e => updateTheme(index, 'desc2', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Link Text</label>
+                    <input type="text" value={theme.link_text || ''} onChange={e => updateTheme(index, 'link_text', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Link URL</label>
+                    <input type="text" value={theme.link_url || ''} onChange={e => updateTheme(index, 'link_url', e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                {theme.theme_id === 'culture' && (
+                  <div className="flex flex-wrap gap-4">
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={saveCulture}
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                    >
+                      {isSaving ? 'Saving...' : 'Save Culture'}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={resetCulture}
+                      className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                    >
+                      Reset Culture
+                    </button>
+                  </div>
+                )}
+                                {theme.theme_id === 'saveurs' && (
+                  <div className="flex flex-wrap gap-4">
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={saveSaveurs}
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                    >
+                      {isSaving ? 'Saving...' : 'Save Saveurs'}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={resetSaveurs}
+                      className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                    >
+                      Reset Saveurs
+                    </button>
+                  </div>
+                )}
+                {theme.theme_id === 'fetes' && (
+                  <div className="flex flex-wrap gap-4">
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={saveFetes}
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                    >
+                      {isSaving ? 'Saving...' : 'Save Fêtes'}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={resetFetes}
+                      className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                    >
+                      Reset Fêtes
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+            <div className="flex gap-4">
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Themes</button>
+            </div>
+          </form>
+        </div>
+
+        {prepData && (
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Préparer (VOTRE VOYAGE, À VOTRE RYTHME)</h3>
+          <form onSubmit={handleSavePrep} className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Eyebrow</label>
+                <input type="text" value={prepData.eyebrow || ''} onChange={e => setPrepData(prev => ({...prev, eyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+                <input type="text" value={prepData.title || ''} onChange={e => setPrepData(prev => ({...prev, title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+            </div>
+
+            <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+              <h4 className="font-semibold text-gray-700">Article 1: Choisir la période</h4>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                <input type="text" value={prepData.art1_title || ''} onChange={e => setPrepData(prev => ({...prev, art1_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Desc 1</label>
+                <textarea rows="2" value={prepData.art1_desc1 || ''} onChange={e => setPrepData(prev => ({...prev, art1_desc1: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Desc 2</label>
+                <textarea rows="2" value={prepData.art1_desc2 || ''} onChange={e => setPrepData(prev => ({...prev, art1_desc2: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link Text</label>
+                  <input type="text" value={prepData.art1_link_text || ''} onChange={e => setPrepData(prev => ({...prev, art1_link_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link URL</label>
+                  <input type="text" value={prepData.art1_link_url || ''} onChange={e => setPrepData(prev => ({...prev, art1_link_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                              <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={savePrepArticle1}
+                  className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                >
+                  {isSaving ? 'Saving...' : 'Save Article 1'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={resetPrepArticle1}
+                  className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                >
+                  Reset Article 1
+                </button>
+              </div>
+              </div>
+            </div>
+
+            <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+              <h4 className="font-semibold text-gray-700">Article 2: Dessiner le parcours</h4>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                <input type="text" value={prepData.art2_title || ''} onChange={e => setPrepData(prev => ({...prev, art2_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Desc 1</label>
+                <textarea rows="2" value={prepData.art2_desc1 || ''} onChange={e => setPrepData(prev => ({...prev, art2_desc1: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Desc 2</label>
+                <textarea rows="2" value={prepData.art2_desc2 || ''} onChange={e => setPrepData(prev => ({...prev, art2_desc2: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link Text</label>
+                  <input type="text" value={prepData.art2_link_text || ''} onChange={e => setPrepData(prev => ({...prev, art2_link_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link URL</label>
+                  <input type="text" value={prepData.art2_link_url || ''} onChange={e => setPrepData(prev => ({...prev, art2_link_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={savePrepArticle2}
+                  className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                >
+                  {isSaving ? 'Saving...' : 'Save Article 2'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={resetPrepArticle2}
+                  className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                >
+                  Reset Article 2
+                </button>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Preparation</button>
+            </div>
+          </form>
+        </div>
+        )}
+
+        {questionData && (
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8 mb-16">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Questions (POUR PRÉCISER VOS ENVIES)</h3>
+          <form onSubmit={handleSaveQuestion} className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Eyebrow</label>
+                <input type="text" value={questionData.eyebrow || ''} onChange={e => setQuestionData(prev => ({...prev, eyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+                <input type="text" value={questionData.title || ''} onChange={e => setQuestionData(prev => ({...prev, title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+            </div>
+
+            <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+              <h4 className="font-semibold text-gray-700">Question 1</h4>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                <input type="text" value={questionData.q1_title || ''} onChange={e => setQuestionData(prev => ({...prev, q1_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea rows="3" value={questionData.q1_desc || ''} onChange={e => setQuestionData(prev => ({...prev, q1_desc: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+              </div>
+                            <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={saveQuestion1}
+                  className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                >
+                  {isSaving ? 'Saving...' : 'Save Question 1'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={resetQuestion1}
+                  className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                >
+                  Reset Question 1
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+              <h4 className="font-semibold text-gray-700">Question 2</h4>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                <input type="text" value={questionData.q2_title || ''} onChange={e => setQuestionData(prev => ({...prev, q2_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea rows="3" value={questionData.q2_desc || ''} onChange={e => setQuestionData(prev => ({...prev, q2_desc: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+              </div>
+              <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={saveQuestion2}
+                  className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                >
+                  {isSaving ? 'Saving...' : 'Save Question 2'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={resetQuestion2}
+                  className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                >
+                  Reset Question 2
+                </button>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Questions</button>
+            </div>
+          </form>
+        </div>
+        )}
+
+        {moreData && (
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8 mb-16">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">More (POURSUIVRE LA DÉCOUVERTE)</h3>
+          <form onSubmit={handleSaveMore} className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Eyebrow</label>
+                <input type="text" value={moreData.eyebrow || ''} onChange={e => setMoreData(prev => ({...prev, eyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+                <input type="text" value={moreData.title || ''} onChange={e => setMoreData(prev => ({...prev, title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+            </div>
+
+            <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+              <h4 className="font-semibold text-gray-700">Top Links</h4>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link 1 Text</label>
+                  <input type="text" value={moreData.nav1_text || ''} onChange={e => setMoreData(prev => ({...prev, nav1_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link 1 URL</label>
+                  <input type="text" value={moreData.nav1_url || ''} onChange={e => setMoreData(prev => ({...prev, nav1_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link 2 Text</label>
+                  <input type="text" value={moreData.nav2_text || ''} onChange={e => setMoreData(prev => ({...prev, nav2_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link 2 URL</label>
+                  <input type="text" value={moreData.nav2_url || ''} onChange={e => setMoreData(prev => ({...prev, nav2_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link 3 Text</label>
+                  <input type="text" value={moreData.nav3_text || ''} onChange={e => setMoreData(prev => ({...prev, nav3_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Link 3 URL</label>
+                  <input type="text" value={moreData.nav3_url || ''} onChange={e => setMoreData(prev => ({...prev, nav3_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+              </div>
+                            <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={saveTopLinks}
+                  className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                >
+                  {isSaving ? 'Saving...' : 'Save Top Links'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={resetTopLinks}
+                  className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                >
+                  Reset Top Links
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Description (References)</label>
+              <textarea rows="3" value={moreData.description || ''} onChange={e => setMoreData(prev => ({...prev, description: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+            </div>
+
+              <div className="flex flex-wrap gap-4">
+              <button
+                type="button"
+                disabled={isSaving}
+                onClick={saveMoreDescription}
+                className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+              >
+                {isSaving ? 'Saving...' : 'Save Description'}
+              </button>
+
+              <button
+                type="button"
+                disabled={isSaving}
+                onClick={resetMoreDescription}
+                className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+              >
+                Reset Description
+              </button>
+            </div>
+
+            <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+              <h4 className="font-semibold text-gray-700">Sources Links (Footer)</h4>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 1 Text</label>
+                  <input type="text" value={moreData.source1_text || ''} onChange={e => setMoreData(prev => ({...prev, source1_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>            
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 1 URL</label>
+                  <input type="text" value={moreData.source1_url || ''} onChange={e => setMoreData(prev => ({...prev, source1_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 2 Text</label>
+                  <input type="text" value={moreData.source2_text || ''} onChange={e => setMoreData(prev => ({...prev, source2_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 2 URL</label>
+                  <input type="text" value={moreData.source2_url || ''} onChange={e => setMoreData(prev => ({...prev, source2_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 3 Text</label>
+                  <input type="text" value={moreData.source3_text || ''} onChange={e => setMoreData(prev => ({...prev, source3_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 3 URL</label>
+                  <input type="text" value={moreData.source3_url || ''} onChange={e => setMoreData(prev => ({...prev, source3_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 4 Text</label>
+                  <input type="text" value={moreData.source4_text || ''} onChange={e => setMoreData(prev => ({...prev, source4_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 4 URL</label>
+                  <input type="text" value={moreData.source4_url || ''} onChange={e => setMoreData(prev => ({...prev, source4_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 5 Text</label>
+                  <input type="text" value={moreData.source5_text || ''} onChange={e => setMoreData(prev => ({...prev, source5_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Source 5 URL</label>
+                  <input type="text" value={moreData.source5_url || ''} onChange={e => setMoreData(prev => ({...prev, source5_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+              </div>
+                            <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={saveSourceLinks}
+                  className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+                >
+                  {isSaving ? 'Saving...' : 'Save Sources Links'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={resetSourceLinks}
+                  className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+                >
+                  Reset Sources Links
+                </button>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save More</button>
+            </div>
+          </form>
+        </div>
+        )}
+
+        {ctaData && (
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8 mb-16">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Call to Action (IMAGINONS LA SUITE ENSEMBLE)</h3>
+          <form onSubmit={handleSaveCta} className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Eyebrow</label>
+                <input type="text" value={ctaData.eyebrow || ''} onChange={e => setCtaData(prev => ({...prev, eyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+                <input type="text" value={ctaData.title || ''} onChange={e => setCtaData(prev => ({...prev, title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <textarea rows="3" value={ctaData.description || ''} onChange={e => setCtaData(prev => ({...prev, description: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Button Text</label>
+                <input type="text" value={ctaData.button_text || ''} onChange={e => setCtaData(prev => ({...prev, button_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Button URL</label>
+                <input type="text" value={ctaData.button_url || ''} onChange={e => setCtaData(prev => ({...prev, button_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save CTA</button>
+              <button
+                type="button"
+                disabled={isSaving}
+                onClick={resetCta}
+                className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+              >
+                Reset CTA
+              </button>
+            </div>
+          </form>
+        </div>
+        )}
+
+        {whyData && (
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mt-8 mb-16">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">Why Indeora (L’ATTENTION INDEORA)</h3>
+          <form onSubmit={handleSaveWhy} className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Section Eyebrow</label>
+                <input type="text" value={whyData.eyebrow || ''} onChange={e => setWhyData(prev => ({...prev, eyebrow: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title Start</label>
+                  <input type="text" value={whyData.title_start || ''} onChange={e => setWhyData(prev => ({...prev, title_start: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title Italic (em)</label>
+                  <input type="text" value={whyData.title_em || ''} onChange={e => setWhyData(prev => ({...prev, title_em: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Top Link Text</label>
+                <input type="text" value={whyData.link_text || ''} onChange={e => setWhyData(prev => ({...prev, link_text: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Top Link URL</label>
+                <input type="text" value={whyData.link_url || ''} onChange={e => setWhyData(prev => ({...prev, link_url: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+                <h4 className="font-semibold text-gray-700">Box 1</h4>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Image (Icon)</label>
+                  <div className="flex items-center gap-4">
+                    <img src={whyData.box1_img || '/why-icon-local.svg'} alt="Box 1 Icon" className="w-12 h-12 object-contain bg-gray-200 rounded" />
+                    <input type="file" accept="image/*" onChange={(e) => handleWhyImageUpload(e, 1)} className="text-sm text-gray-500" />
+                    <input type="text" placeholder="Or Image URL" value={whyData.box1_img || ''} onChange={e => setWhyData(prev => ({...prev, box1_img: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                  <input type="text" value={whyData.box1_title || ''} onChange={e => setWhyData(prev => ({...prev, box1_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                  <textarea rows="3" value={whyData.box1_desc || ''} onChange={e => setWhyData(prev => ({...prev, box1_desc: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+              </div>
+
+              <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+                <h4 className="font-semibold text-gray-700">Box 2</h4>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Image (Icon)</label>
+                  <div className="flex items-center gap-4">
+                    <img src={whyData.box2_img || '/why-icon-tailored.svg'} alt="Box 2 Icon" className="w-12 h-12 object-contain bg-gray-200 rounded" />
+                    <input type="file" accept="image/*" onChange={(e) => handleWhyImageUpload(e, 2)} className="text-sm text-gray-500" />
+                    <input type="text" placeholder="Or Image URL" value={whyData.box2_img || ''} onChange={e => setWhyData(prev => ({...prev, box2_img: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                  <input type="text" value={whyData.box2_title || ''} onChange={e => setWhyData(prev => ({...prev, box2_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                  <textarea rows="3" value={whyData.box2_desc || ''} onChange={e => setWhyData(prev => ({...prev, box2_desc: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+              </div>
+
+              <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+                <h4 className="font-semibold text-gray-700">Box 3</h4>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Image (Icon)</label>
+                  <div className="flex items-center gap-4">
+                    <img src={whyData.box3_img || '/why-icon-guides.svg'} alt="Box 3 Icon" className="w-12 h-12 object-contain bg-gray-200 rounded" />
+                    <input type="file" accept="image/*" onChange={(e) => handleWhyImageUpload(e, 3)} className="text-sm text-gray-500" />
+                    <input type="text" placeholder="Or Image URL" value={whyData.box3_img || ''} onChange={e => setWhyData(prev => ({...prev, box3_img: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                  <input type="text" value={whyData.box3_title || ''} onChange={e => setWhyData(prev => ({...prev, box3_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                  <textarea rows="3" value={whyData.box3_desc || ''} onChange={e => setWhyData(prev => ({...prev, box3_desc: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+              </div>
+
+              <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+                <h4 className="font-semibold text-gray-700">Box 4</h4>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Image (Icon)</label>
+                  <div className="flex items-center gap-4">
+                    <img src={whyData.box4_img || '/why-icon-assistance.svg'} alt="Box 4 Icon" className="w-12 h-12 object-contain bg-gray-200 rounded" />
+                    <input type="file" accept="image/*" onChange={(e) => handleWhyImageUpload(e, 4)} className="text-sm text-gray-500" />
+                    <input type="text" placeholder="Or Image URL" value={whyData.box4_img || ''} onChange={e => setWhyData(prev => ({...prev, box4_img: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                  <input type="text" value={whyData.box4_title || ''} onChange={e => setWhyData(prev => ({...prev, box4_title: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                  <textarea rows="3" value={whyData.box4_desc || ''} onChange={e => setWhyData(prev => ({...prev, box4_desc: e.target.value}))} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Why Indeora</button>
+                         <button
+                type="button"
+                disabled={isSaving}
+                onClick={resetWhyIndeora}
+                className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50"
+              >
+                Reset Why Indeora
+              </button>
+            </div>
+
+          </form>
+        </div>
+        )}
+
+      </div>
+    </div>
+  );
+}

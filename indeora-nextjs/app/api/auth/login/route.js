@@ -65,7 +65,7 @@ export async function POST(request) {
     response.cookies.set(cookieName, token, {
       httpOnly: true,
       secure: isProduction,
-      sameSite: 'strict',
+      sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 24 // 1 day in seconds
     });

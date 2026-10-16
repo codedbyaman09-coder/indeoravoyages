@@ -1,0 +1,362 @@
+export default function Page({
+  heroData,
+  heroTheme,
+  postageData,
+  postageTheme,
+  navLinks,
+  navTheme,
+  regionData,
+  regionTheme,
+  lecture1Data,
+  lecture1Theme,
+  cardsData,
+  cardsTheme,
+  lecture2Data,
+  lecture2Theme,
+  ctaData,
+  ctaTheme,
+  whyData,
+  whyTheme
+}) {
+  const getStyleObj = (s) => {
+    if (!s) return {};
+    const style = {};
+    Object.keys(s).forEach((key) => {
+      if (s[key] && s[key] !== '') {
+        style[key] = s[key];
+      }
+    });
+    return style;
+  };
+
+  const defaultLinks = [
+    { label: "La région", url: "#comprendre" },
+    { label: "Géographie", url: "#geographie" },
+    { label: "Histoire", url: "#histoire" },
+    { label: "Lieux à visiter", url: "#lieux" },
+    { label: "Saveurs", url: "#saveurs" },
+    { label: "Vie locale", url: "#vie-locale" },
+    { label: "Préparer le voyage", url: "#preparer" },
+    { label: "Idées de voyage", url: "#idees-voyage" }
+  ];
+
+  const links = navLinks && navLinks.length > 0 ? navLinks : defaultLinks;
+
+  const cards = cardsData && cardsData.length > 0 ? cardsData : [
+    {
+      link: "/rajasthan",
+      image: "/jaipur-opt-960.webp",
+      alt: "De palais en villages",
+      eyebrow: "15 jours suggérés",
+      title: "De palais en villages",
+      desc: "Le Rajasthan emblématique, à votre rythme.",
+      linkText: "Découvrir ce voyage"
+    },
+    {
+      link: "/rajasthan-rural",
+      image: "/guide-reference-opt-942.webp",
+      alt: "Le Rajasthan rural",
+      eyebrow: "Voyage à personnaliser",
+      title: "Le Rajasthan rural",
+      desc: "Désert, villages et paysages sauvages.",
+      linkText: "Découvrir ce voyage"
+    }
+  ];
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        {"Aller au contenu"}
+      </a>
+
+      <main id="main-content">
+        <section className="page-hero" style={getStyleObj(heroTheme?.section)}>
+          <nav className="hero-breadcrumbs" aria-label="Fil d’Ariane">
+            <a href="/">{heroData?.breadcrumbHome || "Accueil"}</a>
+            <span>{"/"}</span>
+            <a href="/destinations">{heroData?.breadcrumbDestinations || "Destinations"}</a>
+            <span>{"/"}</span>
+            <span>
+              {heroData?.breadcrumbText || "Rajasthan & Inde du Nord"}
+            </span>
+          </nav>
+
+          <img
+            src={heroData?.image || "/jaipur-opt-1600.webp"}
+            alt={heroData?.imageAlt || "Le Rajasthan, mémoire des royaumes."}
+            width="4032"
+            height="3024"
+            decoding="async"
+            fetchPriority="high"
+            srcSet={`${heroData?.image || "/jaipur-opt-1600.webp"} 1600w`}
+            sizes="100vw"
+            style={getStyleObj(heroTheme?.image)}
+          />
+
+          <div style={getStyleObj(heroTheme?.content)}>
+            <p className="eyebrow" style={getStyleObj(heroTheme?.eyebrow)}>
+              {heroData?.eyebrow || "DESTINATION · Forteresses, villes peintes et routes du désert."}
+            </p>
+
+            <h1 style={getStyleObj(heroTheme?.title)}>
+              {heroData?.title ? (
+                heroData.title.includes(',') ? (
+                  <>
+                    {heroData.title.split(',')[0]},
+                    <br />
+                    {heroData.title.split(',').slice(1).join(',')}
+                  </>
+                ) : (
+                  heroData.title
+                )
+              ) : (
+                <>
+                  {"Le Rajasthan,"}
+                  <br />
+                  {"mémoire des royaumes."}
+                </>
+              )}
+            </h1>
+
+            <p style={getStyleObj(heroTheme?.desc)}>
+              {heroData?.desc || "Le Nord relie le patrimoine moghol aux paysages du Rajasthan. Nous alternons les grands sites et les haltes qui permettent de regarder le quotidien."}
+            </p>
+          </div>
+        </section>
+
+        <section className="postage-strip" aria-label="Notre signature" style={getStyleObj(postageTheme?.section)}>
+          <div className="postage-copy" style={getStyleObj(postageTheme?.copy)}>
+            <p className="eyebrow" style={getStyleObj(postageTheme?.eyebrow)}>
+              {postageData?.eyebrow || "VOYAGER AUTREMENT"}
+            </p>
+
+            <h2 style={getStyleObj(postageTheme?.title)}>
+              {postageData?.title || "L’Inde commence là où les itinéraires s’arrêtent."}
+            </h2>
+
+            <p style={getStyleObj(postageTheme?.desc)}>
+              {postageData?.desc || "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."}
+            </p>
+          </div>
+
+          <div
+            className="postage-seal original-indeora-stamp"
+            aria-hidden="true"
+            style={getStyleObj(postageTheme?.seal)}
+          ></div>
+        </section>
+
+        {/* Sommaire / Destination Index Nav */}
+        <nav
+          className="reading-index destination-guide-index"
+          aria-label="Sommaire de la destination"
+          style={getStyleObj(navTheme?.nav)}
+        >
+          {links.map((item, idx) => (
+            <a
+              key={idx}
+              href={item.url || "#"}
+              style={getStyleObj(navTheme?.link)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Section La région (Qu’est-ce que le Rajasthan ?) */}
+        <section
+          className="page-text section destination-guide"
+          id="comprendre"
+          style={getStyleObj(regionTheme?.section)}
+        >
+          <div className="destination-chapter-heading" style={getStyleObj(regionTheme?.heading)}>
+            <h2 style={getStyleObj(regionTheme?.title)}>
+              {regionData?.title || "Qu’est-ce que le Rajasthan ?"}
+            </h2>
+            <figure className="destination-chapter-photo" style={getStyleObj(regionTheme?.photo)}>
+              <img
+                src={regionData?.image || "/guide-reference-opt-942.webp"}
+                alt={regionData?.imageAlt || "Une rencontre accompagnée au Rajasthan."}
+                width="942"
+                height="698"
+                loading="lazy"
+                decoding="async"
+                srcSet={`${regionData?.image || "/guide-reference-opt-942.webp"} 942w`}
+                sizes="(max-width: 700px) calc(100vw - 44px), 38vw"
+                style={getStyleObj(regionTheme?.image)}
+              />
+              <figcaption style={getStyleObj(regionTheme?.caption)}>
+                {regionData?.caption || "Une rencontre accompagnée au Rajasthan."}
+              </figcaption>
+            </figure>
+          </div>
+          <div style={getStyleObj(regionTheme?.content)}>
+            <p style={getStyleObj(regionTheme?.desc1)}>
+              {regionData?.desc1 || "Le Rajasthan se situe dans le nord-ouest de l’Inde. Son nom évoque le « pays des rois », mais ses palais ne racontent qu’une partie de son histoire : marchands, artisans, agriculteurs, musiciens et communautés rurales ont aussi façonné cette région. On vient pour ses forteresses et ses villes anciennes ; on y reste volontiers pour les ruelles, les marchés et les paysages entre deux étapes."}
+            </p>
+            <p style={getStyleObj(regionTheme?.desc2)}>
+              {regionData?.desc2 || "C’est une bonne porte d’entrée pour une première découverte culturelle de l’Inde. L’architecture se lit facilement, les villes ont chacune leur caractère et les expériences peuvent varier : un musée le matin, un atelier de textile l’après-midi, puis une promenade au calme. Un parcours équilibré laisse le temps de comprendre les lieux plutôt que d’enchaîner les monuments."}
+            </p>
+          </div>
+        </section>
+
+        <section className="page-text section" id="lecture-1" style={getStyleObj(lecture1Theme?.section)}>
+          <h2 style={getStyleObj(lecture1Theme?.title)}>{lecture1Data?.title || "Prendre le temps de découvrir."}</h2>
+
+          <div style={getStyleObj(lecture1Theme?.content)}>
+            <p style={getStyleObj(lecture1Theme?.desc1)}>
+              {lecture1Data?.desc1 || "Le Nord relie le patrimoine moghol aux paysages du Rajasthan. Nous alternons les grands sites et les haltes qui permettent de regarder le quotidien."}
+            </p>
+
+            <p style={getStyleObj(lecture1Theme?.desc2)}>
+              {lecture1Data?.desc2 || "Votre itinéraire se construit à partir de vos dates, de la durée du séjour et des distances entre les étapes. Nous vous aidons à choisir une région ou à en associer plusieurs lorsque le rythme le permet."}
+            </p>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="page-cards">
+            {cards.map((card, idx) => {
+              const theme = cardsTheme?.[idx];
+              return (
+                <a key={idx} className="page-card" href={card.link || "#"} style={getStyleObj(theme?.card)}>
+                  <img
+                    src={card.image || "/jaipur-opt-960.webp"}
+                    alt={card.alt || card.title}
+                    loading="lazy"
+                    width="4032"
+                    height="3024"
+                    decoding="async"
+                    srcSet={`${card.image || "/jaipur-opt-960.webp"} 960w`}
+                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
+                    style={getStyleObj(theme?.image)}
+                  />
+
+                  <div style={getStyleObj(theme?.content)}>
+                    <p className="eyebrow" style={getStyleObj(theme?.eyebrow)}>{card.eyebrow}</p>
+                    <h3 style={getStyleObj(theme?.title)}>{card.title}</h3>
+                    <p style={getStyleObj(theme?.desc)}>{card.desc}</p>
+
+                    <span className="text-link" style={getStyleObj(theme?.link)}>
+                      {card.linkText || "Découvrir ce voyage"}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="page-text section" id="lecture-2" style={getStyleObj(lecture2Theme?.section)}>
+          <h2 style={getStyleObj(lecture2Theme?.title)}>{lecture2Data?.title || "Une organisation à votre mesure."}</h2>
+
+          <div style={getStyleObj(lecture2Theme?.content)}>
+            <p style={getStyleObj(lecture2Theme?.desc1)}>
+              {lecture2Data?.desc1 || "Les hébergements, les visites et les transports sont précisés dans une proposition écrite. Nous pouvons prévoir un chauffeur privé et des guides francophones selon le parcours et les disponibilités."}
+            </p>
+
+            <p style={getStyleObj(lecture2Theme?.desc2)}>
+              {lecture2Data?.desc2 || "Le meilleur moment dépend des étapes choisies et de ce que vous souhaitez vivre. Nous vérifions les conditions locales avant de confirmer votre voyage."}
+            </p>
+          </div>
+        </section>
+
+        <section className="page-cta section" style={getStyleObj(ctaTheme?.section)}>
+          <p className="eyebrow" style={getStyleObj(ctaTheme?.eyebrow)}>{ctaData?.eyebrow || "LA SUITE S’ÉCRIT AVEC VOUS"}</p>
+          <h2 style={getStyleObj(ctaTheme?.title)}>{ctaData?.title || "Et si nous en parlions ?"}</h2>
+
+          <p style={getStyleObj(ctaTheme?.desc)}>
+            {ctaData?.desc || "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent."}
+          </p>
+
+          <a
+            className="button gold"
+            href={ctaData?.buttonLink || "/creer-mon-voyage?envie=Forteresses,%20villes%20peintes%20et%20routes%20du%20d%C3%A9sert."}
+            style={getStyleObj(ctaTheme?.button)}
+          >
+            {ctaData?.buttonText || "Créons votre voyage"}
+          </a>
+        </section>
+
+        <section
+          className="why-indeora section"
+          aria-label="Pourquoi voyager avec Indeora"
+          style={getStyleObj(whyTheme?.section)}
+        >
+          <div className="why-heading" style={getStyleObj(whyTheme?.heading)}>
+            <div>
+              <p className="eyebrow" style={getStyleObj(whyTheme?.eyebrow)}>{whyData?.eyebrow || "L’ATTENTION INDEORA"}</p>
+
+              <h2 style={getStyleObj(whyTheme?.title)}>
+                {whyData?.title_start || "Pourquoi voyager "}
+                <em style={getStyleObj(whyTheme?.titleEm)}>{whyData?.title_em || "avec Indeora ?"}</em>
+              </h2>
+            </div>
+
+            <a className="text-link" href={whyData?.linkUrl || "/a-propos"} style={getStyleObj(whyTheme?.link)}>
+              {whyData?.linkText || "Rencontrer notre équipe →"}
+            </a>
+          </div>
+
+          <div className="why-grid" style={getStyleObj(whyTheme?.grid)}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span
+                className="why-illustration why-illustration-1"
+                aria-hidden="true"
+                style={getStyleObj(whyTheme?.illustration)}
+              ></span>
+
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{whyData?.box1_title || "Experts locaux"}</h3>
+
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box1_desc || "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
+              </p>
+            </article>
+
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span
+                className="why-illustration why-illustration-2"
+                aria-hidden="true"
+                style={getStyleObj(whyTheme?.illustration)}
+              ></span>
+
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{whyData?.box2_title || "Voyages sur mesure"}</h3>
+
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box2_desc || "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
+              </p>
+            </article>
+
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span
+                className="why-illustration why-illustration-3"
+                aria-hidden="true"
+                style={getStyleObj(whyTheme?.illustration)}
+              ></span>
+
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{whyData?.box3_title || "Guides privés"}</h3>
+
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box3_desc || "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
+              </p>
+            </article>
+
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span
+                className="why-illustration why-illustration-4"
+                aria-hidden="true"
+                style={getStyleObj(whyTheme?.illustration)}
+              ></span>
+
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"}</h3>
+
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box4_desc || "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}

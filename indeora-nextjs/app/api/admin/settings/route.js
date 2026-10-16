@@ -8,11 +8,12 @@ export async function GET(request) {
     const key = url.searchParams.get('key');
 
     if (!key) {
-      return NextResponse.json({ success: false, message: 'Key is required' }, { status: 400 });
+      const allSettings = await Setting.getAll();
+      return NextResponse.json(allSettings);
     }
 
     const value = await Setting.getByKey(key);
-    return NextResponse.json({ success: true, data: value });
+    return NextResponse.json({ success: true, data: value, value: value });
   } catch (error) {
     console.error('Failed to fetch setting:', error);
     return NextResponse.json({ success: false, message: 'Server Error' }, { status: 500 });
@@ -32,6 +33,12 @@ export async function POST(request) {
 
     // Revalidate frontend cache
     try {
+      if (key && key.startsWith('page_')) {
+        const parts = key.split('_');
+        if (parts.length >= 2) {
+          revalidatePath(`/destination-${parts[1]}`);
+        }
+      }
       revalidatePath('/', 'layout');
     } catch (e) {
       console.error('Revalidation failed:', e);

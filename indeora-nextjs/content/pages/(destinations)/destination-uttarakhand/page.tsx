@@ -34,7 +34,956 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+
+const generateHeroCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-cover, body .state-guide-cover, .state-guide-page .state-guide-cover, .state-guide-cover",
+    "Background Image": "body .state-guide-cover > img, .state-guide-cover > img, .state-guide-cover img",
+    "Hero Content": "body .state-guide-cover-caption, .state-guide-cover-caption",
+    "Eyebrow": "body .state-guide-cover-caption > .eyebrow, body .state-guide-cover-caption .eyebrow, .state-guide-cover-caption > .eyebrow, .state-guide-cover-caption .eyebrow",
+    "Description": "body .state-guide-cover-caption > p:not(.eyebrow), body .state-guide-cover-caption p:not(.eyebrow), .state-guide-cover-caption > p:not(.eyebrow), .state-guide-cover-caption p:not(.eyebrow)",
+    "Title": "body .state-guide-cover-caption h1, .state-guide-cover-caption h1",
+    "Button": "body .state-guide-cover-caption a, .state-guide-cover-caption a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        const afterSelectors = selector.split(',').map(s => `${s.trim()}::after`).join(', ');
+        css += `${afterSelectors} { background: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'backgroundColor' && groupName === 'Section') {
+        baseStyles += `background: ${value} !important;\nbackground-color: ${value} !important;\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStateCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-opening, body .state-guide-opening, .state-guide-page .state-guide-opening, .state-guide-opening",
+    "Breadcrumb": "body .state-guide-lead > a:first-child, body .state-guide-lead a.text-link:first-child, .state-guide-lead > a:first-child, .state-guide-lead a.text-link:first-child",
+    "Eyebrow": "body .state-guide-lead > .eyebrow, body .state-guide-lead .eyebrow, .state-guide-lead > .eyebrow, .state-guide-lead .eyebrow",
+    "State Title": "body .state-guide-page .state-guide-lead h1, body .state-guide-lead h1, .state-guide-page .state-guide-lead h1, .state-guide-lead h1",
+    "Tagline": "body .state-guide-lead .state-guide-tagline, body .state-guide-tagline, .state-guide-lead .state-guide-tagline, .state-guide-tagline",
+    "Description": "body .state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline), .state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline)",
+    "Explore Link": "body .state-guide-lead a.button, body .state-guide-lead a.text-link:last-child, body .state-guide-lead > a:last-child, .state-guide-lead a.button, .state-guide-lead a.text-link:last-child, .state-guide-lead > a:last-child",
+    "Map Image": "body .state-guide-locator svg, body .state-guide-locator img, .state-guide-locator svg, .state-guide-locator img"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBoxShadow') {
+        css += `${selector}:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateNavigationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-index-photo, body .state-guide-index-photo, body.state-guide-page .state-guide-index, body .state-guide-index, .state-guide-index-photo, .state-guide-index",
+    "Nav Item 1": "body .state-guide-index-inner > a:nth-child(1), .state-guide-index-inner > a:nth-child(1)",
+    "Nav Item 2": "body .state-guide-index-inner > a:nth-child(2), .state-guide-index-inner > a:nth-child(2)",
+    "Nav Item 3": "body .state-guide-index-inner > a:nth-child(3), .state-guide-index-inner > a:nth-child(3)",
+    "Nav Item 4": "body .state-guide-index-inner > a:nth-child(4), .state-guide-index-inner > a:nth-child(4)",
+    "Nav Item 5": "body .state-guide-index-inner > a:nth-child(5), .state-guide-index-inner > a:nth-child(5)",
+    "Nav Item 6": "body .state-guide-index-inner > a:nth-child(6), .state-guide-index-inner > a:nth-child(6)"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        css += `.state-guide-index-photo::before, .state-guide-index::before { background: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'gap' || key === 'justifyContent' || key === 'flexWrap' || key === 'display')) {
+        css += `.state-guide-index-inner { ${camelToKebab(key)}: ${value} !important; }\n`;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `.state-guide-index-inner { gap: ${value} !important; }\n`;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStoryCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #histoire.state-guide-history, body .state-guide-history, .state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
+    "Eyebrow": "body .state-guide-story-heading .eyebrow, .state-guide-story-heading .eyebrow",
+    "Title": "body .state-guide-story-heading h2, .state-guide-story-heading h2",
+    "Paragraph 1": "body .state-guide-story-copy > p:nth-child(1), .state-guide-story-copy > p:nth-child(1)",
+    "Paragraph 2": "body .state-guide-story-copy > p:nth-child(2), .state-guide-story-copy > p:nth-child(2)",
+    "Image": "body .state-guide-story-photo img, .state-guide-story-photo img",
+    "Image Caption": "body .state-guide-story-photo figcaption, .state-guide-story-photo figcaption"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-story-grid, .state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `body .state-guide-story-grid, .state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generatePlacesCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #decouvrir.state-guide-section, body #decouvrir, .state-guide-page #decouvrir.state-guide-section, #decouvrir.state-guide-section, #decouvrir",
+    "Section Eyebrow": "body #decouvrir > .eyebrow, body #decouvrir .eyebrow, #decouvrir > .eyebrow, #decouvrir .eyebrow",
+    "Section Title": "body #decouvrir > h2, body #decouvrir h2, #decouvrir > h2, #decouvrir h2",
+    "Place 1 Card": "body .state-guide-stops-expanded article:nth-child(1), .state-guide-stops-expanded article:nth-child(1), .state-guide-stops article:nth-child(1)",
+    "Place 1 Number": "body .state-guide-stops-expanded article:nth-child(1) .state-stop-number, .state-guide-stops-expanded article:nth-child(1) .state-stop-number",
+    "Place 1 Title": "body .state-guide-stops-expanded article:nth-child(1) h3, .state-guide-stops-expanded article:nth-child(1) h3",
+    "Place 1 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(1) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(1) > p:not(.state-guide-visit-note)",
+    "Place 1 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(1) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(1) .state-guide-visit-note",
+    "Place 1 Link": "body .state-guide-stops-expanded article:nth-child(1) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(1) .state-guide-official-link",
+    "Place 2 Card": "body .state-guide-stops-expanded article:nth-child(2), .state-guide-stops-expanded article:nth-child(2), .state-guide-stops article:nth-child(2)",
+    "Place 2 Number": "body .state-guide-stops-expanded article:nth-child(2) .state-stop-number, .state-guide-stops-expanded article:nth-child(2) .state-stop-number",
+    "Place 2 Title": "body .state-guide-stops-expanded article:nth-child(2) h3, .state-guide-stops-expanded article:nth-child(2) h3",
+    "Place 2 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(2) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(2) > p:not(.state-guide-visit-note)",
+    "Place 2 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(2) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(2) .state-guide-visit-note",
+    "Place 2 Link": "body .state-guide-stops-expanded article:nth-child(2) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(2) .state-guide-official-link",
+    "Place 3 Card": "body .state-guide-stops-expanded article:nth-child(3), .state-guide-stops-expanded article:nth-child(3), .state-guide-stops article:nth-child(3)",
+    "Place 3 Number": "body .state-guide-stops-expanded article:nth-child(3) .state-stop-number, .state-guide-stops-expanded article:nth-child(3) .state-stop-number",
+    "Place 3 Title": "body .state-guide-stops-expanded article:nth-child(3) h3, .state-guide-stops-expanded article:nth-child(3) h3",
+    "Place 3 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(3) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(3) > p:not(.state-guide-visit-note)",
+    "Place 3 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(3) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(3) .state-guide-visit-note",
+    "Place 3 Link": "body .state-guide-stops-expanded article:nth-child(3) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(3) .state-guide-official-link",
+    "Place 4 Card": "body .state-guide-stops-expanded article:nth-child(4), .state-guide-stops-expanded article:nth-child(4), .state-guide-stops article:nth-child(4)",
+    "Place 4 Number": "body .state-guide-stops-expanded article:nth-child(4) .state-stop-number, .state-guide-stops-expanded article:nth-child(4) .state-stop-number",
+    "Place 4 Title": "body .state-guide-stops-expanded article:nth-child(4) h3, .state-guide-stops-expanded article:nth-child(4) h3",
+    "Place 4 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(4) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(4) > p:not(.state-guide-visit-note)",
+    "Place 4 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(4) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(4) .state-guide-visit-note",
+    "Place 4 Link": "body .state-guide-stops-expanded article:nth-child(4) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(4) .state-guide-official-link"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "600px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-stops-expanded, body .state-guide-stops, .state-guide-stops-expanded, .state-guide-stops { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `body .state-guide-stops-expanded, body .state-guide-stops, .state-guide-stops-expanded, .state-guide-stops { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateThemesCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-theme, body .state-guide-theme, .state-guide-page .state-guide-theme, .state-guide-theme",
+    "Culture Section": "body.state-guide-page #culture.state-guide-theme, body #culture, .state-guide-page #culture, #culture.state-guide-theme, #culture",
+    "Culture Eyebrow": "body #culture .eyebrow, #culture .eyebrow",
+    "Culture Title": "body #culture h2, #culture h2",
+    "Culture Paragraph 1": "body #culture > div:last-child > p:nth-of-type(1), #culture > div:last-child > p:nth-of-type(1), #culture p:nth-of-type(1)",
+    "Culture Paragraph 2": "body #culture > div:last-child > p:nth-of-type(2), #culture > div:last-child > p:nth-of-type(2), #culture p:nth-of-type(2)",
+    "Culture Link": "body #culture a.text-link, #culture a.text-link, #culture a",
+    "Saveurs Section": "body.state-guide-page #saveurs.state-guide-theme, body #saveurs, .state-guide-page #saveurs, #saveurs.state-guide-theme, #saveurs",
+    "Saveurs Eyebrow": "body #saveurs .eyebrow, #saveurs .eyebrow",
+    "Saveurs Title": "body #saveurs h2, #saveurs h2",
+    "Saveurs Paragraph 1": "body #saveurs > div:last-child > p:nth-of-type(1), #saveurs > div:last-child > p:nth-of-type(1), #saveurs p:nth-of-type(1)",
+    "Saveurs Paragraph 2": "body #saveurs > div:last-child > p:nth-of-type(2), #saveurs > div:last-child > p:nth-of-type(2), #saveurs p:nth-of-type(2)",
+    "Saveurs Link": "body #saveurs a.text-link, #saveurs a.text-link, #saveurs a",
+    "Fêtes Section": "body.state-guide-page #fetes.state-guide-theme, body #fetes, .state-guide-page #fetes, #fetes.state-guide-theme, #fetes",
+    "Fetes Section": "body.state-guide-page #fetes.state-guide-theme, body #fetes, .state-guide-page #fetes, #fetes.state-guide-theme, #fetes",
+    "Fêtes Eyebrow": "body #fetes .eyebrow, #fetes .eyebrow",
+    "Fetes Eyebrow": "body #fetes .eyebrow, #fetes .eyebrow",
+    "Fêtes Title": "body #fetes h2, #fetes h2",
+    "Fetes Title": "body #fetes h2, #fetes h2",
+    "Fêtes Paragraph 1": "body #fetes > div:last-child > p:nth-of-type(1), #fetes > div:last-child > p:nth-of-type(1), #fetes p:nth-of-type(1)",
+    "Fetes Paragraph 1": "body #fetes > div:last-child > p:nth-of-type(1), #fetes > div:last-child > p:nth-of-type(1), #fetes p:nth-of-type(1)",
+    "Fêtes Paragraph 2": "body #fetes > div:last-child > p:nth-of-type(2), #fetes > div:last-child > p:nth-of-type(2), #fetes p:nth-of-type(2)",
+    "Fetes Paragraph 2": "body #fetes > div:last-child > p:nth-of-type(2), #fetes > div:last-child > p:nth-of-type(2), #fetes p:nth-of-type(2)",
+    "Fêtes Link": "body #fetes a.text-link, #fetes a.text-link, #fetes a",
+    "Fetes Link": "body #fetes a.text-link, #fetes a.text-link, #fetes a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'columns' || key === 'gridTemplateColumns') {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generatePreparationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #preparer.state-guide-section, body #preparer, .state-guide-page #preparer.state-guide-section, #preparer.state-guide-section, #preparer",
+    "Section Eyebrow": "body #preparer > .eyebrow, body #preparer .eyebrow, #preparer > .eyebrow, #preparer .eyebrow",
+    "Section Title": "body #preparer > h2, body #preparer h2, #preparer > h2, #preparer h2",
+    "Article 1 Card": "body #preparer .state-guide-planning article:nth-child(1), #preparer .state-guide-planning article:nth-child(1)",
+    "Article 1 Title": "body #preparer .state-guide-planning article:nth-child(1) h3, #preparer .state-guide-planning article:nth-child(1) h3",
+    "Article 1 Desc 1": "body #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(1), #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(1), #preparer article:nth-child(1) p:nth-of-type(1)",
+    "Article 1 Desc 2": "body #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(2), #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(2), #preparer article:nth-child(1) p:nth-of-type(2)",
+    "Article 1 Link": "body #preparer .state-guide-planning article:nth-child(1) a.text-link, #preparer .state-guide-planning article:nth-child(1) a.text-link, #preparer article:nth-child(1) a",
+    "Article 2 Card": "body #preparer .state-guide-planning article:nth-child(2), #preparer .state-guide-planning article:nth-child(2)",
+    "Article 2 Title": "body #preparer .state-guide-planning article:nth-child(2) h3, #preparer .state-guide-planning article:nth-child(2) h3",
+    "Article 2 Desc 1": "body #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(1), #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(1), #preparer article:nth-child(2) p:nth-of-type(1)",
+    "Article 2 Desc 2": "body #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(2), #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(2), #preparer article:nth-child(2) p:nth-of-type(2)",
+    "Article 2 Link": "body #preparer .state-guide-planning article:nth-child(2) a.text-link, #preparer .state-guide-planning article:nth-child(2) a.text-link, #preparer article:nth-child(2) a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateQuestionsCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-questions, body .state-guide-questions, .state-guide-page .state-guide-questions, .state-guide-questions.state-guide-section, .state-guide-questions",
+    "Section Eyebrow": "body .state-guide-questions > .eyebrow, body .state-guide-questions .eyebrow, .state-guide-questions > .eyebrow, .state-guide-questions .eyebrow",
+    "Section Title": "body .state-guide-questions > h2, body .state-guide-questions h2, .state-guide-questions > h2, .state-guide-questions h2",
+    "Question 1 Card": "body .state-guide-questions .state-guide-planning article:nth-child(1), .state-guide-questions .state-guide-planning article:nth-child(1), .state-guide-questions article:nth-child(1)",
+    "Question 1 Title": "body .state-guide-questions .state-guide-planning article:nth-child(1) h3, .state-guide-questions .state-guide-planning article:nth-child(1) h3, .state-guide-questions article:nth-child(1) h3",
+    "Question 1 Description": "body .state-guide-questions .state-guide-planning article:nth-child(1) p, .state-guide-questions .state-guide-planning article:nth-child(1) p, .state-guide-questions article:nth-child(1) p",
+    "Question 2 Card": "body .state-guide-questions .state-guide-planning article:nth-child(2), .state-guide-questions .state-guide-planning article:nth-child(2), .state-guide-questions article:nth-child(2)",
+    "Question 2 Title": "body .state-guide-questions .state-guide-planning article:nth-child(2) h3, .state-guide-questions .state-guide-planning article:nth-child(2) h3, .state-guide-questions article:nth-child(2) h3",
+    "Question 2 Description": "body .state-guide-questions .state-guide-planning article:nth-child(2) p, .state-guide-questions .state-guide-planning article:nth-child(2) p, .state-guide-questions article:nth-child(2) p"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateMoreCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-more, body .state-guide-more, .state-guide-page .state-guide-more, .state-guide-more",
+    "Section Eyebrow": "body .state-guide-more > .eyebrow, body .state-guide-more .eyebrow, .state-guide-more > .eyebrow, .state-guide-more .eyebrow",
+    "Section Title": "body .state-guide-more > h2, body .state-guide-more h2, .state-guide-more > h2, .state-guide-more h2",
+    "Top Links": "body .state-guide-more > div, body .state-guide-more div, .state-guide-more > div, .state-guide-more div",
+    "Link 1": "body .state-guide-more > div > a:nth-child(1), .state-guide-more > div > a:nth-child(1)",
+    "Link 2": "body .state-guide-more > div > a:nth-child(2), .state-guide-more > div > a:nth-child(2)",
+    "Link 3": "body .state-guide-more > div > a:nth-child(3), .state-guide-more > div > a:nth-child(3)",
+    "Description (References)": "body .state-guide-more .state-guide-reference, .state-guide-more .state-guide-reference",
+    "Sources Links": "body .state-guide-more .state-guide-sources, .state-guide-more .state-guide-sources",
+    "Source 1": "body .state-guide-more .state-guide-sources > li:nth-child(1) a, .state-guide-more .state-guide-sources > li:nth-child(1) a",
+    "Source 2": "body .state-guide-more .state-guide-sources > li:nth-child(2) a, .state-guide-more .state-guide-sources > li:nth-child(2) a",
+    "Source 3": "body .state-guide-more .state-guide-sources > li:nth-child(3) a, .state-guide-more .state-guide-sources > li:nth-child(3) a",
+    "Source 4": "body .state-guide-more .state-guide-sources > li:nth-child(4) a, .state-guide-more .state-guide-sources > li:nth-child(4) a",
+    "Source 5": "body .state-guide-more .state-guide-sources > li:nth-child(5) a, .state-guide-more .state-guide-sources > li:nth-child(5) a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (key === 'columns' || key === 'gridTemplateColumns') {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateCtaCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .page-cta.section, body .page-cta, .state-guide-page .page-cta.section, .state-guide-page .page-cta, .page-cta.section, .page-cta",
+    "Section Eyebrow": "body .page-cta > .eyebrow, body .page-cta .eyebrow, .state-guide-page .page-cta > .eyebrow, .page-cta > .eyebrow, .page-cta .eyebrow",
+    "Section Title": "body .page-cta > h2, body .page-cta h2, .state-guide-page .page-cta > h2, .page-cta > h2, .page-cta h2",
+    "Description": "body .page-cta > p:not(.eyebrow), body .page-cta p:not(.eyebrow), .state-guide-page .page-cta > p:not(.eyebrow), .page-cta > p:not(.eyebrow), .page-cta p:not(.eyebrow)",
+    "Button": "body .page-cta > a.button, body .page-cta a.button, .state-guide-page .page-cta > a.button, .page-cta > a.button, .page-cta a.button"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'hoverBoxShadow') {
+        css += `body .page-cta > a.button:hover, body .page-cta a.button:hover, .state-guide-page .page-cta > a.button:hover, .page-cta a.button:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateWhyCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .why-indeora.section, body.state-guide-page .why-indeora, body .why-indeora, .state-guide-page .why-indeora.section, .state-guide-page .why-indeora, .why-indeora.section, .why-indeora",
+    "Section Eyebrow": "body.state-guide-page .why-heading .eyebrow, body .why-heading .eyebrow, .state-guide-page .why-heading .eyebrow, .why-heading .eyebrow",
+    "Title Start": "body.state-guide-page .why-heading h2, body .why-heading h2, .state-guide-page .why-heading h2, .why-heading h2",
+    "Title Italic": "body.state-guide-page .why-heading h2 em, body .why-heading h2 em, .state-guide-page .why-heading h2 em, .why-heading h2 em",
+    "Top Link": "body.state-guide-page .why-heading a.text-link, body.state-guide-page .why-heading a, body .why-heading a, .state-guide-page .why-heading a.text-link, .state-guide-page .why-heading a, .why-heading a",
+    "Box 1 Card": "body.state-guide-page .why-grid article:nth-child(1), body .why-grid article:nth-child(1), .state-guide-page .why-grid article:nth-child(1), .why-grid article:nth-child(1)",
+    "Box 1 Icon/Image": "body.state-guide-page .why-grid article:nth-child(1) .why-illustration, body.state-guide-page .why-grid article:nth-child(1) img, body .why-grid article:nth-child(1) .why-illustration, body .why-grid article:nth-child(1) img, .state-guide-page .why-grid article:nth-child(1) .why-illustration, .why-grid article:nth-child(1) .why-illustration",
+    "Box 1 Title": "body.state-guide-page .why-grid article:nth-child(1) h3, body .why-grid article:nth-child(1) h3, .state-guide-page .why-grid article:nth-child(1) h3, .why-grid article:nth-child(1) h3",
+    "Box 1 Description": "body.state-guide-page .why-grid article:nth-child(1) p, body .why-grid article:nth-child(1) p, .state-guide-page .why-grid article:nth-child(1) p, .why-grid article:nth-child(1) p",
+    "Box 2 Card": "body.state-guide-page .why-grid article:nth-child(2), body .why-grid article:nth-child(2), .state-guide-page .why-grid article:nth-child(2), .why-grid article:nth-child(2)",
+    "Box 2 Icon/Image": "body.state-guide-page .why-grid article:nth-child(2) .why-illustration, body.state-guide-page .why-grid article:nth-child(2) img, body .why-grid article:nth-child(2) .why-illustration, body .why-grid article:nth-child(2) img, .state-guide-page .why-grid article:nth-child(2) .why-illustration, .why-grid article:nth-child(2) .why-illustration",
+    "Box 2 Title": "body.state-guide-page .why-grid article:nth-child(2) h3, body .why-grid article:nth-child(2) h3, .state-guide-page .why-grid article:nth-child(2) h3, .why-grid article:nth-child(2) h3",
+    "Box 2 Description": "body.state-guide-page .why-grid article:nth-child(2) p, body .why-grid article:nth-child(2) p, .state-guide-page .why-grid article:nth-child(2) p, .why-grid article:nth-child(2) p",
+    "Box 3 Card": "body.state-guide-page .why-grid article:nth-child(3), body .why-grid article:nth-child(3), .state-guide-page .why-grid article:nth-child(3), .why-grid article:nth-child(3)",
+    "Box 3 Icon/Image": "body.state-guide-page .why-grid article:nth-child(3) .why-illustration, body.state-guide-page .why-grid article:nth-child(3) img, body .why-grid article:nth-child(3) .why-illustration, body .why-grid article:nth-child(3) img, .state-guide-page .why-grid article:nth-child(3) .why-illustration, .why-grid article:nth-child(3) .why-illustration",
+    "Box 3 Title": "body.state-guide-page .why-grid article:nth-child(3) h3, body .why-grid article:nth-child(3) h3, .state-guide-page .why-grid article:nth-child(3) h3, .why-grid article:nth-child(3) h3",
+    "Box 3 Description": "body.state-guide-page .why-grid article:nth-child(3) p, body .why-grid article:nth-child(3) p, .state-guide-page .why-grid article:nth-child(3) p, .why-grid article:nth-child(3) p",
+    "Box 4 Card": "body.state-guide-page .why-grid article:nth-child(4), body .why-grid article:nth-child(4), .state-guide-page .why-grid article:nth-child(4), .why-grid article:nth-child(4)",
+    "Box 4 Icon/Image": "body.state-guide-page .why-grid article:nth-child(4) .why-illustration, body.state-guide-page .why-grid article:nth-child(4) img, body .why-grid article:nth-child(4) .why-illustration, body .why-grid article:nth-child(4) img, .state-guide-page .why-grid article:nth-child(4) .why-illustration, .why-grid article:nth-child(4) .why-illustration",
+    "Box 4 Title": "body.state-guide-page .why-grid article:nth-child(4) h3, body .why-grid article:nth-child(4) h3, .state-guide-page .why-grid article:nth-child(4) h3, .why-grid article:nth-child(4) h3",
+    "Box 4 Description": "body.state-guide-page .why-grid article:nth-child(4) p, body .why-grid article:nth-child(4) p, .state-guide-page .why-grid article:nth-child(4) p, .why-grid article:nth-child(4) p"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-page .why-grid, .why-grid { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body .state-guide-page .why-grid, .why-grid { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body .state-guide-page .why-grid, .why-grid { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body .state-guide-page .why-grid, .why-grid { gap: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBoxShadow') {
+        css += `${selector}:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+export default function Page({ heroData, heroTheme, stateTheme, navigationTheme, storyTheme, placesTheme, themesTheme, preparationTheme, questionsTheme, moreTheme, ctaTheme, whyTheme, guideData, placesData, themesData, prepData, questionData, moreData, ctaData, whyData }: { heroData?: any, heroTheme?: any, stateTheme?: any, navigationTheme?: any, storyTheme?: any, placesTheme?: any, themesTheme?: any, preparationTheme?: any, questionsTheme?: any, moreTheme?: any, ctaTheme?: any, whyTheme?: any, guideData?: any, placesData?: any[], themesData?: any[], prepData?: any, questionData?: any, moreData?: any, ctaData?: any, whyData?: any }) {
+  const heroImage = heroData?.bgImage || "/state-hero-uttarakhand-1600.webp";
+  const heroEyebrow = heroData?.eyebrow || "UTTARAKHAND";
+  const heroCaption = heroData?.caption || "Le Gange à Rishikesh";
+  const heroCreditLabel = heroData?.creditLabel || "Crédit photo";
+
+  const title = guideData?.title || "Uttarakhand";
+  const tagline = guideData?.tagline || "Des rives du Gange aux vallées himalayennes.";
+  const description = guideData?.description || "L’Uttarakhand comprend des basses vallées, des villes de pèlerinage et des reliefs de haute montagne. Un séjour doit choisir son altitude et son rythme avant de choisir une longue liste de lieux.";
+  const breadcrumb = guideData?.breadcrumb || "Toutes les destinations";
+  const eyebrow = guideData?.eyebrow || "État de l’Inde";
+  const exploreLink = guideData?.exploreLink || "Explorer cette destination";
+
+  const getTheme = (id: string) => themesData?.find((t: any) => t.theme_id === id) || null;
+  const themeCulture = getTheme('culture');
+  const themeSaveurs = getTheme('saveurs');
+  const themeFetes = getTheme('fetes');
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -42,6 +991,17 @@ export default function Page() {
       <link rel="stylesheet" href="/indeora-chat.css" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-uttarakhand.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-uttarakhand.html\", \"name\": \"Uttarakhand — Guide de voyage | Indeora Voyages\", \"description\": \"Des rives du Gange aux vallées himalayennes. Lieux à découvrir, culture, saveurs et repères pour préparer votre voyage avec Indeora.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Uttarakhand\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-uttarakhand.html\"}]}]}" }} />
       <PageBehaviour {...behaviour} />
+      {heroTheme && <style dangerouslySetInnerHTML={{ __html: generateHeroCss(heroTheme) }} />}
+      {stateTheme && <style dangerouslySetInnerHTML={{ __html: generateStateCss(stateTheme) }} />}
+      {navigationTheme && <style dangerouslySetInnerHTML={{ __html: generateNavigationCss(navigationTheme) }} />}
+      {storyTheme && <style dangerouslySetInnerHTML={{ __html: generateStoryCss(storyTheme) }} />}
+      {placesTheme && <style dangerouslySetInnerHTML={{ __html: generatePlacesCss(placesTheme) }} />}
+      {themesTheme && <style dangerouslySetInnerHTML={{ __html: generateThemesCss(themesTheme) }} />}
+      {preparationTheme && <style dangerouslySetInnerHTML={{ __html: generatePreparationCss(preparationTheme) }} />}
+      {questionsTheme && <style dangerouslySetInnerHTML={{ __html: generateQuestionsCss(questionsTheme) }} />}
+      {moreTheme && <style dangerouslySetInnerHTML={{ __html: generateMoreCss(moreTheme) }} />}
+      {ctaTheme && <style dangerouslySetInnerHTML={{ __html: generateCtaCss(ctaTheme) }} />}
+      {whyTheme && <style dangerouslySetInnerHTML={{ __html: generateWhyCss(whyTheme) }} />}
       <a className="skip-link" href="#main-content">
         {"Aller au contenu"}
       </a>
@@ -138,28 +1098,28 @@ export default function Page() {
         </div>
       </header>
       <main id="main-content">
-        <section className="state-guide-cover" aria-label="Le Gange à Rishikesh">
+        <section className="state-guide-cover" aria-label={heroCaption}>
           <img
-            src="/state-hero-uttarakhand-1600.webp"
+            src={heroImage}
             width="1600"
             height="1071"
-            alt="Le Gange à Rishikesh · Uttarakhand"
+            alt={`${heroCaption} · Uttarakhand`}
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            srcSet="/state-hero-uttarakhand-800.webp 800w, /state-hero-uttarakhand-1600.webp 1600w"
+            srcSet={`${heroImage} 1600w`}
             sizes="100vw"
           />
           <div className="state-guide-cover-caption">
             <p className="eyebrow">
-              {"Uttarakhand"}
+              {heroEyebrow}
             </p>
             <p>
-              {"Le Gange à Rishikesh"}
+              {heroCaption}
             </p>
             <details className="state-guide-photo-credit">
               <summary>
-                {"Crédit photo"}
+                {heroCreditLabel}
               </summary>
               <p>
                 <a
@@ -181,25 +1141,28 @@ export default function Page() {
         <section className="state-guide-opening">
           <div className="state-guide-lead">
             <a className="text-link" href="/destinations">
-              {"Toutes les destinations"}
+              {breadcrumb}
             </a>
             <p className="eyebrow">
-              {"État de l’Inde"}
+              {eyebrow}
             </p>
             <h1>
-              {"Uttarakhand"}
+              {title}
             </h1>
             <p className="state-guide-tagline">
-              {"Des rives du Gange aux vallées himalayennes."}
+              {tagline}
             </p>
             <p>
-              {"L’Uttarakhand comprend des basses vallées, des villes de pèlerinage et des reliefs de haute montagne. Un séjour doit choisir son altitude et son rythme avant de choisir une longue liste de lieux."}
+              {description}
             </p>
             <a className="text-link" href="#decouvrir">
-              {"Explorer cette destination"}
+              {exploreLink}
             </a>
           </div>
           <figure className="state-guide-locator">
+            {guideData?.mapImage ? (
+              <img src={guideData.mapImage} alt={`${title} map`} style={{ width: '100%', height: 'auto', marginBottom: '1rem' }} />
+            ) : (
             <svg
               viewBox="0 0 800 860"
               xmlns="http://www.w3.org/2000/svg"
@@ -381,72 +1344,73 @@ export default function Page() {
               >
               </path>
             </svg>
+            )}
             <figcaption>
-              {"Uttarakhand · un repère sur la carte"}
+              {title} {"· un repère sur la carte"}
             </figcaption>
           </figure>
         </section>
         <nav className="state-guide-index state-guide-index-photo" aria-label="Dans ce guide">
           <img
-            src="/state-hero-uttarakhand-1600.webp"
+            src={guideData?.navImage || "/state-hero-uttarakhand-1600.webp"}
             alt=""
             aria-hidden="true"
             loading="lazy"
-            srcSet="/state-hero-uttarakhand-800.webp 800w, /state-hero-uttarakhand-1600.webp 1600w"
+            srcSet={`${guideData?.navImage || "/state-hero-uttarakhand-1600.webp"} 1600w`}
             sizes="100vw"
           />
           <div className="state-guide-index-inner">
             <a href="#histoire">
-              {"Histoire"}
+              {guideData?.nav1 || "Histoire"}
             </a>
             <a href="#decouvrir">
-              {"Lieux à découvrir"}
+              {guideData?.nav2 || "Lieux à découvrir"}
             </a>
             <a href="#culture">
-              {"Arts & métiers"}
+              {guideData?.nav3 || "Arts & métiers"}
             </a>
             <a href="#saveurs">
-              {"À table"}
+              {guideData?.nav4 || "À table"}
             </a>
             <a href="#fetes">
-              {"Fêtes"}
+              {guideData?.nav5 || "Fêtes"}
             </a>
             <a href="#preparer">
-              {"Votre voyage"}
+              {guideData?.nav6 || "Votre voyage"}
             </a>
           </div>
         </nav>
         <section className="state-guide-section state-guide-history" id="histoire">
           <div className="state-guide-story-heading">
             <p className="eyebrow">
-              {"COMPRENDRE LE TERRITOIRE"}
+              {guideData?.storyEyebrow || "COMPRENDRE LE TERRITOIRE"}
             </p>
             <h2>
-              {"Une histoire, plusieurs regards."}
+              {guideData?.storyTitle || "Une histoire, plusieurs regards."}
             </h2>
           </div>
           <div className="state-guide-story-grid">
             <div className="state-guide-story-copy">
               <p>
-                {"Le Garhwal et le Kumaon proposent deux grandes portes d’entrée vers l’Uttarakhand. Sanctuaires, confluences et paysages de montagne relient les récits de pèlerinage aux modes de vie, avec des parcours qui ne se construisent pas tous de la même manière."}
+                {guideData?.storyDesc1 || "Le Garhwal et le Kumaon proposent deux grandes portes d’entrée vers l’Uttarakhand. Sanctuaires, confluences et paysages de montagne relient les récits de pèlerinage aux modes de vie, avec des parcours qui ne se construisent pas tous de la même manière."}
               </p>
               <p>
-                {"Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
+                {guideData?.storyDesc2 || "Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
               </p>
             </div>
             <figure className="state-guide-story-photo">
               <img
-                src="/state-editorial-uttarakhand-960.webp"
+                src={guideData?.storyImage || "/state-editorial-uttarakhand-960.webp"}
                 width="1600"
                 height="679"
-                alt="Har ki Pauri, à Haridwar"
+                alt={guideData?.storyImageCaption || "Har ki Pauri, à Haridwar"}
                 loading="lazy"
                 decoding="async"
-                srcSet="/state-editorial-uttarakhand-480.webp 480w, /state-editorial-uttarakhand-960.webp 960w"
+                srcSet={`${guideData?.storyImage || "/state-editorial-uttarakhand-960.webp"} 960w`}
                 sizes="(max-width: 800px) 86vw, 43vw"
               />
               <figcaption>
-                {"Har ki Pauri, à Haridwar"}
+                {guideData?.storyImageCaption || "Har ki Pauri, à Haridwar"}
               </figcaption>
               <details className="state-guide-photo-credit">
                 <summary>
@@ -472,365 +1436,469 @@ export default function Page() {
         </section>
         <section className="state-guide-section" id="decouvrir">
           <p className="eyebrow">
-            {"DES ÉTAPES À CHOISIR SELON VOS ENVIES"}
+            {guideData?.placesEyebrow || "DES ÉTAPES À CHOISIR SELON VOS ENVIES"}
           </p>
           <h2>
-            {"Les lieux, leurs histoires et votre regard."}
+            {guideData?.placesTitle || "Les lieux, leurs histoires et votre regard."}
           </h2>
           <div className="state-guide-stops state-guide-stops-expanded">
-            <article>
-              <span className="state-stop-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Rishikesh, le Gange et les ashrams"}
-              </h3>
-              <p>
-                {"Rishikesh se situe au pied de l’Himalaya, sur les rives du Gange. Les ashrams et les pratiques de yoga constituent un fil important de découverte, à distinguer des activités de plein air. Le séjour peut privilégier la vie spirituelle, les promenades ou une activité précise, selon les conditions et vos attentes."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Choisissez le sens de l’étape avant les activités. Une séance, une visite expliquée et une marche calme peuvent former une journée cohérente sans devoir ajouter une excursion sportive."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Haridwar et les traditions du fleuve"}
-              </h3>
-              <p>
-                {"Haridwar est un grand lieu de pèlerinage au bord du Gange. Har ki Pauri donne un repère central pour comprendre les pratiques et les récits liés au fleuve. La ville possède un rythme qui varie selon les cérémonies et les rassemblements, avec des moments d’affluence à intégrer au programme."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Une découverte accompagnée permet de trouver sa place sans interrompre les pratiques. Prévoyez des explications et du temps, en suivant les indications locales pour l’observation et la photographie."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/haridwar"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Almora, une entrée vers le Kumaon"}
-              </h3>
-              <p>
-                {"Almora offre une autre ambiance, autour de ses rues, de ses maisons et des paysages de collines du Kumaon. La ville se prête à une découverte plus lente, où les promenades et les vues alternent avec des échanges. Cette étape complète les grandes villes de pèlerinage sans chercher à reproduire leur expérience."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Laissez une place aux quartiers et aux environs choisis. Le rythme de séjour peut rester simple, avec une promenade accompagnée et du temps libre pour revenir vers les lieux appréciés."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/almora"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"04"}
-              </span>
-              <h3>
-                {"Mussoorie, les reliefs et la mémoire d’une station"}
-              </h3>
-              <p>
-                {"Mussoorie conserve des traces de son histoire de station de montagne, avec des quartiers, des promenades et des points de vue. Les paysages des environs donnent un rythme différent de celui des grandes villes de pèlerinage. L’étape peut privilégier la marche tranquille, le patrimoine ou un séjour plus libre."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Un programme ciblé permet de profiter de l’ambiance sans multiplier les excursions. Nous adaptons les sorties aux pentes, à la circulation et à votre envie de garder du temps sur place."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/mussoorie"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
+            {placesData && placesData.length > 0 ? (
+              placesData.map((place: any, index: number) => (
+                <article key={place.id || index}>
+                  <span className="state-stop-number">
+                    {place.place_number || `0${index + 1}`}
+                  </span>
+                  <h3>
+                    {place.place_name}
+                  </h3>
+                  {place.description1 && (
+                    <p>
+                      {place.description1}
+                    </p>
+                  )}
+                  {place.description2 && (
+                    <p className="state-guide-visit-note">
+                      {place.description2}
+                    </p>
+                  )}
+                  {place.link_url && (
+                    <a
+                      className="text-link state-guide-official-link"
+                      href={place.link_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {place.link_text || "Repères sur Incredible India"}
+                    </a>
+                  )}
+                </article>
+              ))
+            ) : (
+              <>
+                <article>
+                  <span className="state-stop-number">
+                    {"01"}
+                  </span>
+                  <h3>
+                    {"Rishikesh, le Gange et les ashrams"}
+                  </h3>
+                  <p>
+                    {"Rishikesh se situe au pied de l’Himalaya, sur les rives du Gange. Les ashrams et les pratiques de yoga constituent un fil important de découverte, à distinguer des activités de plein air. Le séjour peut privilégier la vie spirituelle, les promenades ou une activité précise, selon les conditions et vos attentes."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Choisissez le sens de l’étape avant les activités. Une séance, une visite expliquée et une marche calme peuvent former une journée cohérente sans devoir ajouter une excursion sportive."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+                <article>
+                  <span className="state-stop-number">
+                    {"02"}
+                  </span>
+                  <h3>
+                    {"Haridwar et les traditions du fleuve"}
+                  </h3>
+                  <p>
+                    {"Haridwar est un grand lieu de pèlerinage au bord du Gange. Har ki Pauri donne un repère central pour comprendre les pratiques et les récits liés au fleuve. La ville possède un rythme qui varie selon les cérémonies et les rassemblements, avec des moments d’affluence à intégrer au programme."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Une découverte accompagnée permet de trouver sa place sans interrompre les pratiques. Prévoyez des explications et du temps, en suivant les indications locales pour l’observation et la photographie."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/uttarakhand/haridwar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+                <article>
+                  <span className="state-stop-number">
+                    {"03"}
+                  </span>
+                  <h3>
+                    {"Almora, une entrée vers le Kumaon"}
+                  </h3>
+                  <p>
+                    {"Almora offre une autre ambiance, autour de ses rues, de ses maisons et des paysages de collines du Kumaon. La ville se prête à une découverte plus lente, où les promenades et les vues alternent avec des échanges. Cette étape complète les grandes villes de pèlerinage sans chercher à reproduire leur expérience."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Laissez une place aux quartiers et aux environs choisis. Le rythme de séjour peut rester simple, avec une promenade accompagnée et du temps libre pour revenir vers les lieux appréciés."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/uttarakhand/almora"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+                <article>
+                  <span className="state-stop-number">
+                    {"04"}
+                  </span>
+                  <h3>
+                    {"Mussoorie, les reliefs et la mémoire d’une station"}
+                  </h3>
+                  <p>
+                    {"Mussoorie conserve des traces de son histoire de station de montagne, avec des quartiers, des promenades et des points de vue. Les paysages des environs donnent un rythme différent de celui des grandes villes de pèlerinage. L’étape peut privilégier la marche tranquille, le patrimoine ou un séjour plus libre."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Un programme ciblé permet de profiter de l’ambiance sans multiplier les excursions. Nous adaptons les sorties aux pentes, à la circulation et à votre envie de garder du temps sur place."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/uttarakhand/mussoorie"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+              </>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="culture">
           <div>
             <p className="eyebrow">
-              {"LES GESTES ET LES RÉCITS"}
+              {themeCulture?.eyebrow || "LES GESTES ET LES RÉCITS"}
             </p>
             <h2>
-              {"Arts, métiers et rencontres."}
+              {themeCulture?.title || "Arts, métiers et rencontres."}
             </h2>
           </div>
           <div>
             <p>
-              {"Les traditions des communautés de montagne se découvrent dans les récits, les pratiques musicales et les villages. Une promenade accompagnée permet de poser des questions sur le quotidien, plutôt que de limiter le voyage aux panoramas."}
+              {themeCulture?.desc1 || "Les traditions des communautés de montagne se découvrent dans les récits, les pratiques musicales et les villages. Une promenade accompagnée permet de poser des questions sur le quotidien, plutôt que de limiter le voyage aux panoramas."}
             </p>
             <p>
-              {"Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent."}
+              {themeCulture?.desc2 || "Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent."}
             </p>
-            <a className="text-link" href="/rencontres-artisans">
-              {"Découvrir les rencontres d’artisans"}
-            </a>
+            {(themeCulture?.link_text || themeCulture?.link_url) ? (
+              <a className="text-link" href={themeCulture?.link_url || '#'}>
+                {themeCulture?.link_text || ''}
+              </a>
+            ) : (
+              <a className="text-link" href="/rencontres-artisans">
+                {"Découvrir les rencontres d’artisans"}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="saveurs">
           <div>
             <p className="eyebrow">
-              {"DÉCOUVRIR AUSSI PAR LE GOÛT"}
+              {themeSaveurs?.eyebrow || "DÉCOUVRIR AUSSI PAR LE GOÛT"}
             </p>
             <h2>
-              {"À table, un autre récit du lieu."}
+              {themeSaveurs?.title || "À table, un autre récit du lieu."}
             </h2>
           </div>
           <div>
             <p>
-              {"Les céréales, les lentilles et les légumes constituent des repères de la cuisine pahadi. Aloo ke gutke, kafuli et rus permettent d’aborder différentes préparations, dont les ingrédients et les usages gagnent à être expliqués autour du repas."}
+              {themeSaveurs?.desc1 || "Les céréales, les lentilles et les légumes constituent des repères de la cuisine pahadi. Aloo ke gutke, kafuli et rus permettent d’aborder différentes préparations, dont les ingrédients et les usages gagnent à être expliqués autour du repas."}
             </p>
             <p>
-              {"Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage."}
+              {themeSaveurs?.desc2 || "Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage."}
             </p>
+            {themeSaveurs?.link_text && themeSaveurs?.link_url && (
+              <a className="text-link" href={themeSaveurs?.link_url}>
+                {themeSaveurs?.link_text}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="fetes">
           <div>
             <p className="eyebrow">
-              {"LES TEMPS FORTS DU CALENDRIER"}
+              {themeFetes?.eyebrow || "LES TEMPS FORTS DU CALENDRIER"}
             </p>
             <h2>
-              {"Fêtes et traditions vivantes."}
+              {themeFetes?.title || "Fêtes et traditions vivantes."}
             </h2>
           </div>
           <div>
             <p>
-              {"Nanda Devi Raj Jat et les rassemblements de Haridwar relèvent de contextes différents. Il faut confirmer le calendrier, la localité et les conditions de déplacement avant de faire d’une célébration le point central du voyage."}
+              {themeFetes?.desc1 || "Nanda Devi Raj Jat et les rassemblements de Haridwar relèvent de contextes différents. Il faut confirmer le calendrier, la localité et les conditions de déplacement avant de faire d’une célébration le point central du voyage."}
             </p>
             <p>
-              {"Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière."}
+              {themeFetes?.desc2 || "Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière."}
             </p>
-            <a className="text-link" href="/inspirations">
-              {"Explorer les inspirations culturelles"}
-            </a>
+            {(themeFetes?.link_text || themeFetes?.link_url) ? (
+              <a className="text-link" href={themeFetes?.link_url || '#'}>
+                {themeFetes?.link_text || ''}
+              </a>
+            ) : (
+              <a className="text-link" href="/inspirations">
+                {"Explorer les inspirations culturelles"}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section" id="preparer">
           <p className="eyebrow">
-            {"VOTRE VOYAGE, À VOTRE RYTHME"}
+            {prepData?.eyebrow || "VOTRE VOYAGE, À VOTRE RYTHME"}
           </p>
           <h2>
-            {"Les repères pour préparer."}
+            {prepData?.title || "Les repères pour préparer."}
           </h2>
           <div className="state-guide-planning">
             <article>
               <h3>
-                {"Choisir la période"}
+                {prepData?.art1_title || "Choisir la période"}
               </h3>
               <p>
-                {"Printemps et automne pour plusieurs vallées ; les sites élevés demandent un calendrier spécifique."}
+                {prepData?.art1_desc1 || "Printemps et automne pour plusieurs vallées ; les sites élevés demandent un calendrier spécifique."}
               </p>
               <p>
-                {"La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme."}
+                {prepData?.art1_desc2 || "La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme."}
               </p>
-              <a className="text-link" href="/quand-partir-inde">
-                {"Comprendre les saisons"}
+              <a className="text-link" href={prepData?.art1_link_url || "/quand-partir-inde"}>
+                {prepData?.art1_link_text || "Comprendre les saisons"}
               </a>
             </article>
             <article>
               <h3>
-                {"Dessiner le parcours"}
+                {prepData?.art2_title || "Dessiner le parcours"}
               </h3>
               <p>
-                {"Associer les rives du Gange à une vallée choisie. Pour les marches, préciser durée et dénivelé, et faire confirmer l’ouverture des routes avant de réserver."}
+                {prepData?.art2_desc1 || "Associer les rives du Gange à une vallée choisie. Pour les marches, préciser durée et dénivelé, et faire confirmer l’ouverture des routes avant de réserver."}
               </p>
               <p>
-                {"Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme."}
+                {prepData?.art2_desc2 || "Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme."}
               </p>
-              <a className="text-link" href="/creer-mon-voyage">
-                {"Parlons de votre voyage"}
+              <a className="text-link" href={prepData?.art2_link_url || "/creer-mon-voyage"}>
+                {prepData?.art2_link_text || "Parlons de votre voyage"}
               </a>
             </article>
           </div>
         </section>
         <section className="state-guide-section state-guide-questions">
           <p className="eyebrow">
-            {"POUR PRÉCISER VOS ENVIES"}
+            {questionData?.eyebrow || "POUR PRÉCISER VOS ENVIES"}
           </p>
           <h2>
-            {"Deux questions avant de partir."}
+            {questionData?.title || "Deux questions avant de partir."}
           </h2>
           <div className="state-guide-planning">
             <article>
               <h3>
-                {"Quelles étapes choisir pour une première découverte ?"}
+                {questionData?.q1_title || "Quelles étapes choisir pour une première découverte ?"}
               </h3>
               <p>
-                {"Rishikesh et Almora proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes."}
+                {questionData?.q1_desc || "Rishikesh et Almora proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes."}
               </p>
             </article>
             <article>
               <h3>
-                {"Faut-il suivre exactement les lieux de ce guide ?"}
+                {questionData?.q2_title || "Faut-il suivre exactement les lieux de ce guide ?"}
               </h3>
               <p>
-                {"Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place."}
+                {questionData?.q2_desc || "Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place."}
               </p>
             </article>
           </div>
         </section>
         <section className="state-guide-more">
           <p className="eyebrow">
-            {"POURSUIVRE LA DÉCOUVERTE"}
+            {moreData?.eyebrow || "POURSUIVRE LA DÉCOUVERTE"}
           </p>
           <h2>
-            {"D’autres visages de l’Inde."}
+            {moreData?.title || "D’autres visages de l’Inde."}
           </h2>
           <div>
-            <a className="text-link" href="/destination-uttar-pradesh">
-              {"Uttar Pradesh"}
+            <a className="text-link" href={moreData?.nav1_url || "/destination-uttar-pradesh"}>
+              {moreData?.nav1_text || "Uttar Pradesh"}
             </a>
-            <a className="text-link" href="/destination-west-bengal">
-              {"Bengale occidental"}
+            <a className="text-link" href={moreData?.nav2_url || "/destination-west-bengal"}>
+              {moreData?.nav2_text || "Bengale occidental"}
             </a>
-            <a className="text-link" href="/destinations">
-              {"Revenir à la carte"}
+            <a className="text-link" href={moreData?.nav3_url || "/destinations"}>
+              {moreData?.nav3_text || "Revenir à la carte"}
             </a>
           </div>
           <p className="state-guide-reference">
-            {"Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ."}
+            {moreData?.description || "Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ."}
           </p>
           <ul className="state-guide-sources">
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/uttarakhand"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Uttarakhand · vue d’ensemble"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Rishikesh, le Gange et les ashrams"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/haridwar"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Haridwar et les traditions du fleuve"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/almora"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Almora, une entrée vers le Kumaon"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/uttarakhand/mussoorie"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Mussoorie, les reliefs et la mémoire d’une station"}
-              </a>
-            </li>
+            {(moreData?.source1_text || moreData?.source1_url) ? (
+              <li>
+                <a href={moreData?.source1_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source1_text || "Uttarakhand · vue d’ensemble"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/uttarakhand"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Uttarakhand · vue d’ensemble"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source2_text || moreData?.source2_url) ? (
+              <li>
+                <a href={moreData?.source2_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source2_text || "Rishikesh, le Gange et les ashrams"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Rishikesh, le Gange et les ashrams"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source3_text || moreData?.source3_url) ? (
+              <li>
+                <a href={moreData?.source3_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source3_text || "Haridwar et les traditions du fleuve"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/uttarakhand/haridwar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Haridwar et les traditions du fleuve"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source4_text || moreData?.source4_url) ? (
+              <li>
+                <a href={moreData?.source4_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source4_text || "Almora, une entrée vers le Kumaon"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/uttarakhand/almora"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Almora, une entrée vers le Kumaon"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source5_text || moreData?.source5_url) ? (
+              <li>
+                <a href={moreData?.source5_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source5_text || "Mussoorie, les reliefs et la mémoire d’une station"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/uttarakhand/mussoorie"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Mussoorie, les reliefs et la mémoire d’une station"}
+                </a>
+              </li>
+            )}
           </ul>
         </section>
         <section className="page-cta section">
           <p className="eyebrow">
-            {"IMAGINONS LA SUITE ENSEMBLE"}
+            {ctaData?.eyebrow || "IMAGINONS LA SUITE ENSEMBLE"}
           </p>
           <h2>
-            {"Et si l’Uttarakhand devenait votre prochain voyage ?"}
+            {ctaData?.title || "Et si l’Uttarakhand devenait votre prochain voyage ?"}
           </h2>
           <p>
-            {"Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."}
+            {ctaData?.description || "Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."}
           </p>
-          <a className="button gold" href="/creer-mon-voyage">
-            {"PARLONS DE VOTRE VOYAGE"}
+          <a className="button gold" href={ctaData?.button_url || "/creer-mon-voyage"}>
+            {ctaData?.button_text || "PARLONS DE VOTRE VOYAGE"}
           </a>
         </section>
         <section className="why-indeora section" aria-label="Pourquoi voyager avec Indeora">
           <div className="why-heading">
             <div>
               <p className="eyebrow">
-                {"L’ATTENTION INDEORA"}
+                {whyData?.eyebrow || "L’ATTENTION INDEORA"}
               </p>
               <h2>
-                {"Pourquoi voyager "}
+                {whyData?.title_start || "Pourquoi voyager "}
                 <em>
-                  {"avec Indeora ?"}
+                  {whyData?.title_em || "avec Indeora ?"}
                 </em>
               </h2>
             </div>
-            <a className="text-link" href="/a-propos">
-              {"Rencontrer notre équipe →"}
+            <a className="text-link" href={whyData?.link_url || "/a-propos"}>
+              {whyData?.link_text || "Rencontrer notre équipe →"}
             </a>
           </div>
           <div className="why-grid">
             <article>
-              <span className="why-illustration why-illustration-1" aria-hidden="true">
-              </span>
+              {whyData?.box1_img ? (
+                <img src={whyData.box1_img} alt={whyData?.box1_title || "Experts locaux"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-1" aria-hidden="true" />
+              )}
               <h3>
-                {"Experts locaux"}
+                {whyData?.box1_title || "Experts locaux"}
               </h3>
               <p>
-                {"Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
+                {whyData?.box1_desc || "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-2" aria-hidden="true">
-              </span>
+              {whyData?.box2_img ? (
+                <img src={whyData.box2_img} alt={whyData?.box2_title || "Voyages sur mesure"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-2" aria-hidden="true" />
+              )}
               <h3>
-                {"Voyages sur mesure"}
+                {whyData?.box2_title || "Voyages sur mesure"}
               </h3>
               <p>
-                {"Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
+                {whyData?.box2_desc || "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-3" aria-hidden="true">
-              </span>
+              {whyData?.box3_img ? (
+                <img src={whyData.box3_img} alt={whyData?.box3_title || "Guides privés"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-3" aria-hidden="true" />
+              )}
               <h3>
-                {"Guides privés"}
+                {whyData?.box3_title || "Guides privés"}
               </h3>
               <p>
-                {"Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
+                {whyData?.box3_desc || "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-4" aria-hidden="true">
-              </span>
+              {whyData?.box4_img ? (
+                <img src={whyData.box4_img} alt={whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-4" aria-hidden="true" />
+              )}
               <h3>
-                {"Assistance voyage 24h/24 et 7j/7"}
+                {whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"}
               </h3>
               <p>
-                {"Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
+                {whyData?.box4_desc || "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
               </p>
             </article>
           </div>

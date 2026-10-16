@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import Script from 'next/script';
 
 export default function PageBehaviour({ bodyClass, bodyId, scripts }) {
   useEffect(() => {
@@ -19,9 +20,12 @@ export default function PageBehaviour({ bodyClass, bodyId, scripts }) {
 
   return (
     <>
-      {scripts && scripts.map((script, index) => (
-        <script key={index} src={script.src} type={script.type || 'text/javascript'} dangerouslySetInnerHTML={script.code ? { __html: script.code } : undefined} />
-      ))}
+      {scripts && scripts.map((script, index) => {
+        if (script.code) {
+          return <script key={index} type={script.type || 'text/javascript'} dangerouslySetInnerHTML={{ __html: script.code }} />;
+        }
+        return <Script key={index} src={script.src} strategy="lazyOnload" />;
+      })}
     </>
   );
 }

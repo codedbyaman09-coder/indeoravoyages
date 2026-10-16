@@ -8,7 +8,7 @@ const getSecretKey = () => {
 
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
-  
+
   // Protect all /admin routes EXCEPT /admin/login (and protect /api/admin)
   if ((pathname.startsWith('/admin') && pathname !== '/admin/login') || pathname.startsWith('/api/admin')) {
     const cookieName = process.env.COOKIE_NAME || 'admin_token';
@@ -24,14 +24,14 @@ export async function middleware(request) {
     try {
       // Verify token
       const { payload } = await jwtVerify(token, getSecretKey());
-      
+
       // If valid, allow request to continue.
       // We can also check role here if necessary.
       if (payload.role !== 'admin' && payload.role !== 'superadmin') {
-         if (pathname.startsWith('/api/')) {
-           return NextResponse.json({ success: false, message: 'Forbidden' }, { status: 403 });
-         }
-         return NextResponse.redirect(new URL('/admin/login', request.url));
+        if (pathname.startsWith('/api/')) {
+          return NextResponse.json({ success: false, message: 'Forbidden' }, { status: 403 });
+        }
+        return NextResponse.redirect(new URL('/admin/login', request.url));
       }
 
     } catch (error) {

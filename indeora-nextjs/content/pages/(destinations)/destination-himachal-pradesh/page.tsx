@@ -34,7 +34,859 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+
+const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+
+const generateHeroCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-cover, .state-guide-cover",
+    "Background Image": ".state-guide-cover > img, .state-guide-cover img",
+    "Hero Content": ".state-guide-cover-caption",
+    "Eyebrow": ".state-guide-cover-caption > .eyebrow, .state-guide-cover-caption .eyebrow",
+    "Description": ".state-guide-cover-caption > p:not(.eyebrow), .state-guide-cover-caption p:not(.eyebrow)",
+    "Title": ".state-guide-cover-caption h1",
+    "Button": ".state-guide-cover-caption a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        css += `${selector}::after { background: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStateCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-opening, .state-guide-opening",
+    "Breadcrumb": ".state-guide-lead > a:first-child, .state-guide-lead a.text-link:first-child",
+    "Eyebrow": ".state-guide-lead > .eyebrow, .state-guide-lead .eyebrow",
+    "State Title": ".state-guide-page .state-guide-lead h1, .state-guide-lead h1",
+    "Tagline": ".state-guide-lead .state-guide-tagline, .state-guide-tagline",
+    "Description": ".state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline)",
+    "Explore Link": ".state-guide-lead a.button, .state-guide-lead a.text-link:last-child, .state-guide-lead > a:last-child",
+    "Map Image": ".state-guide-locator svg, .state-guide-locator img"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateNavigationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-index-photo, .state-guide-page .state-guide-index, .state-guide-index",
+    "Nav Item 1": "body .state-guide-index-inner > a:nth-child(1), .state-guide-index-inner > a:nth-child(1)",
+    "Nav Item 2": "body .state-guide-index-inner > a:nth-child(2), .state-guide-index-inner > a:nth-child(2)",
+    "Nav Item 3": "body .state-guide-index-inner > a:nth-child(3), .state-guide-index-inner > a:nth-child(3)",
+    "Nav Item 4": "body .state-guide-index-inner > a:nth-child(4), .state-guide-index-inner > a:nth-child(4)",
+    "Nav Item 5": "body .state-guide-index-inner > a:nth-child(5), .state-guide-index-inner > a:nth-child(5)",
+    "Nav Item 6": "body .state-guide-index-inner > a:nth-child(6), .state-guide-index-inner > a:nth-child(6)"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        css += `.state-guide-index-photo::before, .state-guide-index::before { background: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'gap' || key === 'justifyContent' || key === 'flexWrap' || key === 'display')) {
+        css += `.state-guide-index-inner { ${camelToKebab(key)}: ${value} !important; }\n`;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `.state-guide-index-inner { gap: ${value} !important; }\n`;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStoryCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
+    "Eyebrow": ".state-guide-story-heading .eyebrow",
+    "Title": ".state-guide-story-heading h2",
+    "Paragraph 1": ".state-guide-story-copy > p:nth-child(1)",
+    "Paragraph 2": ".state-guide-story-copy > p:nth-child(2)",
+    "Image": ".state-guide-story-photo img",
+    "Image Caption": ".state-guide-story-photo figcaption"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generatePlacesCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page #decouvrir.state-guide-section, #decouvrir.state-guide-section, #decouvrir",
+    "Section Eyebrow": "#decouvrir > .eyebrow, #decouvrir .eyebrow",
+    "Section Title": "#decouvrir > h2, #decouvrir h2",
+    "Place 1 Card": ".state-guide-stops-expanded article:nth-child(1)",
+    "Place 1 Number": ".state-guide-stops-expanded article:nth-child(1) .state-stop-number",
+    "Place 1 Title": ".state-guide-stops-expanded article:nth-child(1) h3",
+    "Place 1 Paragraph 1": ".state-guide-stops-expanded article:nth-child(1) > p:not(.state-guide-visit-note)",
+    "Place 1 Paragraph 2": ".state-guide-stops-expanded article:nth-child(1) .state-guide-visit-note",
+    "Place 1 Link": ".state-guide-stops-expanded article:nth-child(1) .state-guide-official-link",
+    "Place 2 Card": ".state-guide-stops-expanded article:nth-child(2)",
+    "Place 2 Number": ".state-guide-stops-expanded article:nth-child(2) .state-stop-number",
+    "Place 2 Title": ".state-guide-stops-expanded article:nth-child(2) h3",
+    "Place 2 Paragraph 1": ".state-guide-stops-expanded article:nth-child(2) > p:not(.state-guide-visit-note)",
+    "Place 2 Paragraph 2": ".state-guide-stops-expanded article:nth-child(2) .state-guide-visit-note",
+    "Place 2 Link": ".state-guide-stops-expanded article:nth-child(2) .state-guide-official-link",
+    "Place 3 Card": ".state-guide-stops-expanded article:nth-child(3)",
+    "Place 3 Number": ".state-guide-stops-expanded article:nth-child(3) .state-stop-number",
+    "Place 3 Title": ".state-guide-stops-expanded article:nth-child(3) h3",
+    "Place 3 Paragraph 1": ".state-guide-stops-expanded article:nth-child(3) > p:not(.state-guide-visit-note)",
+    "Place 3 Paragraph 2": ".state-guide-stops-expanded article:nth-child(3) .state-guide-visit-note",
+    "Place 3 Link": ".state-guide-stops-expanded article:nth-child(3) .state-guide-official-link",
+    "Place 4 Card": ".state-guide-stops-expanded article:nth-child(4)",
+    "Place 4 Number": ".state-guide-stops-expanded article:nth-child(4) .state-stop-number",
+    "Place 4 Title": ".state-guide-stops-expanded article:nth-child(4) h3",
+    "Place 4 Paragraph 1": ".state-guide-stops-expanded article:nth-child(4) > p:not(.state-guide-visit-note)",
+    "Place 4 Paragraph 2": ".state-guide-stops-expanded article:nth-child(4) .state-guide-visit-note",
+    "Place 4 Link": ".state-guide-stops-expanded article:nth-child(4) .state-guide-official-link"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "600px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-stops-expanded, .state-guide-stops { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `.state-guide-stops-expanded, .state-guide-stops { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateThemesCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-theme, .state-guide-page section.state-guide-theme, .state-guide-theme",
+    "Culture Section": ".state-guide-page #culture.state-guide-theme, .state-guide-page #culture, #culture.state-guide-theme, #culture",
+    "Culture Eyebrow": ".state-guide-page #culture .eyebrow, #culture .eyebrow",
+    "Culture Title": ".state-guide-page #culture h2, #culture h2",
+    "Culture Paragraph 1": ".state-guide-page #culture > div:last-child > p:nth-of-type(1), #culture > div:last-child > p:nth-of-type(1), #culture p:nth-of-type(1)",
+    "Culture Paragraph 2": ".state-guide-page #culture > div:last-child > p:nth-of-type(2), #culture > div:last-child > p:nth-of-type(2), #culture p:nth-of-type(2)",
+    "Culture Link": ".state-guide-page #culture a.text-link, #culture a.text-link, #culture a",
+    "Saveurs Section": ".state-guide-page #saveurs.state-guide-theme, .state-guide-page #saveurs, #saveurs.state-guide-theme, #saveurs",
+    "Saveurs Eyebrow": ".state-guide-page #saveurs .eyebrow, #saveurs .eyebrow",
+    "Saveurs Title": ".state-guide-page #saveurs h2, #saveurs h2",
+    "Saveurs Paragraph 1": ".state-guide-page #saveurs > div:last-child > p:nth-of-type(1), #saveurs > div:last-child > p:nth-of-type(1), #saveurs p:nth-of-type(1)",
+    "Saveurs Paragraph 2": ".state-guide-page #saveurs > div:last-child > p:nth-of-type(2), #saveurs > div:last-child > p:nth-of-type(2), #saveurs p:nth-of-type(2)",
+    "Saveurs Link": ".state-guide-page #saveurs a.text-link, #saveurs a.text-link, #saveurs a",
+    "Fêtes Section": ".state-guide-page #fetes.state-guide-theme, .state-guide-page #fetes, #fetes.state-guide-theme, #fetes",
+    "Fetes Section": ".state-guide-page #fetes.state-guide-theme, .state-guide-page #fetes, #fetes.state-guide-theme, #fetes",
+    "Fêtes Eyebrow": ".state-guide-page #fetes .eyebrow, #fetes .eyebrow",
+    "Fetes Eyebrow": ".state-guide-page #fetes .eyebrow, #fetes .eyebrow",
+    "Fêtes Title": ".state-guide-page #fetes h2, #fetes h2",
+    "Fetes Title": ".state-guide-page #fetes h2, #fetes h2",
+    "Fêtes Paragraph 1": ".state-guide-page #fetes > div:last-child > p:nth-of-type(1), #fetes > div:last-child > p:nth-of-type(1), #fetes p:nth-of-type(1)",
+    "Fetes Paragraph 1": ".state-guide-page #fetes > div:last-child > p:nth-of-type(1), #fetes > div:last-child > p:nth-of-type(1), #fetes p:nth-of-type(1)",
+    "Fêtes Paragraph 2": ".state-guide-page #fetes > div:last-child > p:nth-of-type(2), #fetes > div:last-child > p:nth-of-type(2), #fetes p:nth-of-type(2)",
+    "Fetes Paragraph 2": ".state-guide-page #fetes > div:last-child > p:nth-of-type(2), #fetes > div:last-child > p:nth-of-type(2), #fetes p:nth-of-type(2)",
+    "Fêtes Link": ".state-guide-page #fetes a.text-link, #fetes a.text-link, #fetes a",
+    "Fetes Link": ".state-guide-page #fetes a.text-link, #fetes a.text-link, #fetes a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'columns' || key === 'gridTemplateColumns') {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generatePreparationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page #preparer.state-guide-section, .state-guide-page #preparer, #preparer.state-guide-section, #preparer",
+    "Section Eyebrow": ".state-guide-page #preparer > .eyebrow, #preparer > .eyebrow, #preparer .eyebrow",
+    "Section Title": ".state-guide-page #preparer > h2, #preparer > h2, #preparer h2",
+    "Article 1 Card": ".state-guide-page #preparer .state-guide-planning article:nth-child(1), #preparer .state-guide-planning article:nth-child(1)",
+    "Article 1 Title": ".state-guide-page #preparer .state-guide-planning article:nth-child(1) h3, #preparer .state-guide-planning article:nth-child(1) h3",
+    "Article 1 Desc 1": ".state-guide-page #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(1), #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(1), #preparer article:nth-child(1) p:nth-of-type(1)",
+    "Article 1 Desc 2": ".state-guide-page #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(2), #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(2), #preparer article:nth-child(1) p:nth-of-type(2)",
+    "Article 1 Link": ".state-guide-page #preparer .state-guide-planning article:nth-child(1) a.text-link, #preparer .state-guide-planning article:nth-child(1) a.text-link, #preparer article:nth-child(1) a",
+    "Article 2 Card": ".state-guide-page #preparer .state-guide-planning article:nth-child(2), #preparer .state-guide-planning article:nth-child(2)",
+    "Article 2 Title": ".state-guide-page #preparer .state-guide-planning article:nth-child(2) h3, #preparer .state-guide-planning article:nth-child(2) h3",
+    "Article 2 Desc 1": ".state-guide-page #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(1), #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(1), #preparer article:nth-child(2) p:nth-of-type(1)",
+    "Article 2 Desc 2": ".state-guide-page #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(2), #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(2), #preparer article:nth-child(2) p:nth-of-type(2)",
+    "Article 2 Link": ".state-guide-page #preparer .state-guide-planning article:nth-child(2) a.text-link, #preparer .state-guide-planning article:nth-child(2) a.text-link, #preparer article:nth-child(2) a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `.state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `.state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `.state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateQuestionsCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-questions, .state-guide-questions.state-guide-section, .state-guide-questions",
+    "Section Eyebrow": ".state-guide-page .state-guide-questions > .eyebrow, .state-guide-questions > .eyebrow, .state-guide-questions .eyebrow",
+    "Section Title": ".state-guide-page .state-guide-questions > h2, .state-guide-questions > h2, .state-guide-questions h2",
+    "Question 1 Card": ".state-guide-page .state-guide-questions .state-guide-planning article:nth-child(1), .state-guide-questions article:nth-child(1)",
+    "Question 1 Title": ".state-guide-page .state-guide-questions .state-guide-planning article:nth-child(1) h3, .state-guide-questions article:nth-child(1) h3",
+    "Question 1 Description": ".state-guide-page .state-guide-questions .state-guide-planning article:nth-child(1) p, .state-guide-questions article:nth-child(1) p",
+    "Question 2 Card": ".state-guide-page .state-guide-questions .state-guide-planning article:nth-child(2), .state-guide-questions article:nth-child(2)",
+    "Question 2 Title": ".state-guide-page .state-guide-questions .state-guide-planning article:nth-child(2) h3, .state-guide-questions article:nth-child(2) h3",
+    "Question 2 Description": ".state-guide-page .state-guide-questions .state-guide-planning article:nth-child(2) p, .state-guide-questions article:nth-child(2) p"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `.state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `.state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `.state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateMoreCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body .state-guide-page .state-guide-more, .state-guide-page .state-guide-more, .state-guide-more",
+    "Section Eyebrow": "body .state-guide-page .state-guide-more > .eyebrow, .state-guide-page .state-guide-more .eyebrow, .state-guide-more .eyebrow",
+    "Section Title": "body .state-guide-page .state-guide-more > h2, .state-guide-page .state-guide-more h2, .state-guide-more h2",
+    "Top Links": "body .state-guide-page .state-guide-more > div, .state-guide-page .state-guide-more > div, .state-guide-more > div",
+    "Link 1": "body .state-guide-page .state-guide-more > div > a:nth-child(1), .state-guide-page .state-guide-more > div > a:nth-child(1), .state-guide-more > div > a:nth-child(1)",
+    "Link 2": "body .state-guide-page .state-guide-more > div > a:nth-child(2), .state-guide-page .state-guide-more > div > a:nth-child(2), .state-guide-more > div > a:nth-child(2)",
+    "Link 3": "body .state-guide-page .state-guide-more > div > a:nth-child(3), .state-guide-page .state-guide-more > div > a:nth-child(3), .state-guide-more > div > a:nth-child(3)",
+    "Description (References)": "body .state-guide-page .state-guide-more .state-guide-reference, .state-guide-page .state-guide-more .state-guide-reference, .state-guide-more .state-guide-reference",
+    "Sources Links": "body .state-guide-page .state-guide-more .state-guide-sources, .state-guide-page .state-guide-more .state-guide-sources, .state-guide-more .state-guide-sources",
+    "Source 1": "body .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(1) a, .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(1) a, .state-guide-more .state-guide-sources > li:nth-child(1) a",
+    "Source 2": "body .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(2) a, .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(2) a, .state-guide-more .state-guide-sources > li:nth-child(2) a",
+    "Source 3": "body .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(3) a, .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(3) a, .state-guide-more .state-guide-sources > li:nth-child(3) a",
+    "Source 4": "body .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(4) a, .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(4) a, .state-guide-more .state-guide-sources > li:nth-child(4) a",
+    "Source 5": "body .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(5) a, .state-guide-page .state-guide-more .state-guide-sources > li:nth-child(5) a, .state-guide-more .state-guide-sources > li:nth-child(5) a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (key === 'columns' || key === 'gridTemplateColumns') {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateCtaCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .page-cta.section, .state-guide-page .page-cta, .page-cta.section, .page-cta",
+    "Section Eyebrow": ".state-guide-page .page-cta > .eyebrow, .page-cta > .eyebrow, .page-cta .eyebrow",
+    "Section Title": ".state-guide-page .page-cta > h2, .page-cta > h2, .page-cta h2",
+    "Description": ".state-guide-page .page-cta > p:not(.eyebrow), .page-cta > p:not(.eyebrow), .page-cta p:not(.eyebrow)",
+    "Button": ".state-guide-page .page-cta > a.button, .page-cta > a.button, .page-cta a.button"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'hoverBoxShadow') {
+        css += `.state-guide-page .page-cta > a.button:hover, .page-cta a.button:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateWhyCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body .state-guide-page .why-indeora.section, body .state-guide-page .why-indeora, .state-guide-page .why-indeora, .why-indeora",
+    "Section Eyebrow": "body .state-guide-page .why-heading .eyebrow, .state-guide-page .why-heading .eyebrow, .why-heading .eyebrow",
+    "Title Start": "body .state-guide-page .why-heading h2, .state-guide-page .why-heading h2, .why-heading h2",
+    "Title Italic": "body .state-guide-page .why-heading h2 em, .state-guide-page .why-heading h2 em, .why-heading h2 em",
+    "Top Link": "body .state-guide-page .why-heading a.text-link, .state-guide-page .why-heading a, .why-heading a",
+    "Box 1 Card": "body .state-guide-page .why-grid article:nth-child(1), .state-guide-page .why-grid article:nth-child(1), .why-grid article:nth-child(1)",
+    "Box 1 Icon/Image": "body .state-guide-page .why-grid article:nth-child(1) .why-illustration, .state-guide-page .why-grid article:nth-child(1) .why-illustration, .why-grid article:nth-child(1) .why-illustration",
+    "Box 1 Title": "body .state-guide-page .why-grid article:nth-child(1) h3, .state-guide-page .why-grid article:nth-child(1) h3, .why-grid article:nth-child(1) h3",
+    "Box 1 Description": "body .state-guide-page .why-grid article:nth-child(1) p, .state-guide-page .why-grid article:nth-child(1) p, .why-grid article:nth-child(1) p",
+    "Box 2 Card": "body .state-guide-page .why-grid article:nth-child(2), .state-guide-page .why-grid article:nth-child(2), .why-grid article:nth-child(2)",
+    "Box 2 Icon/Image": "body .state-guide-page .why-grid article:nth-child(2) .why-illustration, .state-guide-page .why-grid article:nth-child(2) .why-illustration, .why-grid article:nth-child(2) .why-illustration",
+    "Box 2 Title": "body .state-guide-page .why-grid article:nth-child(2) h3, .state-guide-page .why-grid article:nth-child(2) h3, .why-grid article:nth-child(2) h3",
+    "Box 2 Description": "body .state-guide-page .why-grid article:nth-child(2) p, .state-guide-page .why-grid article:nth-child(2) p, .why-grid article:nth-child(2) p",
+    "Box 3 Card": "body .state-guide-page .why-grid article:nth-child(3), .state-guide-page .why-grid article:nth-child(3), .why-grid article:nth-child(3)",
+    "Box 3 Icon/Image": "body .state-guide-page .why-grid article:nth-child(3) .why-illustration, .state-guide-page .why-grid article:nth-child(3) .why-illustration, .why-grid article:nth-child(3) .why-illustration",
+    "Box 3 Title": "body .state-guide-page .why-grid article:nth-child(3) h3, .state-guide-page .why-grid article:nth-child(3) h3, .why-grid article:nth-child(3) h3",
+    "Box 3 Description": "body .state-guide-page .why-grid article:nth-child(3) p, .state-guide-page .why-grid article:nth-child(3) p, .why-grid article:nth-child(3) p",
+    "Box 4 Card": "body .state-guide-page .why-grid article:nth-child(4), .state-guide-page .why-grid article:nth-child(4), .why-grid article:nth-child(4)",
+    "Box 4 Icon/Image": "body .state-guide-page .why-grid article:nth-child(4) .why-illustration, .state-guide-page .why-grid article:nth-child(4) .why-illustration, .why-grid article:nth-child(4) .why-illustration",
+    "Box 4 Title": "body .state-guide-page .why-grid article:nth-child(4) h3, .state-guide-page .why-grid article:nth-child(4) h3, .why-grid article:nth-child(4) h3",
+    "Box 4 Description": "body .state-guide-page .why-grid article:nth-child(4) p, .state-guide-page .why-grid article:nth-child(4) p, .why-grid article:nth-child(4) p"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-page .why-grid, .why-grid { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body .state-guide-page .why-grid, .why-grid { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body .state-guide-page .why-grid, .why-grid { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body .state-guide-page .why-grid, .why-grid { gap: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBoxShadow') {
+        css += `${selector}:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+export default function Page({ heroData, heroTheme, stateTheme, navigationTheme, storyTheme, placesTheme, themesTheme, preparationTheme, questionsTheme, moreTheme, ctaTheme, whyTheme, guideData, placesData, themesData, prepData, questionData, moreData, ctaData, whyData }: { heroData?: any, heroTheme?: any, stateTheme?: any, navigationTheme?: any, storyTheme?: any, placesTheme?: any, themesTheme?: any, preparationTheme?: any, questionsTheme?: any, moreTheme?: any, ctaTheme?: any, whyTheme?: any, guideData?: any, placesData?: any[], themesData?: any[], prepData?: any, questionData?: any, moreData?: any, ctaData?: any, whyData?: any }) {
+  const heroImage = heroData?.bgImage || "/state-hero-himachal-pradesh-1600.webp";
+  const heroEyebrow = heroData?.eyebrow || "HIMACHAL PRADESH";
+  const heroCaption = heroData?.caption || "Les paysages himalayens sur la route de Manali";
+  const heroCreditLabel = heroData?.creditLabel || "Crédit photo";
+
+  const title = guideData?.title || "Himachal Pradesh";
+  const tagline = guideData?.tagline || "Vallées himalayennes et maisons de montagne.";
+  const description = guideData?.description || "L’Himachal change fortement d’une vallée à l’autre. Shimla, Dharamshala et le Spiti ne sont pas des étapes interchangeables : altitude, routes et saisons doivent guider le choix du parcours.";
+  const breadcrumb = guideData?.breadcrumb || "Toutes les destinations";
+  const eyebrow = guideData?.eyebrow || "État de l’Inde";
+  const exploreLink = guideData?.exploreLink || "Explorer cette destination";
+
+  const getTheme = (id: string) => themesData?.find((t: any) => t.theme_id === id) || null;
+  const themeCulture = getTheme('culture');
+  const themeSaveurs = getTheme('saveurs');
+  const themeFetes = getTheme('fetes');
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -42,6 +894,17 @@ export default function Page() {
       <link rel="stylesheet" href="/indeora-chat.css" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-himachal-pradesh.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-himachal-pradesh.html\", \"name\": \"Himachal Pradesh — Guide de voyage | Indeora Voyages\", \"description\": \"Vallées himalayennes et maisons de montagne. Lieux à découvrir, culture, saveurs et repères pour préparer votre voyage avec Indeora.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Himachal Pradesh\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-himachal-pradesh.html\"}]}]}" }} />
       <PageBehaviour {...behaviour} />
+      {heroTheme && <style dangerouslySetInnerHTML={{ __html: generateHeroCss(heroTheme) }} />}
+      {stateTheme && <style dangerouslySetInnerHTML={{ __html: generateStateCss(stateTheme) }} />}
+      {navigationTheme && <style dangerouslySetInnerHTML={{ __html: generateNavigationCss(navigationTheme) }} />}
+      {storyTheme && <style dangerouslySetInnerHTML={{ __html: generateStoryCss(storyTheme) }} />}
+      {placesTheme && <style dangerouslySetInnerHTML={{ __html: generatePlacesCss(placesTheme) }} />}
+      {themesTheme && <style dangerouslySetInnerHTML={{ __html: generateThemesCss(themesTheme) }} />}
+      {preparationTheme && <style dangerouslySetInnerHTML={{ __html: generatePreparationCss(preparationTheme) }} />}
+      {questionsTheme && <style dangerouslySetInnerHTML={{ __html: generateQuestionsCss(questionsTheme) }} />}
+      {moreTheme && <style dangerouslySetInnerHTML={{ __html: generateMoreCss(moreTheme) }} />}
+      {ctaTheme && <style dangerouslySetInnerHTML={{ __html: generateCtaCss(ctaTheme) }} />}
+      {whyTheme && <style dangerouslySetInnerHTML={{ __html: generateWhyCss(whyTheme) }} />}
       <a className="skip-link" href="#main-content">
         {"Aller au contenu"}
       </a>
@@ -138,28 +1001,28 @@ export default function Page() {
         </div>
       </header>
       <main id="main-content">
-        <section className="state-guide-cover" aria-label="Les paysages himalayens sur la route de Manali">
+        <section className="state-guide-cover" aria-label={heroCaption}>
           <img
-            src="/state-hero-himachal-pradesh-1600.webp"
+            src={heroImage}
             width="1600"
             height="1067"
-            alt="Les paysages himalayens sur la route de Manali · Himachal Pradesh"
+            alt={`${heroCaption} · Himachal Pradesh`}
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            srcSet="/state-hero-himachal-pradesh-800.webp 800w, /state-hero-himachal-pradesh-1600.webp 1600w"
+            srcSet={`${heroImage} 1600w`}
             sizes="100vw"
           />
           <div className="state-guide-cover-caption">
             <p className="eyebrow">
-              {"Himachal Pradesh"}
+              {heroEyebrow}
             </p>
             <p>
-              {"Les paysages himalayens sur la route de Manali"}
+              {heroCaption}
             </p>
             <details className="state-guide-photo-credit">
               <summary>
-                {"Crédit photo"}
+                {heroCreditLabel}
               </summary>
               <p>
                 <a
@@ -181,26 +1044,29 @@ export default function Page() {
         <section className="state-guide-opening">
           <div className="state-guide-lead">
             <a className="text-link" href="/destinations">
-              {"Toutes les destinations"}
+              {breadcrumb}
             </a>
             <p className="eyebrow">
-              {"État de l’Inde"}
+              {eyebrow}
             </p>
             <h1>
-              {"Himachal Pradesh"}
+              {title}
             </h1>
             <p className="state-guide-tagline">
-              {"Vallées himalayennes et maisons de montagne."}
+              {tagline}
             </p>
             <p>
-              {"L’Himachal change fortement d’une vallée à l’autre. Shimla, Dharamshala et le Spiti ne sont pas des étapes interchangeables : altitude, routes et saisons doivent guider le choix du parcours."}
+              {description}
             </p>
             <a className="text-link" href="#decouvrir">
-              {"Explorer cette destination"}
+              {exploreLink}
             </a>
           </div>
           <figure className="state-guide-locator">
-            <svg
+            {guideData?.mapImage ? (
+              <img src={guideData.mapImage} alt={`${title} map`} style={{ width: '100%', height: 'auto', marginBottom: '1rem' }} />
+            ) : (
+              <svg
               viewBox="0 0 800 860"
               xmlns="http://www.w3.org/2000/svg"
               role="img"
@@ -381,72 +1247,73 @@ export default function Page() {
               >
               </path>
             </svg>
+            )}
             <figcaption>
-              {"Himachal Pradesh · un repère sur la carte"}
+              {title} {"· un repère sur la carte"}
             </figcaption>
           </figure>
         </section>
         <nav className="state-guide-index state-guide-index-photo" aria-label="Dans ce guide">
           <img
-            src="/state-hero-himachal-pradesh-1600.webp"
+            src={guideData?.navImage || "/state-hero-himachal-pradesh-1600.webp"}
             alt=""
             aria-hidden="true"
             loading="lazy"
-            srcSet="/state-hero-himachal-pradesh-800.webp 800w, /state-hero-himachal-pradesh-1600.webp 1600w"
+            srcSet={`${guideData?.navImage || "/state-hero-himachal-pradesh-1600.webp"} 1600w`}
             sizes="100vw"
           />
           <div className="state-guide-index-inner">
             <a href="#histoire">
-              {"Histoire"}
+              {guideData?.nav1 || "Histoire"}
             </a>
             <a href="#decouvrir">
-              {"Lieux à découvrir"}
+              {guideData?.nav2 || "Lieux à découvrir"}
             </a>
             <a href="#culture">
-              {"Arts & métiers"}
+              {guideData?.nav3 || "Arts & métiers"}
             </a>
             <a href="#saveurs">
-              {"À table"}
+              {guideData?.nav4 || "À table"}
             </a>
             <a href="#fetes">
-              {"Fêtes"}
+              {guideData?.nav5 || "Fêtes"}
             </a>
             <a href="#preparer">
-              {"Votre voyage"}
+              {guideData?.nav6 || "Votre voyage"}
             </a>
           </div>
         </nav>
         <section className="state-guide-section state-guide-history" id="histoire">
           <div className="state-guide-story-heading">
             <p className="eyebrow">
-              {"COMPRENDRE LE TERRITOIRE"}
+              {guideData?.storyEyebrow || "COMPRENDRE LE TERRITOIRE"}
             </p>
             <h2>
-              {"Une histoire, plusieurs regards."}
+              {guideData?.storyTitle || "Une histoire, plusieurs regards."}
             </h2>
           </div>
           <div className="state-guide-story-grid">
             <div className="state-guide-story-copy">
               <p>
-                {"Les vallées de l’Himachal possèdent des patrimoines différents. Shimla conserve des bâtiments de l’époque coloniale, Naggar associe le bois et la pierre, et Dharamshala ouvre une autre perspective sur les traditions bouddhiques tibétaines."}
+                {guideData?.storyDesc1 || "Les vallées de l’Himachal possèdent des patrimoines différents. Shimla conserve des bâtiments de l’époque coloniale, Naggar associe le bois et la pierre, et Dharamshala ouvre une autre perspective sur les traditions bouddhiques tibétaines."}
               </p>
               <p>
-                {"Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
+                {guideData?.storyDesc2 || "Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
               </p>
             </div>
             <figure className="state-guide-story-photo">
               <img
-                src="/state-editorial-himachal-pradesh-960.webp"
+                src={guideData?.storyImage || "/state-editorial-himachal-pradesh-960.webp"}
                 width="1600"
                 height="1200"
-                alt="Le Ridge, à Shimla"
+                alt={guideData?.storyImageCaption || "Le Ridge, à Shimla"}
                 loading="lazy"
                 decoding="async"
-                srcSet="/state-editorial-himachal-pradesh-480.webp 480w, /state-editorial-himachal-pradesh-960.webp 960w"
+                srcSet={`${guideData?.storyImage || "/state-editorial-himachal-pradesh-960.webp"} 960w`}
                 sizes="(max-width: 800px) 86vw, 43vw"
               />
               <figcaption>
-                {"Le Ridge, à Shimla"}
+                {guideData?.storyImageCaption || "Le Ridge, à Shimla"}
               </figcaption>
               <details className="state-guide-photo-credit">
                 <summary>
@@ -472,365 +1339,469 @@ export default function Page() {
         </section>
         <section className="state-guide-section" id="decouvrir">
           <p className="eyebrow">
-            {"DES ÉTAPES À CHOISIR SELON VOS ENVIES"}
+            {guideData?.placesEyebrow || "DES ÉTAPES À CHOISIR SELON VOS ENVIES"}
           </p>
           <h2>
-            {"Les lieux, leurs histoires et votre regard."}
+            {guideData?.placesTitle || "Les lieux, leurs histoires et votre regard."}
           </h2>
           <div className="state-guide-stops state-guide-stops-expanded">
-            <article>
-              <span className="state-stop-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Shimla, la mémoire d’une capitale d’été"}
-              </h3>
-              <p>
-                {"Shimla conserve des bâtiments de son rôle de capitale d’été sous la domination britannique. Les promenades autour du Ridge et du Mall permettent d’observer l’architecture et le relief de la ville. Les théâtres, les lieux de mémoire et les sanctuaires ouvrent plusieurs lectures de cette étape de montagne."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Prévoyez une découverte à pied adaptée aux pentes et à votre rythme. Une sélection de lieux accompagnée d’explications apporte davantage qu’une journée passée à multiplier les transferts entre points de vue."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Dharamshala et McLeod Ganj"}
-              </h3>
-              <p>
-                {"Dharamshala comprend une ville basse et un secteur plus élevé autour de McLeod Ganj. La présence de la communauté tibétaine et les lieux bouddhiques donnent un fil culturel important. Les paysages du Dhauladhar complètent l’étape, avec des promenades dont la durée dépend du terrain."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Séparez le temps consacré aux traditions tibétaines de celui des excursions. Une journée culturelle peut rester calme ; une marche dans les environs demande sa propre préparation et un choix de difficulté adapté."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/dharamshala"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Manali, dans la vallée de Kullu"}
-              </h3>
-              <p>
-                {"Manali associe paysages de vallée, forêts et montagnes. Le temple de Hadimba Devi offre un repère culturel au milieu des arbres, tandis que les quartiers et les promenades donnent d’autres ambiances. La région permet de choisir entre une étape de séjour et un programme plus orienté vers la marche."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Évitez de traiter toutes les excursions comme de courts déplacements. Nous adaptons la durée aux routes et aux activités choisies, en conservant des plages libres pour profiter de la vallée."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/manali"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
-            <article>
-              <span className="state-stop-number">
-                {"04"}
-              </span>
-              <h3>
-                {"Chamba, temples et mémoire d’une vallée"}
-              </h3>
-              <p>
-                {"Chamba conserve un patrimoine de temples et de traditions lié à l’histoire de sa vallée. Les ensembles religieux, les inscriptions et les créations artistiques permettent d’aborder une autre facette de l’Himachal. Cette étape complète Shimla, Dharamshala et Manali avec un regard davantage tourné vers les héritages locaux."}
-              </p>
-              <p className="state-guide-visit-note">
-                {"Une visite commentée donne des repères sur les monuments et leur contexte. Prévoyez aussi un temps de promenade dans la ville, afin de relier le patrimoine à la vie actuelle."}
-              </p>
-              <a
-                className="text-link state-guide-official-link"
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/chamba"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Repères sur Incredible India"}
-              </a>
-            </article>
+            {placesData && placesData.length > 0 ? (
+              placesData.map((place: any, index: number) => (
+                <article key={place.id || index}>
+                  <span className="state-stop-number">
+                    {place.place_number || `0${index + 1}`}
+                  </span>
+                  <h3>
+                    {place.place_name}
+                  </h3>
+                  {place.description1 && (
+                    <p>
+                      {place.description1}
+                    </p>
+                  )}
+                  {place.description2 && (
+                    <p className="state-guide-visit-note">
+                      {place.description2}
+                    </p>
+                  )}
+                  {place.link_url && (
+                    <a
+                      className="text-link state-guide-official-link"
+                      href={place.link_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {place.link_text || "Repères sur Incredible India"}
+                    </a>
+                  )}
+                </article>
+              ))
+            ) : (
+              <>
+                <article>
+                  <span className="state-stop-number">
+                    {"01"}
+                  </span>
+                  <h3>
+                    {"Shimla, la mémoire d’une capitale d’été"}
+                  </h3>
+                  <p>
+                    {"Shimla conserve des bâtiments de son rôle de capitale d’été sous la domination britannique. Les promenades autour du Ridge et du Mall permettent d’observer l’architecture et le relief de la ville. Les théâtres, les lieux de mémoire et les sanctuaires ouvrent plusieurs lectures de cette étape de montagne."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Prévoyez une découverte à pied adaptée aux pentes et à votre rythme. Une sélection de lieux accompagnée d’explications apporte davantage qu’une journée passée à multiplier les transferts entre points de vue."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+                <article>
+                  <span className="state-stop-number">
+                    {"02"}
+                  </span>
+                  <h3>
+                    {"Dharamshala et McLeod Ganj"}
+                  </h3>
+                  <p>
+                    {"Dharamshala comprend une ville basse et un secteur plus élevé autour de McLeod Ganj. La présence de la communauté tibétaine et les lieux bouddhiques donnent un fil culturel important. Les paysages du Dhauladhar complètent l’étape, avec des promenades dont la durée dépend du terrain."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Séparez le temps consacré aux traditions tibétaines de celui des excursions. Une journée culturelle peut rester calme ; une marche dans les environs demande sa propre préparation et un choix de difficulté adapté."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/himachal-pradesh/dharamshala"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+                <article>
+                  <span className="state-stop-number">
+                    {"03"}
+                  </span>
+                  <h3>
+                    {"Manali, dans la vallée de Kullu"}
+                  </h3>
+                  <p>
+                    {"Manali associe paysages de vallée, forêts et montagnes. Le temple de Hadimba Devi offre un repère culturel au milieu des arbres, tandis que les quartiers et les promenades donnent d’autres ambiances. La région permet de choisir entre une étape de séjour et un programme plus orienté vers la marche."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Évitez de traiter toutes les excursions comme de courts déplacements. Nous adaptons la durée aux routes et aux activités choisies, en conservant des plages libres pour profiter de la vallée."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/himachal-pradesh/manali"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+                <article>
+                  <span className="state-stop-number">
+                    {"04"}
+                  </span>
+                  <h3>
+                    {"Chamba, temples et mémoire d’une vallée"}
+                  </h3>
+                  <p>
+                    {"Chamba conserve un patrimoine de temples et de traditions lié à l’histoire de sa vallée. Les ensembles religieux, les inscriptions et les créations artistiques permettent d’aborder une autre facette de l’Himachal. Cette étape complète Shimla, Dharamshala et Manali avec un regard davantage tourné vers les héritages locaux."}
+                  </p>
+                  <p className="state-guide-visit-note">
+                    {"Une visite commentée donne des repères sur les monuments et leur contexte. Prévoyez aussi un temps de promenade dans la ville, afin de relier le patrimoine à la vie actuelle."}
+                  </p>
+                  <a
+                    className="text-link state-guide-official-link"
+                    href="https://www.incredibleindia.gov.in/en/himachal-pradesh/chamba"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {"Repères sur Incredible India"}
+                  </a>
+                </article>
+              </>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="culture">
           <div>
             <p className="eyebrow">
-              {"LES GESTES ET LES RÉCITS"}
+              {themeCulture?.eyebrow || "LES GESTES ET LES RÉCITS"}
             </p>
             <h2>
-              {"Arts, métiers et rencontres."}
+              {themeCulture?.title || "Arts, métiers et rencontres."}
             </h2>
           </div>
           <div>
             <p>
-              {"Les peintures de Kangra et l’architecture de montagne invitent à observer le détail. Une visite accompagnée peut relier un musée, un temple et un atelier, tout en laissant une place aux promenades dans les villages."}
+              {themeCulture?.desc1 || "Les peintures de Kangra et l’architecture de montagne invitent à observer le détail. Une visite accompagnée peut relier un musée, un temple et un atelier, tout en laissant une place aux promenades dans les villages."}
             </p>
             <p>
-              {"Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent."}
+              {themeCulture?.desc2 || "Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent."}
             </p>
-            <a className="text-link" href="/rencontres-artisans">
-              {"Découvrir les rencontres d’artisans"}
-            </a>
+            {(themeCulture?.link_text || themeCulture?.link_url) ? (
+              <a className="text-link" href={themeCulture?.link_url || '#'}>
+                {themeCulture?.link_text || ''}
+              </a>
+            ) : (
+              <a className="text-link" href="/rencontres-artisans">
+                {"Découvrir les rencontres d’artisans"}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="saveurs">
           <div>
             <p className="eyebrow">
-              {"DÉCOUVRIR AUSSI PAR LE GOÛT"}
+              {themeSaveurs?.eyebrow || "DÉCOUVRIR AUSSI PAR LE GOÛT"}
             </p>
             <h2>
-              {"À table, un autre récit du lieu."}
+              {themeSaveurs?.title || "À table, un autre récit du lieu."}
             </h2>
           </div>
           <div>
             <p>
-              {"Les repas se découvrent au rythme des vallées et des saisons. Plutôt qu’un menu uniforme, demandez une table qui explique ses préparations locales ; cela permet de comprendre les ingrédients et les occasions auxquelles certains plats sont servis."}
+              {themeSaveurs?.desc1 || "Les repas se découvrent au rythme des vallées et des saisons. Plutôt qu’un menu uniforme, demandez une table qui explique ses préparations locales ; cela permet de comprendre les ingrédients et les occasions auxquelles certains plats sont servis."}
             </p>
             <p>
-              {"Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage."}
+              {themeSaveurs?.desc2 || "Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage."}
             </p>
+            {themeSaveurs?.link_text && themeSaveurs?.link_url && (
+              <a className="text-link" href={themeSaveurs?.link_url}>
+                {themeSaveurs?.link_text}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section state-guide-theme" id="fetes">
           <div>
             <p className="eyebrow">
-              {"LES TEMPS FORTS DU CALENDRIER"}
+              {themeFetes?.eyebrow || "LES TEMPS FORTS DU CALENDRIER"}
             </p>
             <h2>
-              {"Fêtes et traditions vivantes."}
+              {themeFetes?.title || "Fêtes et traditions vivantes."}
             </h2>
           </div>
           <div>
             <p>
-              {"Le Dussehra de Kullu et Losar renvoient à des histoires et des communautés différentes. Choisissez la célébration qui vous intéresse, puis prévoyez un séjour suffisamment souple pour respecter le déroulement des rassemblements."}
+              {themeFetes?.desc1 || "Le Dussehra de Kullu et Losar renvoient à des histoires et des communautés différentes. Choisissez la célébration qui vous intéresse, puis prévoyez un séjour suffisamment souple pour respecter le déroulement des rassemblements."}
             </p>
             <p>
-              {"Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière."}
+              {themeFetes?.desc2 || "Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière."}
             </p>
-            <a className="text-link" href="/inspirations">
-              {"Explorer les inspirations culturelles"}
-            </a>
+            {(themeFetes?.link_text || themeFetes?.link_url) ? (
+              <a className="text-link" href={themeFetes?.link_url || '#'}>
+                {themeFetes?.link_text || ''}
+              </a>
+            ) : (
+              <a className="text-link" href="/inspirations">
+                {"Explorer les inspirations culturelles"}
+              </a>
+            )}
           </div>
         </section>
         <section className="state-guide-section" id="preparer">
           <p className="eyebrow">
-            {"VOTRE VOYAGE, À VOTRE RYTHME"}
+            {prepData?.eyebrow || "VOTRE VOYAGE, À VOTRE RYTHME"}
           </p>
           <h2>
-            {"Les repères pour préparer."}
+            {prepData?.title || "Les repères pour préparer."}
           </h2>
           <div className="state-guide-planning">
             <article>
               <h3>
-                {"Choisir la période"}
+                {prepData?.art1_title || "Choisir la période"}
               </h3>
               <p>
-                {"Printemps et automne pour plusieurs vallées basses ; la haute montagne exige un calendrier spécifique."}
+                {prepData?.art1_desc1 || "Printemps et automne pour plusieurs vallées basses ; la haute montagne exige un calendrier spécifique."}
               </p>
               <p>
-                {"La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme."}
+                {prepData?.art1_desc2 || "La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme."}
               </p>
-              <a className="text-link" href="/quand-partir-inde">
-                {"Comprendre les saisons"}
+              <a className="text-link" href={prepData?.art1_link_url || "/quand-partir-inde"}>
+                {prepData?.art1_link_text || "Comprendre les saisons"}
               </a>
             </article>
             <article>
               <h3>
-                {"Dessiner le parcours"}
+                {prepData?.art2_title || "Dessiner le parcours"}
               </h3>
               <p>
-                {"Choisir une vallée principale et limiter les changements de base. Faire confirmer l’état des routes avant d’inclure le Spiti ou des cols élevés."}
+                {prepData?.art2_desc1 || "Choisir une vallée principale et limiter les changements de base. Faire confirmer l’état des routes avant d’inclure le Spiti ou des cols élevés."}
               </p>
               <p>
-                {"Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme."}
+                {prepData?.art2_desc2 || "Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme."}
               </p>
-              <a className="text-link" href="/creer-mon-voyage">
-                {"Parlons de votre voyage"}
+              <a className="text-link" href={prepData?.art2_link_url || "/creer-mon-voyage"}>
+                {prepData?.art2_link_text || "Parlons de votre voyage"}
               </a>
             </article>
           </div>
         </section>
         <section className="state-guide-section state-guide-questions">
           <p className="eyebrow">
-            {"POUR PRÉCISER VOS ENVIES"}
+            {questionData?.eyebrow || "POUR PRÉCISER VOS ENVIES"}
           </p>
           <h2>
-            {"Deux questions avant de partir."}
+            {questionData?.title || "Deux questions avant de partir."}
           </h2>
           <div className="state-guide-planning">
             <article>
               <h3>
-                {"Quelles étapes choisir pour une première découverte ?"}
+                {questionData?.q1_title || "Quelles étapes choisir pour une première découverte ?"}
               </h3>
               <p>
-                {"Shimla et Manali proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes."}
+                {questionData?.q1_desc || "Shimla et Manali proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes."}
               </p>
             </article>
             <article>
               <h3>
-                {"Faut-il suivre exactement les lieux de ce guide ?"}
+                {questionData?.q2_title || "Faut-il suivre exactement les lieux de ce guide ?"}
               </h3>
               <p>
-                {"Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place."}
+                {questionData?.q2_desc || "Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place."}
               </p>
             </article>
           </div>
         </section>
         <section className="state-guide-more">
           <p className="eyebrow">
-            {"POURSUIVRE LA DÉCOUVERTE"}
+            {moreData?.eyebrow || "POURSUIVRE LA DÉCOUVERTE"}
           </p>
           <h2>
-            {"D’autres visages de l’Inde."}
+            {moreData?.title || "D’autres visages de l’Inde."}
           </h2>
           <div>
-            <a className="text-link" href="/destination-haryana">
-              {"Haryana"}
+            <a className="text-link" href={moreData?.nav1_url || "/destination-haryana"}>
+              {moreData?.nav1_text || "Haryana"}
             </a>
-            <a className="text-link" href="/destination-jharkhand">
-              {"Jharkhand"}
+            <a className="text-link" href={moreData?.nav2_url || "/destination-jharkhand"}>
+              {moreData?.nav2_text || "Jharkhand"}
             </a>
-            <a className="text-link" href="/destinations">
-              {"Revenir à la carte"}
+            <a className="text-link" href={moreData?.nav3_url || "/destinations"}>
+              {moreData?.nav3_text || "Revenir à la carte"}
             </a>
           </div>
           <p className="state-guide-reference">
-            {"Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ."}
+            {moreData?.description || "Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ."}
           </p>
           <ul className="state-guide-sources">
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Himachal Pradesh · vue d’ensemble"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Shimla, la mémoire d’une capitale d’été"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/dharamshala"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Dharamshala et McLeod Ganj"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/manali"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Manali, dans la vallée de Kullu"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.incredibleindia.gov.in/en/himachal-pradesh/chamba"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"Chamba, temples et mémoire d’une vallée"}
-              </a>
-            </li>
+            {(moreData?.source1_text || moreData?.source1_url) ? (
+              <li>
+                <a href={moreData?.source1_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source1_text || "Himachal Pradesh · vue d’ensemble"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/himachal-pradesh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Himachal Pradesh · vue d’ensemble"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source2_text || moreData?.source2_url) ? (
+              <li>
+                <a href={moreData?.source2_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source2_text || "Shimla, la mémoire d’une capitale d’été"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Shimla, la mémoire d’une capitale d’été"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source3_text || moreData?.source3_url) ? (
+              <li>
+                <a href={moreData?.source3_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source3_text || "Dharamshala et McLeod Ganj"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/himachal-pradesh/dharamshala"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Dharamshala et McLeod Ganj"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source4_text || moreData?.source4_url) ? (
+              <li>
+                <a href={moreData?.source4_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source4_text || "Manali, dans la vallée de Kullu"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/himachal-pradesh/manali"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Manali, dans la vallée de Kullu"}
+                </a>
+              </li>
+            )}
+            {(moreData?.source5_text || moreData?.source5_url) ? (
+              <li>
+                <a href={moreData?.source5_url || "#"} target="_blank" rel="noopener noreferrer">
+                  {moreData?.source5_text || "Chamba, temples et mémoire d’une vallée"}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href="https://www.incredibleindia.gov.in/en/himachal-pradesh/chamba"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {"Chamba, temples et mémoire d’une vallée"}
+                </a>
+              </li>
+            )}
           </ul>
         </section>
         <section className="page-cta section">
           <p className="eyebrow">
-            {"IMAGINONS LA SUITE ENSEMBLE"}
+            {ctaData?.eyebrow || "IMAGINONS LA SUITE ENSEMBLE"}
           </p>
           <h2>
-            {"Et si l’Himachal Pradesh devenait votre prochain voyage ?"}
+            {ctaData?.title || "Et si l’Himachal Pradesh devenait votre prochain voyage ?"}
           </h2>
           <p>
-            {"Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."}
+            {ctaData?.description || "Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous."}
           </p>
-          <a className="button gold" href="/creer-mon-voyage">
-            {"PARLONS DE VOTRE VOYAGE"}
+          <a className="button gold" href={ctaData?.button_url || "/creer-mon-voyage"}>
+            {ctaData?.button_text || "PARLONS DE VOTRE VOYAGE"}
           </a>
         </section>
         <section className="why-indeora section" aria-label="Pourquoi voyager avec Indeora">
           <div className="why-heading">
             <div>
               <p className="eyebrow">
-                {"L’ATTENTION INDEORA"}
+                {whyData?.eyebrow || "L’ATTENTION INDEORA"}
               </p>
               <h2>
-                {"Pourquoi voyager "}
+                {whyData?.title_start || "Pourquoi voyager "}
                 <em>
-                  {"avec Indeora ?"}
+                  {whyData?.title_em || "avec Indeora ?"}
                 </em>
               </h2>
             </div>
-            <a className="text-link" href="/a-propos">
-              {"Rencontrer notre équipe →"}
+            <a className="text-link" href={whyData?.link_url || "/a-propos"}>
+              {whyData?.link_text || "Rencontrer notre équipe →"}
             </a>
           </div>
           <div className="why-grid">
             <article>
-              <span className="why-illustration why-illustration-1" aria-hidden="true">
-              </span>
+              {whyData?.box1_img ? (
+                <img src={whyData.box1_img} alt={whyData?.box1_title || "Experts locaux"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-1" aria-hidden="true" />
+              )}
               <h3>
-                {"Experts locaux"}
+                {whyData?.box1_title || "Experts locaux"}
               </h3>
               <p>
-                {"Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
+                {whyData?.box1_desc || "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-2" aria-hidden="true">
-              </span>
+              {whyData?.box2_img ? (
+                <img src={whyData.box2_img} alt={whyData?.box2_title || "Voyages sur mesure"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-2" aria-hidden="true" />
+              )}
               <h3>
-                {"Voyages sur mesure"}
+                {whyData?.box2_title || "Voyages sur mesure"}
               </h3>
               <p>
-                {"Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
+                {whyData?.box2_desc || "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-3" aria-hidden="true">
-              </span>
+              {whyData?.box3_img ? (
+                <img src={whyData.box3_img} alt={whyData?.box3_title || "Guides privés"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-3" aria-hidden="true" />
+              )}
               <h3>
-                {"Guides privés"}
+                {whyData?.box3_title || "Guides privés"}
               </h3>
               <p>
-                {"Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
+                {whyData?.box3_desc || "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
               </p>
             </article>
             <article>
-              <span className="why-illustration why-illustration-4" aria-hidden="true">
-              </span>
+              {whyData?.box4_img ? (
+                <img src={whyData.box4_img} alt={whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"} style={{ width: '48px', height: '48px', objectFit: 'contain', marginBottom: '1rem' }} />
+              ) : (
+                <span className="why-illustration why-illustration-4" aria-hidden="true" />
+              )}
               <h3>
-                {"Assistance voyage 24h/24 et 7j/7"}
+                {whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"}
               </h3>
               <p>
-                {"Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
+                {whyData?.box4_desc || "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
               </p>
             </article>
           </div>
@@ -1089,3 +2060,4 @@ export default function Page() {
     </>
   );
 }
+

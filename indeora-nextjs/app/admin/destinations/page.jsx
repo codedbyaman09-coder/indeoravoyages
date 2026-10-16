@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   DEFAULT_HERO,
   DEFAULT_BANNER,
@@ -832,6 +833,23 @@ export default function AdminDestinationsPage() {
                         className="w-full px-3 py-1.5 border rounded focus:outline-none text-sm"
                       />
                     </div>
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">Page</label>
+                      {region.id ? (
+                        <a
+                          href={`/admin/destinations/${region.id}`}
+
+                          aria-label={`Open ${region.name || region.id} page`}
+                          className="inline-flex items-center justify-center px-4 py-2 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition text-sm"
+                        >
+                          Open Page
+                        </a>
+                      ) : (
+                        <button type="button" disabled className="px-4 py-2 bg-gray-90 text-white font-semibold rounded-lg opacity-50 cursor-not-allowed text-sm">
+                          Open Page
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -929,7 +947,7 @@ export default function AdminDestinationsPage() {
                       className="w-full px-4 py-2 border rounded-lg focus:outline-none"
                     />
                   </div>
-                  <div>
+                  <div className="md:col-span-2">
                     <label className="block text-sm text-gray-700 mb-1">Image</label>
                     <input
                       type="file"
@@ -937,7 +955,20 @@ export default function AdminDestinationsPage() {
                       onChange={(e) => handleChapterImageUpload(e, index)}
                       className="w-full px-4 py-2 border rounded-lg focus:outline-none"
                     />
-                    {chapter.image && <img src={chapter.image} alt="Preview" className="h-20 mt-2 object-cover rounded" />}
+                    <div className="flex items-center justify-between gap-4 mt-2">
+                      <div>
+                        {chapter.image && <img src={chapter.image} alt="Preview" className="h-20 object-cover rounded shadow-sm border" />}
+                      </div>
+                      <Link
+                        href={`/admin/${chapter.id}`}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors"
+                      >
+                        <span>Page</span>
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      </Link>
+                    </div>
                   </div>
                 </div>
                 {chapter.id === 'inde-du-nord' && (
@@ -1026,7 +1057,17 @@ export default function AdminDestinationsPage() {
                     <div className="space-y-6">
                       {chapter.cards.map((card, cardIdx) => (
                         <div key={cardIdx} className="p-4 border rounded-lg bg-white">
-                          <p className="text-sm font-semibold text-gray-600 mb-3">Card {cardIdx + 1}</p>
+                          <div className="flex items-center justify-between mb-3">
+                            <p className="text-sm font-semibold text-gray-700">Card {cardIdx + 1}</p>
+                            {card.link && (
+                              <a
+                                href={card.link.startsWith('/admin') ? card.link : `/admin${card.link.startsWith('/') ? card.link : '/' + card.link}`}
+                                className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-semibold rounded-md shadow-sm transition"
+                              >
+                                Edit Destination Page ({card.link}) →
+                              </a>
+                            )}
+                          </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                               <label className="block text-xs text-gray-700 mb-1">Eyebrow</label>
@@ -1056,7 +1097,18 @@ export default function AdminDestinationsPage() {
                               />
                             </div>
                             <div>
-                              <label className="block text-xs text-gray-700 mb-1">Link URL</label>
+                              <div className="flex items-center justify-between mb-1">
+                                <label className="block text-xs text-gray-700">Link URL</label>
+                                {card.link && (
+                                  <a
+                                    href={card.link.startsWith('/admin') ? card.link : `/admin${card.link.startsWith('/') ? card.link : '/' + card.link}`}
+                                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded transition"
+                                    title={`Open admin page for ${card.link}`}
+                                  >
+                                    Open Admin Page →
+                                  </a>
+                                )}
+                              </div>
                               <input
                                 type="text"
                                 value={card.link}
