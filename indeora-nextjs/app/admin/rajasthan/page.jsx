@@ -11,10 +11,64 @@ const DEFAULT_HERO = {
   imageAlt: "Le Hawa Mahal à Jaipur, au Rajasthan"
 };
 
+const DEFAULT_HERO_THEME = {
+  section: { backgroundColor: '', margin: '', padding: '', border: '', borderRadius: '', width: '100%', height: '710px' },
+  image: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', margin: '', padding: '', borderRadius: '' },
+  breadcrumbs: { color: '', backgroundColor: '', fontSize: '', fontWeight: '', fontFamily: '', letterSpacing: '', lineHeight: '', margin: '', padding: '' },
+  content: { backgroundColor: '', margin: '', padding: '', width: '', maxWidth: '' },
+  eyebrow: { color: '', backgroundColor: '', fontSize: '', fontWeight: '', fontFamily: '', textAlign: '', textTransform: '', letterSpacing: '', lineHeight: '', margin: '', padding: '' },
+  title: { color: '', backgroundColor: '', fontSize: '', fontWeight: '', fontFamily: '', textAlign: '', textTransform: '', letterSpacing: '', lineHeight: '', margin: '', padding: '' },
+  desc: { color: '', backgroundColor: '', fontSize: '', fontWeight: '', fontFamily: '', textAlign: '', textTransform: '', letterSpacing: '', lineHeight: '', margin: '', padding: '' }
+};
+
+function HeroThemeControls({ title, value, onChange }) {
+  const labels = {
+    color: 'Text Color', backgroundColor: 'Background Color', fontSize: 'Font Size',
+    fontWeight: 'Font Weight', fontFamily: 'Font Family', textAlign: 'Text Align',
+    textTransform: 'Text Transform', letterSpacing: 'Letter Spacing', lineHeight: 'Line Height',
+    margin: 'Margin', padding: 'Padding', border: 'Border', borderRadius: 'Border Radius',
+    width: 'Width', maxWidth: 'Max Width', height: 'Height', gap: 'Gap', objectFit: 'Object Fit', objectPosition: 'Object Position'
+  };
+  const choices = {
+    textAlign: ['left', 'center', 'right', 'justify'],
+    textTransform: ['none', 'uppercase', 'lowercase', 'capitalize'],
+    objectFit: ['cover', 'contain', 'fill', 'none', 'scale-down']
+  };
+  return (
+    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+      <h5 className="font-medium text-gray-700 mb-4">{title}</h5>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {Object.keys(value).map((field) => (
+          <label key={field} className="block">
+            <span className="block text-xs text-gray-500 mb-1">{labels[field] || field}</span>
+            {choices[field] ? (
+              <select value={value[field] ?? ''} onChange={(e) => onChange(field, e.target.value)} className="w-full px-3 py-1.5 border rounded focus:outline-none text-sm bg-white">
+                <option value="">Default</option>
+                {choices[field].map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+            ) : (
+              <input type="text" value={value[field] ?? ''} onChange={(e) => onChange(field, e.target.value)} placeholder="Default" className="w-full px-3 py-1.5 border rounded focus:outline-none text-sm bg-white" />
+            )}
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const DEFAULT_POSTAGE = {
   eyebrow: "VOYAGER AUTREMENT",
   title: "L’Inde commence là où les itinéraires s’arrêtent.",
   desc: "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."
+};
+
+const DEFAULT_POSTAGE_THEME = {
+  section: { backgroundColor: '#f6eedb', margin: '-47px auto 28px', padding: '18px 26px 18px 90px', border: '1px solid #ded1b1', borderRadius: '0px', width: '72.6%', height: '', gap: '25px' },
+  copy: { backgroundColor: 'transparent', margin: '0px', padding: '0px', width: 'auto', maxWidth: '760px' },
+  eyebrow: { color: '#946d3e', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '2px', lineHeight: '1.6', margin: '0 0 8px', padding: '0px' },
+  title: { color: '#244330', backgroundColor: '', fontSize: '25px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.22', margin: '0 0 9px', padding: '0px' },
+  desc: { color: '#5a604c', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.55', margin: '0px', padding: '0px' },
+  seal: { backgroundColor: '', margin: '0px', padding: '0px', border: '0px', borderRadius: '50%', width: '138px', height: '138px' }
 };
 
 const DEFAULT_FACTS = {
@@ -26,12 +80,26 @@ const DEFAULT_FACTS = {
   equipeValue: "Accompagnement francophone"
 };
 
+const DEFAULT_FACTS_THEME = {
+  section: { backgroundColor: '#123f35', margin: '0px', padding: '24px 7%', border: '0px', borderRadius: '0px', gap: '30px', width: '100%' },
+  item: { backgroundColor: 'transparent', margin: '0px', padding: '0px', border: '0px', borderRadius: '0px', textAlign: 'left' },
+  label: { color: '#e8c28a', fontSize: '9px', fontWeight: '400', fontFamily: '', letterSpacing: '1.4px', lineHeight: '1.6', textTransform: 'uppercase', margin: '0 0 4px' },
+  value: { color: '#fff8e9', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.4', margin: '0px' },
+  icon: { color: '#e8c28a', width: '20px', height: '20px' }
+};
+
 const DEFAULT_CHAPTERS = {
   link1: "L’essentiel",
   link2: "Le parcours détaillé",
   link3: "Votre confort",
   link4: "D’autres idées de voyage",
   link5: "Personnaliser ce voyage"
+};
+
+const DEFAULT_CHAPTERS_THEME = {
+  nav: { backgroundColor: '#fbfaf7', margin: '0px', padding: '20px 7%', border: '0px', borderRadius: '0px', gap: '28px', width: '100%' },
+  link: { color: '#292d2b', backgroundColor: 'transparent', fontSize: '14px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', padding: '8px 0', border: '0px', borderRadius: '0px' },
+  ctaLink: { color: '#817153', backgroundColor: 'transparent', fontSize: '14px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', padding: '8px 0', border: '0px', borderRadius: '0px' }
 };
 
 const DEFAULT_HIGHLIGHTS = {
@@ -45,10 +113,29 @@ const DEFAULT_HIGHLIGHTS = {
   item3Text: "L’architecture de Jaipur et le Taj Mahal"
 };
 
+const DEFAULT_HIGHLIGHTS_THEME = {
+  section: { backgroundColor: '#f4eedf', margin: '0px', padding: '36px 7%', border: '0px', borderRadius: '0px', gap: '7%', width: '100%' },
+  leftCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.3px', lineHeight: '1.6', margin: '0 0 10px', padding: '0px' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '35px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.2', margin: '0px', padding: '0px' },
+  list: { backgroundColor: 'transparent', margin: '0px', padding: '0px', gap: '0px' },
+  item: { backgroundColor: 'transparent', margin: '0px', padding: '13px 0', border: '0px', borderRadius: '0px', gap: '22px' },
+  itemNumber: { color: '#a64e37', fontSize: '14px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', margin: '0px', padding: '0px' },
+  itemTitle: { color: '#123f35', fontSize: '23px', fontWeight: '400', fontFamily: "'Playfair Display', serif", letterSpacing: 'normal', lineHeight: '1.25', margin: '0px', padding: '0px' }
+};
+
 const DEFAULT_FIL_VOYAGE = {
   title: "Le fil du voyage.",
   route: "Delhi · Mandawa · Bikaner · Bikaner ou environs · Jodhpur · Ranakpur · Udaipur · Jaipur · Agra",
   desc: "Le programme ci-dessous est une proposition à personnaliser. Les horaires, les prestations et les visites seront précisés avant confirmation."
+};
+
+const DEFAULT_FIL_VOYAGE_THEME = {
+  section: { backgroundColor: '#fffdf8', margin: '0px', padding: '38px 7%', border: '0px', borderRadius: '0px', gap: '7%', width: '100%' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '40px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0px', padding: '0px' },
+  contentCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  route: { color: '#123f35', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0 0 18px', padding: '0px' },
+  desc: { color: '#424e46', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0px', padding: '0px' }
 };
 
 const DEFAULT_RYTHME = {
@@ -56,6 +143,16 @@ const DEFAULT_RYTHME = {
   title: "Les palais, les villes et les villages",
   desc1: "Privilégier les visites aux heures les plus agréables et équilibrer les étapes culturelles avec des pauses. Le Rajasthan se découvre aussi entre deux monuments.",
   desc2: "Le programme est un point de départ. Nous précisons les nuits, les moyens de transport et les journées accompagnées dans votre proposition, puis ajustons le parcours à vos dates et à votre façon de voyager."
+};
+
+const DEFAULT_RYTHME_THEME = {
+  section: { backgroundColor: '#edeedf', margin: '0px', padding: '45px 7%', border: '0px', borderRadius: '0px', gap: '7%', width: '100%' },
+  leftCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.3px', lineHeight: '1.6', margin: '0 0 10px', padding: '0px' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '39px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0px', padding: '0px' },
+  contentCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  desc1: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0 0 18px', padding: '0px' },
+  desc2: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0px', padding: '0px' }
 };
 
 const DEFAULT_ADVICE = {
@@ -67,6 +164,14 @@ const DEFAULT_ADVICE = {
   link2Url: "/voyage-chauffeur",
   link3Text: "Préparer le départ",
   link3Url: "/conseils-pratiques"
+};
+
+const DEFAULT_ADVICE_THEME = {
+  section: { backgroundColor: '#ffffff', margin: '0px', padding: '28px 7%', border: '1px solid #d1c8b9', borderRadius: '0px', width: '100%' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.3px', lineHeight: '1.6', margin: '0px', padding: '0px' },
+  desc: { color: '#424e46', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '12px 0', padding: '0px', maxWidth: '78ch' },
+  nav: { backgroundColor: 'transparent', margin: '0px', padding: '0px', gap: '12px 28px' },
+  link: { color: '#7e6037', backgroundColor: '', fontSize: '14px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.5', margin: '0px', padding: '8px 0' }
 };
 
 const DEFAULT_PROGRAMME = {
@@ -93,10 +198,37 @@ const DEFAULT_PROGRAMME = {
   ]
 };
 
+const DEFAULT_PROGRAMME_THEME = {
+  section: { backgroundColor: '#edeedf', margin: '0px', padding: '45px 7%', border: '0px', borderRadius: '0px', gap: '7%', width: '100%' },
+  leftCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.8px', lineHeight: '1.6', margin: '0 0 10px', padding: '0px' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '39px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0 0 20px', padding: '0px' },
+  cta: { color: '#123f35', backgroundColor: '', fontSize: '13px', fontWeight: '400', fontFamily: '', letterSpacing: '1.1px', lineHeight: '1.6', margin: '0 0 25px', padding: '0 0 7px' },
+  nav: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  navItem: { color: '#123f35', backgroundColor: '', fontSize: '14px', fontWeight: '400', fontFamily: '', margin: '0px', padding: '6px 0' },
+  navItemNumber: { color: '#a64e37', fontSize: '12px', fontWeight: '600' },
+  rightCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  dayItem: { backgroundColor: 'transparent', margin: '0px', padding: '0px', border: '1px solid #d5dace', borderRadius: '0px' },
+  daySummary: { backgroundColor: 'transparent', margin: '0px', padding: '17px 0', gap: '22px' },
+  dayNumber: { color: '#a8762e', fontSize: '14px', fontWeight: '400', fontFamily: '' },
+  dayTitle: { color: '#123f35', backgroundColor: '', fontSize: '23px', fontWeight: '400', fontFamily: "'Playfair Display', serif", letterSpacing: 'normal', lineHeight: '1.25', margin: '0px', padding: '0px' },
+  dayToggle: { color: '#123f35', fontSize: '22px' },
+  dayDesc: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0 0 10px', padding: '0px' },
+  dayNight: { color: '#a8762e', backgroundColor: '', fontSize: '13px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', margin: '0px', padding: '0px' }
+};
+
 const DEFAULT_ORGANISATION = {
   title: "Hébergements, visites et organisation.",
   desc1: "Hôtels de caractère, véhicule privé, guides et activités : nous composons la formule selon vos goûts et votre budget. Les repas, les entrées et les prestations incluses seront détaillés dans le devis.",
   desc2: "Les journées peuvent être allégées, prolongées ou réorganisées. Nous tenons compte des contraintes de visite et des temps de trajet avant de finaliser le parcours."
+};
+
+const DEFAULT_ORGANISATION_THEME = {
+  section: { backgroundColor: '#fffdf8', margin: '0px', padding: '38px 7%', border: '0px', borderRadius: '0px', gap: '7%', width: '100%' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '40px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0px', padding: '0px' },
+  contentCol: { backgroundColor: 'transparent', margin: '0px', padding: '0px' },
+  desc1: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0 0 18px', padding: '0px' },
+  desc2: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '0px', padding: '0px' }
 };
 
 const DEFAULT_LOGISTICS = {
@@ -109,6 +241,14 @@ const DEFAULT_LOGISTICS = {
   card3Eyebrow: "BUDGET & PRESTATIONS",
   card3Title: "Une proposition détaillée.",
   card3Desc: "Le prix dépend de vos dates, du nombre de voyageurs et des prestations. Transports, repas, entrées et éventuels vols inclus sont identifiés avant validation."
+};
+
+const DEFAULT_LOGISTICS_THEME = {
+  section: { backgroundColor: '#542f39', margin: '0px', padding: '36px 7%', border: '0px', borderRadius: '0px', gap: '27px', width: '100%' },
+  card: { backgroundColor: 'transparent', margin: '0px', padding: '0px', border: '0px', borderRadius: '0px' },
+  eyebrow: { color: '#ecc68d', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: 'normal', lineHeight: '1.6', margin: '0 0 14px', padding: '0px' },
+  title: { color: '#fff7e8', backgroundColor: '', fontSize: '27px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.25', margin: '0 0 10px', padding: '0px' },
+  desc: { color: '#f4ebe5', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.8', margin: '0px', padding: '0px' }
 };
 
 const DEFAULT_FAQ = {
@@ -130,6 +270,17 @@ const DEFAULT_FAQ = {
       answer: "Partagez vos dates, le nombre de voyageurs et vos préférences. Votre devis détaille les transports, les visites, les accompagnements et les repas inclus, ainsi que les prestations à prévoir séparément."
     }
   ]
+};
+
+const DEFAULT_FAQ_THEME = {
+  section: { backgroundColor: '#fbfaf7', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.6px', lineHeight: '1.75', margin: '0 0 10px', padding: '0px' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '40px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0 0 25px', padding: '0px' },
+  item: { backgroundColor: 'transparent', margin: '0px', padding: '18px 0', border: '1px solid #d8d5c9', borderRadius: '0px' },
+  question: { color: '#123f35', backgroundColor: '', fontSize: '25px', fontWeight: '400', fontFamily: "'Playfair Display', serif", letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' },
+  answer: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '18px 0 0', padding: '0px' },
+  linkWrap: { backgroundColor: 'transparent', margin: '25px 0 0', padding: '0px', textAlign: 'left' },
+  bottomLink: { color: '#123f35', backgroundColor: '', fontSize: '14px', fontWeight: '500', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' }
 };
 
 const DEFAULT_RELATED_JOURNEYS = {
@@ -165,12 +316,36 @@ const DEFAULT_RELATED_JOURNEYS = {
   ]
 };
 
+const DEFAULT_RELATED_JOURNEYS_THEME = {
+  section: { backgroundColor: '#fbfaf7', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%' },
+  heading: { backgroundColor: 'transparent', margin: '0 0 30px', padding: '0px', gap: '20px' },
+  headerEyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.6px', lineHeight: '1.75', margin: '0px', padding: '0px' },
+  headerTitle: { color: '#123f35', backgroundColor: '', fontSize: '40px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0px', padding: '0px' },
+  headerLink: { color: '#a64e37', backgroundColor: '', fontSize: '14px', fontWeight: '500', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' },
+  grid: { gap: '28px', margin: '0px', padding: '0px' },
+  card: { backgroundColor: 'transparent', margin: '0px', padding: '0px', border: '0px', borderRadius: '0px' },
+  image: { width: '100%', height: '240px', objectFit: 'cover', borderRadius: '0px', margin: '0px', padding: '0px' },
+  cardContent: { backgroundColor: 'transparent', margin: '0px', padding: '22px 0 28px' },
+  cardEyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.3px', lineHeight: '1.6', margin: '0 0 10px', padding: '0px' },
+  cardTitle: { color: '#123f35', backgroundColor: '', fontSize: '29px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '15px 0', padding: '0px' },
+  cardDesc: { color: '#424e46', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.8', margin: '0 0 12px', padding: '0px' },
+  cardLink: { color: '#a64e37', backgroundColor: '', fontSize: '14px', fontWeight: '500', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' }
+};
+
 const DEFAULT_CTA = {
   eyebrow: "IMAGINONS LA SUITE ENSEMBLE",
   title: "Ce voyage peut devenir le vôtre.",
   desc: "Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.",
   buttonText: "PARLONS DE VOTRE VOYAGE",
   buttonLink: "/creer-mon-voyage"
+};
+
+const DEFAULT_CTA_THEME = {
+  section: { backgroundColor: '#e8eadc', margin: '0px', padding: '45px 7%', border: '0px', borderRadius: '0px', width: '100%', textAlign: 'left' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.6px', lineHeight: '1.75', margin: '0 0 10px', padding: '0px' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '43px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0 0 15px', padding: '0px' },
+  desc: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '18px 0 25px', padding: '0px' },
+  button: { color: '#ffffff', backgroundColor: '#a8762e', fontSize: '14px', fontWeight: '500', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '13px 28px', border: '0px', borderRadius: '4px' }
 };
 
 const DEFAULT_WHY_INDEORA = {
@@ -207,103 +382,206 @@ const DEFAULT_WHY_INDEORA = {
   ]
 };
 
+const DEFAULT_WHY_INDEORA_THEME = {
+  section: { backgroundColor: '#f0eee7', margin: '0px', padding: '38px 7%', border: '0px', borderRadius: '0px', width: '100%' },
+  heading: { backgroundColor: 'transparent', margin: '0 0 30px', padding: '0px', gap: '30px' },
+  headerEyebrow: { color: '#817153', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '2px', lineHeight: '1.6', margin: '0 0 12px', padding: '0px' },
+  headerTitle: { color: '#292d2b', backgroundColor: '', fontSize: '38px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.15', margin: '0px', padding: '0px' },
+  headerLink: { color: '#817153', backgroundColor: '', fontSize: '14px', fontWeight: '500', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' },
+  grid: { gap: '22px', margin: '0px', padding: '0px' },
+  card: { backgroundColor: '#302e29', margin: '0px', padding: '25px 22px 28px', border: '1px solid #5e594f', borderRadius: '18px', textAlign: 'center' },
+  icon: { width: '120px', height: '110px', borderRadius: '50%', margin: '0 auto 15px', padding: '0px', backgroundColor: '' },
+  cardTitle: { color: '#fffaf0', backgroundColor: '', fontSize: '26px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'center', letterSpacing: 'normal', lineHeight: '1.25', margin: '17px 0 18px', padding: '0px' },
+  cardDesc: { color: '#e2ded6', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: '', textAlign: 'center', letterSpacing: 'normal', lineHeight: '1.9', margin: '0px', padding: '0px' }
+};
+
 export default function RajasthanAdminPage() {
   const [heroData, setHeroData] = useState(DEFAULT_HERO);
+  const [heroTheme, setHeroTheme] = useState(DEFAULT_HERO_THEME);
   const [postageData, setPostageData] = useState(DEFAULT_POSTAGE);
+  const [postageTheme, setPostageTheme] = useState(DEFAULT_POSTAGE_THEME);
   const [factsData, setFactsData] = useState(DEFAULT_FACTS);
+  const [factsTheme, setFactsTheme] = useState(DEFAULT_FACTS_THEME);
   const [chaptersData, setChaptersData] = useState(DEFAULT_CHAPTERS);
+  const [chaptersTheme, setChaptersTheme] = useState(DEFAULT_CHAPTERS_THEME);
   const [highlightsData, setHighlightsData] = useState(DEFAULT_HIGHLIGHTS);
+  const [highlightsTheme, setHighlightsTheme] = useState(DEFAULT_HIGHLIGHTS_THEME);
   const [filVoyageData, setFilVoyageData] = useState(DEFAULT_FIL_VOYAGE);
+  const [filVoyageTheme, setFilVoyageTheme] = useState(DEFAULT_FIL_VOYAGE_THEME);
   const [rythmeData, setRythmeData] = useState(DEFAULT_RYTHME);
+  const [rythmeTheme, setRythmeTheme] = useState(DEFAULT_RYTHME_THEME);
   const [adviceData, setAdviceData] = useState(DEFAULT_ADVICE);
+  const [adviceTheme, setAdviceTheme] = useState(DEFAULT_ADVICE_THEME);
   const [programmeData, setProgrammeData] = useState(DEFAULT_PROGRAMME);
+  const [programmeTheme, setProgrammeTheme] = useState(DEFAULT_PROGRAMME_THEME);
   const [organisationData, setOrganisationData] = useState(DEFAULT_ORGANISATION);
+  const [organisationTheme, setOrganisationTheme] = useState(DEFAULT_ORGANISATION_THEME);
   const [logisticsData, setLogisticsData] = useState(DEFAULT_LOGISTICS);
+  const [logisticsTheme, setLogisticsTheme] = useState(DEFAULT_LOGISTICS_THEME);
   const [faqData, setFaqData] = useState(DEFAULT_FAQ);
+  const [faqTheme, setFaqTheme] = useState(DEFAULT_FAQ_THEME);
   const [relatedJourneysData, setRelatedJourneysData] = useState(DEFAULT_RELATED_JOURNEYS);
+  const [relatedJourneysTheme, setRelatedJourneysTheme] = useState(DEFAULT_RELATED_JOURNEYS_THEME);
   const [ctaData, setCtaData] = useState(DEFAULT_CTA);
+  const [ctaTheme, setCtaTheme] = useState(DEFAULT_CTA_THEME);
   const [whyIndeoraData, setWhyIndeoraData] = useState(DEFAULT_WHY_INDEORA);
+  const [whyIndeoraTheme, setWhyIndeoraTheme] = useState(DEFAULT_WHY_INDEORA_THEME);
   const [loading, setLoading] = useState(true);
   const [savingHero, setSavingHero] = useState(false);
+  const [savingHeroTheme, setSavingHeroTheme] = useState(false);
   const [savingPostage, setSavingPostage] = useState(false);
+  const [savingPostageTheme, setSavingPostageTheme] = useState(false);
   const [savingFacts, setSavingFacts] = useState(false);
+  const [savingFactsTheme, setSavingFactsTheme] = useState(false);
   const [savingChapters, setSavingChapters] = useState(false);
+  const [savingChaptersTheme, setSavingChaptersTheme] = useState(false);
   const [savingHighlights, setSavingHighlights] = useState(false);
+  const [savingHighlightsTheme, setSavingHighlightsTheme] = useState(false);
   const [savingFilVoyage, setSavingFilVoyage] = useState(false);
+  const [savingFilVoyageTheme, setSavingFilVoyageTheme] = useState(false);
   const [savingRythme, setSavingRythme] = useState(false);
+  const [savingRythmeTheme, setSavingRythmeTheme] = useState(false);
   const [savingAdvice, setSavingAdvice] = useState(false);
+  const [savingAdviceTheme, setSavingAdviceTheme] = useState(false);
   const [savingProgramme, setSavingProgramme] = useState(false);
+  const [savingProgrammeTheme, setSavingProgrammeTheme] = useState(false);
   const [savingOrganisation, setSavingOrganisation] = useState(false);
+  const [savingOrganisationTheme, setSavingOrganisationTheme] = useState(false);
   const [savingLogistics, setSavingLogistics] = useState(false);
+  const [savingLogisticsTheme, setSavingLogisticsTheme] = useState(false);
   const [savingFaq, setSavingFaq] = useState(false);
+  const [savingFaqTheme, setSavingFaqTheme] = useState(false);
   const [savingRelatedJourneys, setSavingRelatedJourneys] = useState(false);
+  const [savingRelatedJourneysTheme, setSavingRelatedJourneysTheme] = useState(false);
   const [savingCta, setSavingCta] = useState(false);
+  const [savingCtaTheme, setSavingCtaTheme] = useState(false);
   const [savingWhyIndeora, setSavingWhyIndeora] = useState(false);
+  const [savingWhyIndeoraTheme, setSavingWhyIndeoraTheme] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   useEffect(() => {
     Promise.all([
       fetch('/api/admin/rajasthan/hero').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/hero-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/postage').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/postage-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/facts').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/facts-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/chapters').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/chapters-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/highlights').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/highlights-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/fil-voyage').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/fil-voyage-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/rythme').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/rythme-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/reading-advice').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/reading-advice-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/programme').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/programme-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/organisation').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/organisation-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/logistics').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/logistics-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/faq').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/faq-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/related-journeys').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/related-journeys-theme').then((res) => res.json()).catch(() => null),
       fetch('/api/admin/rajasthan/cta').then((res) => res.json()).catch(() => null),
-      fetch('/api/admin/rajasthan/why-indeora').then((res) => res.json()).catch(() => null)
+      fetch('/api/admin/rajasthan/cta-theme').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/why-indeora').then((res) => res.json()).catch(() => null),
+      fetch('/api/admin/rajasthan/why-indeora-theme').then((res) => res.json()).catch(() => null)
     ])
-      .then(([heroRes, postageRes, factsRes, chaptersRes, highlightsRes, filRes, rythmeRes, adviceRes, progRes, orgRes, logRes, faqRes, relRes, ctaRes, whyRes]) => {
+      .then(([heroRes, heroThemeRes, postageRes, postageThemeRes, factsRes, factsThemeRes, chaptersRes, chaptersThemeRes, highlightsRes, highlightsThemeRes, filRes, filThemeRes, rythmeRes, rythmeThemeRes, adviceRes, adviceThemeRes, progRes, progThemeRes, orgRes, orgThemeRes, logRes, logThemeRes, faqRes, faqThemeRes, relRes, relThemeRes, ctaRes, ctaThemeRes, whyRes, whyThemeRes]) => {
         if (heroRes?.success && heroRes.data) {
           setHeroData({ ...DEFAULT_HERO, ...heroRes.data });
+        }
+        if (heroThemeRes?.success && heroThemeRes.data) {
+          setHeroTheme({ ...DEFAULT_HERO_THEME, ...heroThemeRes.data });
         }
         if (postageRes?.success && postageRes.data) {
           setPostageData({ ...DEFAULT_POSTAGE, ...postageRes.data });
         }
+        if (postageThemeRes?.success && postageThemeRes.data) {
+          setPostageTheme({ ...DEFAULT_POSTAGE_THEME, ...postageThemeRes.data });
+        }
         if (factsRes?.success && factsRes.data) {
           setFactsData({ ...DEFAULT_FACTS, ...factsRes.data });
+        }
+        if (factsThemeRes?.success && factsThemeRes.data) {
+          setFactsTheme({ ...DEFAULT_FACTS_THEME, ...factsThemeRes.data });
         }
         if (chaptersRes?.success && chaptersRes.data) {
           setChaptersData({ ...DEFAULT_CHAPTERS, ...chaptersRes.data });
         }
+        if (chaptersThemeRes?.success && chaptersThemeRes.data) {
+          setChaptersTheme({ ...DEFAULT_CHAPTERS_THEME, ...chaptersThemeRes.data });
+        }
         if (highlightsRes?.success && highlightsRes.data) {
           setHighlightsData({ ...DEFAULT_HIGHLIGHTS, ...highlightsRes.data });
+        }
+        if (highlightsThemeRes?.success && highlightsThemeRes.data) {
+          setHighlightsTheme({ ...DEFAULT_HIGHLIGHTS_THEME, ...highlightsThemeRes.data });
         }
         if (filRes?.success && filRes.data) {
           setFilVoyageData({ ...DEFAULT_FIL_VOYAGE, ...filRes.data });
         }
+        if (filThemeRes?.success && filThemeRes.data) {
+          setFilVoyageTheme({ ...DEFAULT_FIL_VOYAGE_THEME, ...filThemeRes.data });
+        }
         if (rythmeRes?.success && rythmeRes.data) {
           setRythmeData({ ...DEFAULT_RYTHME, ...rythmeRes.data });
+        }
+        if (rythmeThemeRes?.success && rythmeThemeRes.data) {
+          setRythmeTheme({ ...DEFAULT_RYTHME_THEME, ...rythmeThemeRes.data });
         }
         if (adviceRes?.success && adviceRes.data) {
           setAdviceData({ ...DEFAULT_ADVICE, ...adviceRes.data });
         }
+        if (adviceThemeRes?.success && adviceThemeRes.data) {
+          setAdviceTheme({ ...DEFAULT_ADVICE_THEME, ...adviceThemeRes.data });
+        }
         if (progRes?.success && progRes.data) {
           setProgrammeData({ ...DEFAULT_PROGRAMME, ...progRes.data });
+        }
+        if (progThemeRes?.success && progThemeRes.data) {
+          setProgrammeTheme({ ...DEFAULT_PROGRAMME_THEME, ...progThemeRes.data });
         }
         if (orgRes?.success && orgRes.data) {
           setOrganisationData({ ...DEFAULT_ORGANISATION, ...orgRes.data });
         }
+        if (orgThemeRes?.success && orgThemeRes.data) {
+          setOrganisationTheme({ ...DEFAULT_ORGANISATION_THEME, ...orgThemeRes.data });
+        }
         if (logRes?.success && logRes.data) {
           setLogisticsData({ ...DEFAULT_LOGISTICS, ...logRes.data });
+        }
+        if (logThemeRes?.success && logThemeRes.data) {
+          setLogisticsTheme({ ...DEFAULT_LOGISTICS_THEME, ...logThemeRes.data });
         }
         if (faqRes?.success && faqRes.data) {
           setFaqData({ ...DEFAULT_FAQ, ...faqRes.data });
         }
+        if (faqThemeRes?.success && faqThemeRes.data) {
+          setFaqTheme({ ...DEFAULT_FAQ_THEME, ...faqThemeRes.data });
+        }
         if (relRes?.success && relRes.data) {
           setRelatedJourneysData({ ...DEFAULT_RELATED_JOURNEYS, ...relRes.data });
+        }
+        if (relThemeRes?.success && relThemeRes.data) {
+          setRelatedJourneysTheme({ ...DEFAULT_RELATED_JOURNEYS_THEME, ...relThemeRes.data });
         }
         if (ctaRes?.success && ctaRes.data) {
           setCtaData({ ...DEFAULT_CTA, ...ctaRes.data });
         }
+        if (ctaThemeRes?.success && ctaThemeRes.data) {
+          setCtaTheme({ ...DEFAULT_CTA_THEME, ...ctaThemeRes.data });
+        }
         if (whyRes?.success && whyRes.data) {
           setWhyIndeoraData({ ...DEFAULT_WHY_INDEORA, ...whyRes.data });
+        }
+        if (whyThemeRes?.success && whyThemeRes.data) {
+          setWhyIndeoraTheme({ ...DEFAULT_WHY_INDEORA_THEME, ...whyThemeRes.data });
         }
         setLoading(false);
       })
@@ -312,6 +590,61 @@ export default function RajasthanAdminPage() {
         setLoading(false);
       });
   }, []);
+
+  const handleHeroThemeChange = (element, field, value) => {
+    setHeroTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleHeroThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingHeroTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/hero-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(heroTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingHeroTheme(false);
+    }
+  };
+
+  const handleHeroThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Hero ?')) return;
+    setHeroTheme(DEFAULT_HERO_THEME);
+    setSavingHeroTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/hero-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_HERO_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingHeroTheme(false);
+    }
+  };
 
   const handleHeroSubmit = async (e) => {
     e.preventDefault();
@@ -384,6 +717,61 @@ export default function RajasthanAdminPage() {
     }
   };
 
+  const handlePostageThemeChange = (element, field, value) => {
+    setPostageTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handlePostageThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingPostageTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/postage-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(postageTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingPostageTheme(false);
+    }
+  };
+
+  const handlePostageThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de la Signature ?')) return;
+    setPostageTheme(DEFAULT_POSTAGE_THEME);
+    setSavingPostageTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/postage-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_POSTAGE_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingPostageTheme(false);
+    }
+  };
+
   const handleFactsSubmit = async (e) => {
     e.preventDefault();
     setSavingFacts(true);
@@ -426,6 +814,61 @@ export default function RajasthanAdminPage() {
       console.error(err);
     } finally {
       setSavingFacts(false);
+    }
+  };
+
+  const handleFactsThemeChange = (element, field, value) => {
+    setFactsTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleFactsThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingFactsTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/facts-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(factsTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingFactsTheme(false);
+    }
+  };
+
+  const handleFactsThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles des Repères du Voyage ?')) return;
+    setFactsTheme(DEFAULT_FACTS_THEME);
+    setSavingFactsTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/facts-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_FACTS_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingFactsTheme(false);
     }
   };
 
@@ -474,6 +917,61 @@ export default function RajasthanAdminPage() {
     }
   };
 
+  const handleChaptersThemeChange = (element, field, value) => {
+    setChaptersTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleChaptersThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingChaptersTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/chapters-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(chaptersTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingChaptersTheme(false);
+    }
+  };
+
+  const handleChaptersThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Sommaire du Voyage ?')) return;
+    setChaptersTheme(DEFAULT_CHAPTERS_THEME);
+    setSavingChaptersTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/chapters-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_CHAPTERS_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingChaptersTheme(false);
+    }
+  };
+
   const handleHighlightsSubmit = async (e) => {
     e.preventDefault();
     setSavingHighlights(true);
@@ -516,6 +1014,61 @@ export default function RajasthanAdminPage() {
       console.error(err);
     } finally {
       setSavingHighlights(false);
+    }
+  };
+
+  const handleHighlightsThemeChange = (element, field, value) => {
+    setHighlightsTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleHighlightsThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingHighlightsTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/highlights-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(highlightsTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingHighlightsTheme(false);
+    }
+  };
+
+  const handleHighlightsThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles des Moments du Voyage ?')) return;
+    setHighlightsTheme(DEFAULT_HIGHLIGHTS_THEME);
+    setSavingHighlightsTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/highlights-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_HIGHLIGHTS_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingHighlightsTheme(false);
     }
   };
 
@@ -564,6 +1117,61 @@ export default function RajasthanAdminPage() {
     }
   };
 
+  const handleFilVoyageThemeChange = (element, field, value) => {
+    setFilVoyageTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleFilVoyageThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingFilVoyageTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/fil-voyage-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(filVoyageTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingFilVoyageTheme(false);
+    }
+  };
+
+  const handleFilVoyageThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Fil du Voyage ?')) return;
+    setFilVoyageTheme(DEFAULT_FIL_VOYAGE_THEME);
+    setSavingFilVoyageTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/fil-voyage-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_FIL_VOYAGE_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingFilVoyageTheme(false);
+    }
+  };
+
   const handleRythmeSubmit = async (e) => {
     e.preventDefault();
     setSavingRythme(true);
@@ -606,6 +1214,61 @@ export default function RajasthanAdminPage() {
       console.error(err);
     } finally {
       setSavingRythme(false);
+    }
+  };
+
+  const handleRythmeThemeChange = (element, field, value) => {
+    setRythmeTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleRythmeThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingRythmeTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/rythme-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(rythmeTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingRythmeTheme(false);
+    }
+  };
+
+  const handleRythmeThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Rythme de ce Parcours ?')) return;
+    setRythmeTheme(DEFAULT_RYTHME_THEME);
+    setSavingRythmeTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/rythme-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_RYTHME_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingRythmeTheme(false);
     }
   };
 
@@ -654,6 +1317,61 @@ export default function RajasthanAdminPage() {
     }
   };
 
+  const handleAdviceThemeChange = (element, field, value) => {
+    setAdviceTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleAdviceThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingAdviceTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/reading-advice-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(adviceTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingAdviceTheme(false);
+    }
+  };
+
+  const handleAdviceThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de Pour Préparer ce Parcours ?')) return;
+    setAdviceTheme(DEFAULT_ADVICE_THEME);
+    setSavingAdviceTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/reading-advice-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_ADVICE_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingAdviceTheme(false);
+    }
+  };
+
   const handleProgrammeSubmit = async (e) => {
     e.preventDefault();
     setSavingProgramme(true);
@@ -696,6 +1414,61 @@ export default function RajasthanAdminPage() {
       console.error(err);
     } finally {
       setSavingProgramme(false);
+    }
+  };
+
+  const handleProgrammeThemeChange = (element, field, value) => {
+    setProgrammeTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleProgrammeThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingProgrammeTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/programme-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(programmeTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingProgrammeTheme(false);
+    }
+  };
+
+  const handleProgrammeThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Programme (Jour par Jour) ?')) return;
+    setProgrammeTheme(DEFAULT_PROGRAMME_THEME);
+    setSavingProgrammeTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/programme-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_PROGRAMME_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingProgrammeTheme(false);
     }
   };
 
@@ -779,6 +1552,61 @@ export default function RajasthanAdminPage() {
     }
   };
 
+  const handleOrganisationThemeChange = (element, field, value) => {
+    setOrganisationTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleOrganisationThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingOrganisationTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/organisation-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(organisationTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingOrganisationTheme(false);
+    }
+  };
+
+  const handleOrganisationThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de Hébergements, Visites et Organisation ?')) return;
+    setOrganisationTheme(DEFAULT_ORGANISATION_THEME);
+    setSavingOrganisationTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/organisation-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_ORGANISATION_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingOrganisationTheme(false);
+    }
+  };
+
   const handleLogisticsSubmit = async (e) => {
     e.preventDefault();
     setSavingLogistics(true);
@@ -821,6 +1649,61 @@ export default function RajasthanAdminPage() {
       console.error(err);
     } finally {
       setSavingLogistics(false);
+    }
+  };
+
+  const handleLogisticsThemeChange = (element, field, value) => {
+    setLogisticsTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleLogisticsThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingLogisticsTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/logistics-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(logisticsTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingLogisticsTheme(false);
+    }
+  };
+
+  const handleLogisticsThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de Logistique du Voyage (Bande Sombre) ?')) return;
+    setLogisticsTheme(DEFAULT_LOGISTICS_THEME);
+    setSavingLogisticsTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/logistics-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_LOGISTICS_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingLogisticsTheme(false);
     }
   };
 
@@ -898,6 +1781,61 @@ export default function RajasthanAdminPage() {
       ...faqData,
       items: updatedItems
     });
+  };
+
+  const handleFaqThemeChange = (element, field, value) => {
+    setFaqTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleFaqThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingFaqTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/faq-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(faqTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingFaqTheme(false);
+    }
+  };
+
+  const handleFaqThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de Questions Fréquentes (FAQ) ?')) return;
+    setFaqTheme(DEFAULT_FAQ_THEME);
+    setSavingFaqTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/faq-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_FAQ_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingFaqTheme(false);
+    }
   };
 
   const handleRelatedJourneysSubmit = async (e) => {
@@ -980,6 +1918,61 @@ export default function RajasthanAdminPage() {
     });
   };
 
+  const handleRelatedJourneysThemeChange = (element, field, value) => {
+    setRelatedJourneysTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleRelatedJourneysThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingRelatedJourneysTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/related-journeys-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(relatedJourneysTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingRelatedJourneysTheme(false);
+    }
+  };
+
+  const handleRelatedJourneysThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de D’autres Itinéraires à Découvrir ?')) return;
+    setRelatedJourneysTheme(DEFAULT_RELATED_JOURNEYS_THEME);
+    setSavingRelatedJourneysTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/related-journeys-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_RELATED_JOURNEYS_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingRelatedJourneysTheme(false);
+    }
+  };
+
   const handleCtaSubmit = async (e) => {
     e.preventDefault();
     setSavingCta(true);
@@ -1022,6 +2015,61 @@ export default function RajasthanAdminPage() {
       console.error(err);
     } finally {
       setSavingCta(false);
+    }
+  };
+
+  const handleCtaThemeChange = (element, field, value) => {
+    setCtaTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleCtaThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingCtaTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/cta-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ctaTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingCtaTheme(false);
+    }
+  };
+
+  const handleCtaThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de la Bannière Appel à l’Action (CTA) ?')) return;
+    setCtaTheme(DEFAULT_CTA_THEME);
+    setSavingCtaTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/cta-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_CTA_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingCtaTheme(false);
     }
   };
 
@@ -1077,6 +2125,61 @@ export default function RajasthanAdminPage() {
       [field]: value
     };
     setWhyIndeoraData({ ...whyIndeoraData, features: updatedFeatures });
+  };
+
+  const handleWhyIndeoraThemeChange = (element, field, value) => {
+    setWhyIndeoraTheme(prev => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleWhyIndeoraThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingWhyIndeoraTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/rajasthan/why-indeora-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(whyIndeoraTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingWhyIndeoraTheme(false);
+    }
+  };
+
+  const handleWhyIndeoraThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de Pourquoi voyager avec Indeora ?')) return;
+    setWhyIndeoraTheme(DEFAULT_WHY_INDEORA_THEME);
+    setSavingWhyIndeoraTheme(true);
+    try {
+      await fetch('/api/admin/rajasthan/why-indeora-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_WHY_INDEORA_THEME)
+      });
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingWhyIndeoraTheme(false);
+    }
   };
 
 
@@ -1267,6 +2370,51 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Hero Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Hero Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles du Hero (couleurs, polices, dimensions, espacements). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleHeroThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_HERO_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Hero Complete Section (Conteneur principal)',
+                  image: 'Hero Background Image (Image de fond)',
+                  breadcrumbs: 'Hero Fil d’Ariane (Breadcrumbs)',
+                  content: 'Hero Content Wrapper (Bloc textes)',
+                  eyebrow: 'Hero Eyebrow (Surtitre)',
+                  title: 'Hero Title (Titre)',
+                  desc: 'Hero Description (Sous-titre)'
+                }[element] || element}
+                value={{ ...DEFAULT_HERO_THEME[element], ...(heroTheme[element] || {}) }}
+                onChange={(field, value) => handleHeroThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingHeroTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingHeroTheme ? 'Enregistrement...' : 'Enregistrer Hero Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingHeroTheme}
+                onClick={handleHeroThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Hero Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* Postage Section Form (Voyager Autrement) */}
@@ -1336,6 +2484,50 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Signature (Voyager Autrement) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Notre Signature Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Signature (fond beige/doré, typographie, espacements, tampon sceau). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handlePostageThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_POSTAGE_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Signature Section Wrapper (Bloc conteneur complet)',
+                  copy: 'Signature Content Copy (Bloc des textes)',
+                  eyebrow: 'Signature Eyebrow (Surtitre)',
+                  title: 'Signature Title (Titre)',
+                  desc: 'Signature Description (Texte descriptif)',
+                  seal: 'Signature Seal / Stamp (Sceau / Tampon Indeora)'
+                }[element] || element}
+                value={{ ...DEFAULT_POSTAGE_THEME[element], ...(postageTheme[element] || {}) }}
+                onChange={(field, value) => handlePostageThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingPostageTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingPostageTheme ? 'Enregistrement...' : 'Enregistrer Signature Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingPostageTheme}
+                onClick={handlePostageThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Signature Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* Facts Section Form (Durée, Façon de voyager, Équipe) */}
@@ -1453,6 +2645,49 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Repères du Voyage (Facts Strip) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Repères du Voyage Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la bande des repères clés (fond vert émeraude foncé, typographie des libellés et des valeurs, marges, icônes). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleFactsThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_FACTS_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Repères Section Wrapper (Bandeau complet)',
+                  item: 'Repères Bloc Colonne (Chaque bloc individuel)',
+                  label: 'Repères Libellé / Surtitre (ex: DURÉE SUGGÉRÉE)',
+                  value: 'Repères Valeur Principale (ex: 15 jours / 14 nuits)',
+                  icon: 'Repères Icône SVG'
+                }[element] || element}
+                value={{ ...DEFAULT_FACTS_THEME[element], ...(factsTheme[element] || {}) }}
+                onChange={(field, value) => handleFactsThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingFactsTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingFactsTheme ? 'Enregistrement...' : 'Enregistrer Repères Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingFactsTheme}
+                onClick={handleFactsThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Repères Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* Chapters Section Form (Navigation Sommaire) */}
@@ -1548,6 +2783,47 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Sommaire du Voyage (Navigation Chapitres) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Sommaire du Voyage Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la barre de navigation du sommaire (fond, espacement, couleur et typographie des liens de navigation et du bouton action). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleChaptersThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_CHAPTERS_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  nav: 'Sommaire Nav Wrapper (Barre complète de navigation)',
+                  link: 'Sommaire Liens Standards (ex: L’essentiel, Le parcours...)',
+                  ctaLink: 'Sommaire Dernier Lien Action (ex: Personnaliser ce voyage)'
+                }[element] || element}
+                value={{ ...DEFAULT_CHAPTERS_THEME[element], ...(chaptersTheme[element] || {}) }}
+                onChange={(field, value) => handleChaptersThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingChaptersTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingChaptersTheme ? 'Enregistrement...' : 'Enregistrer Sommaire Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingChaptersTheme}
+                onClick={handleChaptersThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Sommaire Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* Highlights Section Form (Les Moments du voyage) */}
@@ -1685,6 +2961,52 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Les Moments du Voyage (Points Forts) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Les Moments du Voyage Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section des points forts (fond beige, typographie du surtitre terracotta et du grand titre, liste numérotée et titres des moments). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleHighlightsThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_HIGHLIGHTS_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Moments Section Wrapper (Bloc conteneur complet)',
+                  leftCol: 'Moments Colonne Gauche (Bloc titre/surtitre)',
+                  eyebrow: 'Moments Eyebrow (Surtitre terracotta)',
+                  title: 'Moments Title (Grand Titre)',
+                  list: 'Moments Liste Conteneur (Liste des 3 moments)',
+                  item: 'Moments Ligne Moment (Chaque ligne numérotée)',
+                  itemNumber: 'Moments Numéro (01, 02, 03)',
+                  itemTitle: 'Moments Titre du Moment (Texte descriptif)'
+                }[element] || element}
+                value={{ ...DEFAULT_HIGHLIGHTS_THEME[element], ...(highlightsTheme[element] || {}) }}
+                onChange={(field, value) => handleHighlightsThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingHighlightsTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingHighlightsTheme ? 'Enregistrement...' : 'Enregistrer Moments Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingHighlightsTheme}
+                onClick={handleHighlightsThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Moments Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* Fil du Voyage Section Form */}
@@ -1754,6 +3076,49 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Le Fil du Voyage Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Le Fil du Voyage Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section itinéraire global (fond, typographie du titre, texte de la route et paragraphe de description). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleFilVoyageThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_FIL_VOYAGE_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Fil du Voyage Wrapper (Bloc conteneur complet)',
+                  title: 'Fil du Voyage Titre (ex: Le fil du voyage.)',
+                  contentCol: 'Fil du Voyage Colonne Droite (Bloc texte)',
+                  route: 'Fil du Voyage Route / Étapes (Texte du tracé)',
+                  desc: 'Fil du Voyage Description (Texte explicatif)'
+                }[element] || element}
+                value={{ ...DEFAULT_FIL_VOYAGE_THEME[element], ...(filVoyageTheme[element] || {}) }}
+                onChange={(field, value) => handleFilVoyageThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingFilVoyageTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingFilVoyageTheme ? 'Enregistrement...' : 'Enregistrer Fil du Voyage Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingFilVoyageTheme}
+                onClick={handleFilVoyageThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Fil du Voyage Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* Rythme du parcours Section Form */}
@@ -1836,6 +3201,51 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Le Rythme de ce Parcours Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Le Rythme de ce Parcours Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Rythme du parcours (fond beige-vert olive doux, typographie du surtitre terracotta, grand titre, paragraphes descriptifs, marges et paddings). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleRythmeThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_RYTHME_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Rythme Section Wrapper (Bloc conteneur complet)',
+                  leftCol: 'Rythme Colonne Gauche (Bloc titre/surtitre)',
+                  eyebrow: 'Rythme Eyebrow (Surtitre terracotta)',
+                  title: 'Rythme Title (Grand Titre)',
+                  contentCol: 'Rythme Colonne Droite (Bloc texte paragraphes)',
+                  desc1: 'Rythme Paragraphe 1 (Premier texte)',
+                  desc2: 'Rythme Paragraphe 2 (Second texte)'
+                }[element] || element}
+                value={{ ...DEFAULT_RYTHME_THEME[element], ...(rythmeTheme[element] || {}) }}
+                onChange={(field, value) => handleRythmeThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingRythmeTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingRythmeTheme ? 'Enregistrement...' : 'Enregistrer Rythme Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingRythmeTheme}
+                onClick={handleRythmeThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Rythme Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 8. Pour Préparer ce Parcours (Conseils de Lecture) */}
@@ -1975,6 +3385,49 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Pour Préparer ce Parcours (Conseils de Lecture) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Pour Préparer ce Parcours Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Conseils de lecture (fond, bordure, surtitre terracotta, paragraphe de conseils, conteneur des liens et typographie des liens cliquables). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleAdviceThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_ADVICE_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Conseils Section Wrapper (Bloc conteneur complet aside)',
+                  eyebrow: 'Conseils Eyebrow (Surtitre terracotta)',
+                  desc: 'Conseils Description (Paragraphe explicatif)',
+                  nav: 'Conseils Liens Wrapper (Conteneur des liens nav)',
+                  link: 'Conseils Lien (Chaque lien cliquable souligné)'
+                }[element] || element}
+                value={{ ...DEFAULT_ADVICE_THEME[element], ...(adviceTheme[element] || {}) }}
+                onChange={(field, value) => handleAdviceThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingAdviceTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingAdviceTheme ? 'Enregistrement...' : 'Enregistrer Conseils Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingAdviceTheme}
+                onClick={handleAdviceThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Conseils Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 9. Le Programme, Jour par Jour */}
@@ -2155,6 +3608,60 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Le Programme, Jour par Jour Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Le Programme, Jour par Jour Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Programme jour par jour (fond beige, typographie du surtitre, titre, bouton CTA, navigation latérale des étapes, accordéons des jours, titre d’étape, numéro et hébergement). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleProgrammeThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_PROGRAMME_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Programme Section Wrapper (Bloc conteneur complet section)',
+                  leftCol: 'Programme Colonne Gauche (Bloc titre, surtitre et CTA)',
+                  eyebrow: 'Programme Eyebrow (Surtitre terracotta)',
+                  title: 'Programme Title (Grand Titre)',
+                  cta: 'Programme Bouton / Lien CTA (Personnaliser ce parcours)',
+                  nav: 'Programme Navigation Étapes Wrapper (Conteneur sommaire)',
+                  navItem: 'Programme Lien Étape (Chaque ligne de lien)',
+                  navItemNumber: 'Programme Numéro dans Lien (01, 02...)',
+                  rightCol: 'Programme Colonne Droite (Bloc accordéon des journées)',
+                  dayItem: 'Programme Bloc Journée (Chaque bloc details)',
+                  daySummary: 'Programme Barre Titre Journée (Bandeau cliquable summary)',
+                  dayNumber: 'Programme Numéro du Jour (01, 02...)',
+                  dayTitle: 'Programme Titre de l’Étape (Titre h3)',
+                  dayToggle: 'Programme Bouton Déplier / Replier (+)',
+                  dayDesc: 'Programme Texte Descriptif du Jour (Paragraphe)',
+                  dayNight: 'Programme Hébergement / Nuitée (Texte Nuit : ...)'
+                }[element] || element}
+                value={{ ...DEFAULT_PROGRAMME_THEME[element], ...(programmeTheme[element] || {}) }}
+                onChange={(field, value) => handleProgrammeThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingProgrammeTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingProgrammeTheme ? 'Enregistrement...' : 'Enregistrer Programme Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingProgrammeTheme}
+                onClick={handleProgrammeThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Programme Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 10. Hébergements, visites et organisation */}
@@ -2229,6 +3736,49 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Hébergements, Visites et Organisation Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Hébergements, Visites et Organisation Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Organisation (fond, typographie du titre, colonne de contenu et paragraphes explicatifs). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleOrganisationThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_ORGANISATION_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Organisation Section Wrapper (Bloc conteneur complet section)',
+                  title: 'Organisation Titre Principal (Grand Titre h2)',
+                  contentCol: 'Organisation Colonne Droite (Bloc texte paragraphes)',
+                  desc1: 'Organisation Paragraphe 1 (Formule, prestations, devis)',
+                  desc2: 'Organisation Paragraphe 2 (Organisation journées et trajets)'
+                }[element] || element}
+                value={{ ...DEFAULT_ORGANISATION_THEME[element], ...(organisationTheme[element] || {}) }}
+                onChange={(field, value) => handleOrganisationThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingOrganisationTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingOrganisationTheme ? 'Enregistrement...' : 'Enregistrer Organisation Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingOrganisationTheme}
+                onClick={handleOrganisationThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Organisation Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 11. Logistique du Voyage (Hébergements, Accompagnement, Budget) */}
@@ -2403,6 +3953,49 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Logistique du Voyage (Bande Sombre) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Logistique du Voyage (Bande Sombre) Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Logistique (bande sombre, cartes/colonnes, sur-titres, titres et textes explicatifs). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleLogisticsThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_LOGISTICS_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Logistique Section Wrapper (Conteneur principal bande sombre)',
+                  card: 'Logistique Carte / Colonne (Bloc individuel article)',
+                  eyebrow: 'Logistique Sur-titre (HÉBERGEMENTS, ACCOMPAGNEMENT...)',
+                  title: 'Logistique Titre du Bloc (Titre h3)',
+                  desc: 'Logistique Description (Paragraphe explicatif)'
+                }[element] || element}
+                value={{ ...DEFAULT_LOGISTICS_THEME[element], ...(logisticsTheme[element] || {}) }}
+                onChange={(field, value) => handleLogisticsThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingLogisticsTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingLogisticsTheme ? 'Enregistrement...' : 'Enregistrer Logistique Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingLogisticsTheme}
+                onClick={handleLogisticsThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Logistique Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 12. Questions pour préparer ce voyage (FAQ) */}
@@ -2552,6 +4145,52 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Questions Fréquentes (FAQ) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Questions Fréquentes (FAQ) Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section FAQ (fond de la section, typographie du sur-titre et titre principal, accordéon des questions/réponses et lien en bas). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleFaqThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_FAQ_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'FAQ Section Wrapper (Conteneur principal section)',
+                  eyebrow: 'FAQ Sur-titre (AVANT DE CHOISIR)',
+                  title: 'FAQ Titre Principal (Questions pour préparer ce voyage.)',
+                  item: 'FAQ Élément Accordéon (Conteneur details/ligne)',
+                  question: 'FAQ Question (Titre accordéon summary)',
+                  answer: 'FAQ Réponse (Texte paragraphe)',
+                  linkWrap: 'FAQ Bloc Lien Bas (Conteneur du lien inférieur)',
+                  bottomLink: 'FAQ Lien Inférieur (Toutes les questions fréquentes →)'
+                }[element] || element}
+                value={{ ...DEFAULT_FAQ_THEME[element], ...(faqTheme[element] || {}) }}
+                onChange={(field, value) => handleFaqThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingFaqTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingFaqTheme ? 'Enregistrement...' : 'Enregistrer FAQ Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingFaqTheme}
+                onClick={handleFaqThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser FAQ Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 13. D'AUTRES ITINÉRAIRES À DÉCOUVRIR (PROLONGER L’INSPIRATION) */}
@@ -2753,6 +4392,57 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* D'autres Itinéraires à Découvrir Theme & Styling */}
+        <div className="border-t pt-6 mt-8 p-6 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">D’autres Itinéraires à Découvrir (Prolonger l’inspiration) Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section d'itinéraires reliés (fond de section, en-tête avec titre/lien, grille des cartes, images, typographie des cartes et liens). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleRelatedJourneysThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_RELATED_JOURNEYS_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Itinéraires Section Wrapper (Conteneur principal section)',
+                  heading: 'Itinéraires En-tête (Bloc alignant titre et lien haut)',
+                  headerEyebrow: 'Itinéraires Sur-titre En-tête (PROLONGER L’INSPIRATION)',
+                  headerTitle: 'Itinéraires Titre En-tête (D’autres itinéraires à découvrir.)',
+                  headerLink: 'Itinéraires Lien En-tête (Toute notre collection →)',
+                  grid: 'Itinéraires Grille (Conteneur grid des cartes)',
+                  card: 'Itinéraires Carte Wrapper (Bloc individuel voyage)',
+                  image: 'Itinéraires Image Carte (Visuel vignette du voyage)',
+                  cardContent: 'Itinéraires Contenu Carte (Bloc texte sous l’image)',
+                  cardEyebrow: 'Itinéraires Sur-titre Carte (UNE AUTRE FAÇON DE VOYAGER)',
+                  cardTitle: 'Itinéraires Titre Carte (Nom de l’itinéraire)',
+                  cardDesc: 'Itinéraires Description Carte (Texte explicatif)',
+                  cardLink: 'Itinéraires Lien Carte (Découvrir le parcours →)'
+                }[element] || element}
+                value={{ ...DEFAULT_RELATED_JOURNEYS_THEME[element], ...(relatedJourneysTheme[element] || {}) }}
+                onChange={(field, value) => handleRelatedJourneysThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingRelatedJourneysTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingRelatedJourneysTheme ? 'Enregistrement...' : 'Enregistrer Itinéraires Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingRelatedJourneysTheme}
+                onClick={handleRelatedJourneysThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Itinéraires Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 14. BANNIÈRE APPEL À L'ACTION (CTA) */}
@@ -2854,6 +4544,49 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Bannière Appel à l’Action (CTA) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 p-6 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Bannière Appel à l’Action (CTA) Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la bannière CTA (fond de section, sur-titre, titre principal, description et bouton doré). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleCtaThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_CTA_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'CTA Section Wrapper (Conteneur principal bandeau vert clair)',
+                  eyebrow: 'CTA Sur-titre (IMAGINONS LA SUITE ENSEMBLE)',
+                  title: 'CTA Titre Principal (Ce voyage peut devenir le vôtre.)',
+                  desc: 'CTA Description / Accroche (Vos dates, vos envies...)',
+                  button: 'CTA Bouton Doré (PARLONS DE VOTRE VOYAGE)'
+                }[element] || element}
+                value={{ ...DEFAULT_CTA_THEME[element], ...(ctaTheme[element] || {}) }}
+                onChange={(field, value) => handleCtaThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingCtaTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingCtaTheme ? 'Enregistrement...' : 'Enregistrer CTA Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingCtaTheme}
+                onClick={handleCtaThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser CTA Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       {/* 15. POURQUOI VOYAGER AVEC INDEORA */}
@@ -3030,6 +4763,54 @@ export default function RajasthanAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* Pourquoi voyager avec Indeora Theme & Styling */}
+        <div className="border-t pt-6 mt-8 p-6 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Pourquoi voyager avec Indeora (L’attention Indeora) Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section "Pourquoi voyager avec Indeora" (fond de section, en-tête avec titre/lien, grille des 4 piliers, cartes, icônes/illustrations et typographie). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleWhyIndeoraThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_WHY_INDEORA_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Why Indeora Section Wrapper (Conteneur principal bandeau beige clair)',
+                  heading: 'Why Indeora En-tête (Bloc alignant titre et lien haut)',
+                  headerEyebrow: 'Why Indeora Sur-titre En-tête (L’ATTENTION INDEORA)',
+                  headerTitle: 'Why Indeora Titre En-tête (Pourquoi voyager avec Indeora ?)',
+                  headerLink: 'Why Indeora Lien En-tête (Rencontrer notre équipe →)',
+                  grid: 'Why Indeora Grille (Conteneur grid des 4 piliers)',
+                  card: 'Why Indeora Carte / Pilier Wrapper (Bloc sombre de réassurance)',
+                  icon: 'Why Indeora Icône / Illustration (Vignette ronde en haut du pilier)',
+                  cardTitle: 'Why Indeora Titre Pilier (Experts locaux, Sur mesure...)',
+                  cardDesc: 'Why Indeora Description Pilier (Texte explicatif du pilier)'
+                }[element] || element}
+                value={{ ...DEFAULT_WHY_INDEORA_THEME[element], ...(whyIndeoraTheme[element] || {}) }}
+                onChange={(field, value) => handleWhyIndeoraThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingWhyIndeoraTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingWhyIndeoraTheme ? 'Enregistrement...' : 'Enregistrer Why Indeora Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingWhyIndeoraTheme}
+                onClick={handleWhyIndeoraThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Why Indeora Theme
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
     </div>

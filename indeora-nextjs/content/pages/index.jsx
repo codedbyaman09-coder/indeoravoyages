@@ -973,6 +973,42 @@ export default function Page({ themeData, heroData, welcomeData, introData, coll
                         </article>
                     </div>
                 </section>
+           <style>{`
+ @media (max-width: 700px) {
+  #main-content .hero.luxury-hero {
+    position: relative;
+    box-sizing: border-box;
+    width: 100  vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 50svh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  #main-content .hero.luxury-hero > img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: none !important;
+  }
+}
+  }
+`}</style>
             </main>
             <dialog id="journey-dialog" aria-labelledby="journey-title">
                 <button className="dialog-close" aria-label="Fermer le détail du voyage">

@@ -1,97 +1,281 @@
-export default function Page() {
+function themeStyle(obj) {
+  if (!obj) return undefined;
+  const result = {};
+  Object.entries(obj).forEach(([k, v]) => { if (v) result[k] = v; });
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
+export default function Page({
+  heroData,
+  heroThemeData,
+  postageData,
+  postageThemeData,
+  festivalIntroData,
+  festivalIntroThemeData,
+  seasonsData,
+  seasonsThemeData,
+  calendarData,
+  calendarThemeData,
+  practicalAdviceData,
+  practicalAdviceThemeData,
+  bonMomentData,
+  bonMomentThemeData
+}) {
+  const hero = {
+    eyebrow: "INSPIRATIONS DE VOYAGE EN INDE",
+    title: "L'Inde se vit aussi\nau rythme de ses fêtes.",
+    desc: "Histoires, rituels, musiques et saveurs : comprendre les festivals de l’Inde, puis choisir où et quand les découvrir",
+    image: "/varanasi-opt-1600.webp",
+    imageAlt: "L'Inde se vit aussi au rythme de ses fêtes.",
+    breadcrumbs: "Festivals en Inde — inspirations de voyage",
+    ...(heroData || {})
+  };
+
+  const postage = {
+    eyebrow: "VOYAGER AUTREMENT",
+    title: "L'Inde commence là où les itinéraires s'arrêtent.",
+    text: "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine.",
+    ...(postageData || {})
+  };
+
+  const festivalIntro = {
+    eyebrow: "FESTIVALS DE L'INDE · HISTOIRE ET VIE LOCALE",
+    title: "Comprendre une fête, c'est\nentrer dans une culture.",
+    para1: "En Inde, une fête peut réunir plusieurs histoires : un récit religieux, le retour d'une saison, un moment de l'histoire d'une communauté et les habitudes d'une famille. Les lumières de Diwali, les fleurs d'Onam ou les couleurs de Holi sont des signes visibles. Derrière eux, il y a des préparatifs, des savoir-faire, des repas et des gestes transmis. Les comprendre rend le voyage plus intéressant que la seule recherche d'une belle photographie.",
+    para2: "Nos guides présentent dix célébrations, avec leur nom, leur sens, leurs origines et leurs façons d'être vécues. Ils distinguent les récits traditionnels des événements historiques et les pratiques religieuses des manifestations organisées. Les régions ne célèbrent pas toutes une fête de la même manière : choisir une ville, un quartier ou une rencontre familiale change l'expérience.",
+    items: [
+      { title: "Les saisons et les récoltes", text: "Uttarayan, Baisakhi et Onam relient la fête aux cycles de la nature et à la vie agricole. Le calendrier, la cuisine et les retrouvailles permettent de lire ces liens, même lors d'une célébration en ville." },
+      { title: "Les récits et la foi", text: "Holi, Diwali, Durga Puja et Buddha Purnima donnent une place aux récits et à la dévotion. Les temples, les maisons et les lieux de pèlerinage proposent des expériences différentes, avec leurs règles propres." },
+      { title: "Les arts et les rencontres", text: "Le Festival du désert, la foire de Pushkar et la Journée du yoga font découvrir des pratiques dans des cadres très différents. Un événement culturel, une foire et une journée internationale n'ont pas la même origine." }
+    ],
+    ...(festivalIntroData || {})
+  };
+
+  const defaultSeasons = {
+    janvier: {
+      eyebrow: "JANVIER",
+      title: "L’année commence en couleurs.",
+      cards: [
+        { image: "/holi-opt-960.webp", imageAlt: "Holi, le printemps en couleurs", eyebrow: "Février–mars · Rajasthan & Inde du Nord", title: "Holi, le printemps en couleurs", desc: "La fête des couleurs marque le printemps. Elle se vit différemment d’une ville à l’autre, entre rencontres, musique et célébrations.", link: "/holi" },
+        { image: "/detail-rhythm.jpg", imageAlt: "Ahmedabad, le ciel en fête", eyebrow: "Janvier · Gujarat", title: "Ahmedabad, le ciel en fête", desc: "Les cerfs-volants transforment le ciel d’Ahmedabad autour d’Uttarayan. Le regard se porte vers les toits, les ateliers et les gestes de ceux qui préparent la fête.", link: "/cerfs-volants" },
+        { image: "/jaipur-opt-960.webp", imageAlt: "Le désert se met à chanter", eyebrow: "Hiver · Jaisalmer & Rajasthan", title: "Le désert se met à chanter", desc: "La culture du désert se raconte à travers ses musiques, ses costumes et ses rassemblements. Une occasion de découvrir le Rajasthan sous un autre angle.", link: "/desert-festival" }
+      ]
+    },
+    avril: {
+      eyebrow: "AVRIL",
+      title: "Le temps des traditions vivantes.",
+      cards: [
+        { image: "/artisan-reference-opt-946.webp", imageAlt: "Baisakhi, le Punjab en fête", eyebrow: "Avril · Punjab", title: "Baisakhi, le Punjab en fête", desc: "Une fête liée aux récoltes et à l’histoire sikhe, qui invite à découvrir le Punjab et Amritsar avec un regard attentif.", link: "/baisakhi" },
+        { image: "/varanasi-opt-960.webp", imageAlt: "Bodhgaya, au temps du Bouddha", eyebrow: "Avril–mai · Bihar & Sarnath", title: "Bodhgaya, au temps du Bouddha", desc: "Buddha Purnima rassemble les pratiquants autour de lieux essentiels de la tradition bouddhique. Le voyage invite à comprendre et à observer.", link: "/buddha-purnima" },
+        { image: "/rishikesh-source-opt-960.webp", imageAlt: "Pratique du yoga face au Gange à Rishikesh", eyebrow: "Juin · Rishikesh", title: "Le yoga au bord du Gange", desc: "Un temps pour découvrir la pratique du yoga dans son contexte indien, au-delà d’une simple séance.", link: "/yoga-day" }
+      ]
+    },
+    juillet: {
+      eyebrow: "JUILLET",
+      title: "La nature et les cultures en fête.",
+      cards: [
+        { image: "/kerala-opt-960.webp", imageAlt: "Onam, le Kerala en partage", eyebrow: "Août–septembre · Kerala", title: "Onam, le Kerala en partage", desc: "Au Kerala, Onam réunit traditions, décors floraux et repas de fête. Une découverte de la culture locale à travers ses gestes et ses saveurs.", link: "/onam" }
+      ]
+    },
+    octobre: {
+      eyebrow: "OCTOBRE",
+      title: "La saison des lumières.",
+      cards: [
+        { image: "/artisan-reference-opt-946.webp", imageAlt: "Kolkata, l’énergie de Durga Puja", eyebrow: "Septembre–octobre · Bengale", title: "Kolkata, l’énergie de Durga Puja", desc: "Les créations éphémères, les quartiers et la vie collective donnent à Kolkata une atmosphère particulière pendant Durga Puja.", link: "/durga-puja" },
+        { image: "/varanasi-opt-960.webp", imageAlt: "Diwali, une Inde de lumière", eyebrow: "Octobre–novembre · Plusieurs régions de l’Inde", title: "Diwali, une Inde de lumière", desc: "La fête des lumières se déploie dans les maisons, les rues et les lieux de pratique. Ses traditions varient selon les régions.", link: "/diwali" },
+        { image: "/jaipur-opt-960.webp", imageAlt: "Pushkar, le Rajasthan se rassemble", eyebrow: "Automne · Pushkar & Rajasthan", title: "Pushkar, le Rajasthan se rassemble", desc: "La foire et le pèlerinage de Pushkar réunissent plusieurs facettes du Rajasthan. Le voyage demande de distinguer les manifestations et les temps religieux.", link: "/pushkar" }
+      ]
+    }
+  };
+
+  const seasons = {
+    janvier: { ...defaultSeasons.janvier, ...(seasonsData?.janvier || {}) },
+    avril: { ...defaultSeasons.avril, ...(seasonsData?.avril || {}) },
+    juillet: { ...defaultSeasons.juillet, ...(seasonsData?.juillet || {}) },
+    octobre: { ...defaultSeasons.octobre, ...(seasonsData?.octobre || {}) },
+  };
+
+  const ht = heroThemeData || {};
+  const pt = postageThemeData || {};
+  const fit = festivalIntroThemeData || {};
+  const st = seasonsThemeData || {};
+  const ct = calendarThemeData || {};
+  const pat = practicalAdviceThemeData || {};
+  const bmt = bonMomentThemeData || {};
+
+  const defaultCalendarRows = [
+    { festival: 'Holi', period: 'Février–mars', where: 'Rajasthan, Braj et Inde du Nord', link: '/holi' },
+    { festival: 'Uttarayan', period: 'Autour du 14 janvier', where: 'Ahmedabad et Gujarat', link: '/cerfs-volants' },
+    { festival: 'Le Festival du désert de Jaisalmer', period: "Janvier–février, selon l'édition", where: 'Jaisalmer et dunes de Sam', link: '/desert-festival' },
+    { festival: 'Baisakhi / Vaisakhi', period: 'Autour du 13–14 avril', where: 'Punjab - Amritsar, Anandpur Sahib, Talwandi Sabo', link: '/baisakhi' },
+    { festival: 'Buddha Purnima', period: 'Avril–mai, selon la pleine lune', where: 'Bodhgaya, Sarnath et lieux bouddhiques', link: '/buddha-purnima' },
+    { festival: 'La Journée internationale du yoga', period: '21 juin, chaque année', where: "Rishikesh et de nombreuses villes de l'Inde", link: '/yoga-day' },
+    { festival: 'Onam', period: 'Août–septembre · mois de Chingam', where: 'Kerala', link: '/onam' },
+    { festival: 'Durga Puja', period: 'Septembre–octobre', where: 'Kolkata et Bengale occidental', link: '/durga-puja' },
+    { festival: 'Diwali / Deepavali', period: 'Octobre–novembre', where: "Plusieurs régions de l'Inde", link: '/diwali' },
+    { festival: 'La foire de Pushkar', period: 'Octobre–novembre · période de Kartik Purnima', where: "Pushkar, près d'Ajmer au Rajasthan", link: '/pushkar' },
+  ];
+  const cal = {
+    eyebrow: 'CHOISIR SA PÉRIODE',
+    title: 'Le calendrier : un repère, pas une date unique.',
+    intro: "Plusieurs fêtes suivent un calendrier lunaire ou régional : elles changent de date dans notre calendrier d'une année à l'autre. Une célébration peut aussi commencer avant le jour férié et se poursuivre après. Les périodes ci-dessous servent à préparer un projet ; elles ne remplacent pas le programme officiel de votre année.",
+    caption: 'Périodes habituelles des dix célébrations présentées',
+    note: "Uttarayan est généralement lié à la mi-janvier ; la Journée internationale du yoga a lieu le 21 juin. Pour les autres rendez-vous, vérifiez la date religieuse et, séparément, celle des manifestations publiques. Les courses de bateaux, les concerts ou la présence des animaux à Pushkar peuvent avoir un calendrier différent du temps fort de la fête.",
+    rows: defaultCalendarRows,
+    ...(calendarData || {}),
+  };
+
+  const pa = {
+    eyebrow: 'ASSISTER, COMPRENDRE, PARTICIPER',
+    title: 'Choisir la rencontre qui vous ressemble.',
+    items: [
+      { title: "Une cérémonie, une foule ou un moment en petit comité ?", text: "La réponse change le programme. Pour écouter des récits et poser des questions, une rencontre préparée ou un parcours avec un guide local est souvent plus adapté qu'un grand rassemblement. Pour découvrir l'énergie d'une ville en fête, choisissez un quartier et un horaire précis, avec du temps pour sortir de la foule. Il est possible de regarder sans participer à un rite." },
+      { title: "Combien de temps prévoir ?", text: "Gardez une marge autour du jour principal. Les préparatifs, un atelier ou un marché peuvent être aussi intéressants que la cérémonie elle-même. Les déplacements prennent parfois plus de temps et les hébergements les mieux situés se remplissent. Évitez d'arriver juste avant un rendez-vous important ou de réserver un transfert serré immédiatement après." },
+      { title: "Photographier et partager avec respect", text: "Demandez l'accord des personnes, notamment dans les ateliers, les maisons et près des espaces de prière. Un accès public ne signifie pas que chaque geste peut être photographié. Ne bloquez pas les passages pour obtenir une image et respectez les consignes sur les chaussures, la tenue, le flash ou les appareils." },
+      { title: "Avec des enfants ou un besoin de calme", text: "Privilégiez une sortie courte, un point de retour simple et un espace où se reposer. Précisez les besoins de mobilité, les allergies et la sensibilité au bruit avant de choisir l'événement." }
+    ],
+    footerTitle: 'Vérifier les programmes à la source',
+    footerText: "Les pages ci-dessous expliquent le sens des célébrations. Pour les horaires, les accès et les dates de l'édition, consultez aussi les organismes officiels.",
+    links: [
+      { label: 'Indian Culture · Festivals of India', url: '#' },
+      { label: 'Incredible India · fêtes et événements', url: '#' },
+      { label: 'Rajasthan Tourism · Pushkar', url: '#' },
+    ],
+    ...(practicalAdviceData || {}),
+  };
+
+  const bm = {
+    title: 'Choisir le bon moment.',
+    para1: "Vous souhaitez voyager pendant Holi, Diwali ou une fête régionale ? Dites-nous ce qui vous attire : une célébration intime, un événement public, la photographie ou une rencontre culturelle.",
+    para2: "La période, les dates officielles et le niveau d'affluence guideront notre proposition. Nous gardons de la souplesse pour que la fête trouve sa juste place dans votre voyage.",
+    ...(bonMomentData || {}),
+  };
+
+
+  const heroTitleLines = hero.title ? hero.title.split('\n') : ["L'Inde se vit aussi", "au rythme de ses fêtes."];
+
+  const seasonKeys = [
+    { key: 'janvier', label: 'Janvier à mars', id: 'janvier' },
+    { key: 'avril', label: 'Avril à juin', id: 'avril' },
+    { key: 'juillet', label: 'Juillet à septembre', id: 'juillet' },
+    { key: 'octobre', label: 'Octobre à décembre', id: 'octobre' }
+  ];
+
   return (
     <>
       <a className="skip-link" href="#main-content">Aller au contenu</a>
       <main id="main-content">
-        <section className="page-hero">
-          <nav className="hero-breadcrumbs" aria-label="Fil d’Ariane">
-            <a href="/">Accueil</a>
-            <span>/</span>
-            <span>Festivals en Inde — inspirations de voyage</span>
+        <section className="page-hero" style={themeStyle(ht.section)}>
+          <nav className="hero-breadcrumbs" aria-label="Fil d’Ariane" style={themeStyle(ht.breadcrumbs)}>
+            <a href="/" style={ht.breadcrumbs?.color ? { color: ht.breadcrumbs.color } : undefined}>Accueil</a>
+            <span style={ht.breadcrumbs?.color ? { color: ht.breadcrumbs.color } : undefined}>/</span>
+            <span style={ht.breadcrumbs?.color ? { color: ht.breadcrumbs.color } : undefined}>{hero.breadcrumbs}</span>
           </nav>
-          <img src="/varanasi-opt-1600.webp" alt="L’Inde se vit aussi  au rythme de ses fêtes. " width="1936" height="1288" decoding="async" fetchPriority="high" srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w" sizes="100vw" />
-          <div>
-            <p className="eyebrow">INSPIRATIONS DE VOYAGE EN INDE</p>
-            <h1>L’Inde se vit aussi
-              <br />
-              <em>au rythme de ses fêtes.</em>
+          <img
+            src={hero.image}
+            alt={hero.imageAlt}
+            width="1936"
+            height="1288"
+            decoding="async"
+            fetchPriority="high"
+            srcSet={`${hero.image.replace('-opt-1600', '-opt-480')} 479w, ${hero.image.replace('-opt-1600', '-opt-960')} 960w, ${hero.image} 1599w`}
+            sizes="100vw"
+            style={themeStyle(ht.image)}
+          />
+          <div style={themeStyle(ht.content)}>
+            <p className="eyebrow" style={themeStyle(ht.eyebrow)}>{hero.eyebrow}</p>
+            <h1 style={themeStyle(ht.title)}>
+              {heroTitleLines[0]}
+              {heroTitleLines.length > 1 && <><br /><em style={{ color: 'inherit' }}>{heroTitleLines[1]}</em></>}
             </h1>
-            <p>Des couleurs du printemps aux lumières de l’automne : trouvez une émotion, nous imaginons le voyage autour.</p>
+            <p style={themeStyle(ht.desc)}>{hero.desc}</p>
           </div>
         </section>
-        <section className="postage-strip" aria-label="Notre signature">
-          <div className="postage-copy">
-            <p className="eyebrow">VOYAGER AUTREMENT</p>
-            <h2>L’Inde commence là où les itinéraires s’arrêtent.</h2>
-            <p>Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine.</p>
+        <section className="postage-strip" aria-label="Notre signature" style={themeStyle(pt.section)}>
+          <div className="postage-copy" style={themeStyle(pt.copy)}>
+            <p className="eyebrow" style={themeStyle(pt.eyebrow)}>{postage.eyebrow}</p>
+            <h2 style={themeStyle(pt.title)}>{postage.title}</h2>
+            <p style={themeStyle(pt.text || pt.desc)}>{postage.text || postage.desc}</p>
           </div>
-          <div className="postage-seal original-indeora-stamp" aria-hidden="true">
+          <div className="postage-seal original-indeora-stamp" aria-hidden="true" style={themeStyle(pt.seal)}>
           </div>
         </section>
-        <section className="festival-intro section" aria-label="Comprendre les fêtes indiennes">
-          <div className="fi-left">
-            <p className="eyebrow">{"FESTIVALS DE L'INDE · HISTOIRE ET VIE LOCALE"}</p>
-            <h2>{"Comprendre une fête, c'est"}<br />{"entrer dans une culture."}</h2>
-            <p>{"En Inde, une fête peut réunir plusieurs histoires : un récit religieux, le retour d'une saison, un moment de l'histoire d'une communauté et les habitudes d'une famille. Les lumières de Diwali, les fleurs d'Onam ou les couleurs de Holi sont des signes visibles. Derrière eux, il y a des préparatifs, des savoir-faire, des repas et des gestes transmis. Les comprendre rend le voyage plus intéressant que la seule recherche d'une belle photographie."}</p>
-            <p>{"Nos guides présentent dix célébrations, avec leur nom, leur sens, leurs origines et leurs façons d'être vécues. Ils distinguent les récits traditionnels des événements historiques et les pratiques religieuses des manifestations organisées. Les régions ne célèbrent pas toutes une fête de la même manière : choisir une ville, un quartier ou une rencontre familiale change l'expérience."}</p>
+        <section className="festival-intro section" aria-label="Comprendre les fêtes indiennes" style={themeStyle(fit.section)}>
+          <div className="fi-left" style={themeStyle(fit.left)}>
+            <p className="eyebrow" style={themeStyle(fit.eyebrow)}>{festivalIntro.eyebrow}</p>
+            <h2 style={themeStyle(fit.title)}>
+              {festivalIntro.title ? (
+                festivalIntro.title.split('\n').map((line, i, arr) => (
+                  <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+                ))
+              ) : (
+                <>Comprendre une fête, c'est<br />entrer dans une culture.</>
+              )}
+            </h2>
+            <p style={themeStyle(fit.para || fit.itemText)}>{festivalIntro.para1}</p>
+            <p style={themeStyle(fit.para || fit.itemText)}>{festivalIntro.para2}</p>
           </div>
-          <div className="fi-right">
-            <div className="fi-item">
-              <h3>{"Les saisons et les récoltes"}</h3>
-              <p>{"Uttarayan, Baisakhi et Onam relient la fête aux cycles de la nature et à la vie agricole. Le calendrier, la cuisine et les retrouvailles permettent de lire ces liens, même lors d'une célébration en ville."}</p>
-            </div>
-            <div className="fi-item">
-              <h3>{"Les récits et la foi"}</h3>
-              <p>{"Holi, Diwali, Durga Puja et Buddha Purnima donnent une place aux récits et à la dévotion. Les temples, les maisons et les lieux de pèlerinage proposent des expériences différentes, avec leurs règles propres."}</p>
-            </div>
-            <div className="fi-item">
-              <h3>{"Les arts et les rencontres"}</h3>
-              <p>{"Le Festival du désert, la foire de Pushkar et la Journée du yoga font découvrir des pratiques dans des cadres très différents. Un événement culturel, une foire et une journée internationale n'ont pas la même origine."}</p>
-            </div>
+          <div className="fi-right" style={themeStyle(fit.right)}>
+            {(festivalIntro.items || []).map((item, i) => (
+              <div key={i} className="fi-item" style={themeStyle(fit.item)}>
+                <h3 style={themeStyle(fit.itemTitle)}>{item.title}</h3>
+                <p style={themeStyle(fit.itemText || fit.para)}>{item.text}</p>
+              </div>
+            ))}
           </div>
           <style>{`
             .festival-intro {
               display: grid;
               grid-template-columns: 1fr 1fr;
-              gap: 8vw;
-              padding-top: 100px;
-              padding-bottom: 80px;
+              gap: 70px;
+              padding-top: 90px;
+              padding-bottom: 70px;
               background: #fff;
               color: #242727;
-              max-width: 1400px;
+              max-width: 1240px;
               margin: 0 auto;
               padding-left: 5vw;
               padding-right: 5vw;
+              box-sizing: border-box;
+            }
+            .festival-intro .fi-left {
+              max-width: 560px;
             }
             .festival-intro .eyebrow {
               color: #c6a86d;
-              font-size: 13px;
+              font-size: 12px;
               font-weight: 600;
               letter-spacing: 1.5px;
               margin-bottom: 24px;
               text-transform: uppercase;
+              font-family: inherit;
             }
             .festival-intro h2 {
               font-family: "Playfair Display", serif;
               font-size: 42px;
               font-weight: 400;
-              line-height: 1.15;
-              letter-spacing: -1px;
-              margin-bottom: 32px;
+              line-height: 1.2;
+              letter-spacing: -0.5px;
+              margin: 0 0 32px;
               color: #242727;
+              white-space: pre-line;
             }
             .festival-intro .fi-left p {
-              font-size: 16px;
-              line-height: 1.8;
+              font-size: 15px;
+              line-height: 1.75;
               color: #555d55;
-              margin-bottom: 24px;
+              margin: 0 0 20px;
+              font-family: "DM Sans", sans-serif;
+            }
+            .festival-intro .fi-left p:last-child {
+              margin-bottom: 0;
             }
             .festival-intro .fi-right {
               display: flex;
               flex-direction: column;
             }
             .festival-intro .fi-item {
-              padding: 30px 0;
+              padding: 26px 0;
               border-bottom: 1px solid #e3e3da;
             }
             .festival-intro .fi-item:first-child {
@@ -103,23 +287,28 @@ export default function Page() {
             }
             .festival-intro .fi-item h3 {
               font-family: "Playfair Display", serif;
-              font-size: 24px;
+              font-size: 20px;
               font-weight: 400;
               color: #242727;
-              margin-bottom: 16px;
+              margin: 0 0 12px;
+              line-height: 1.3;
             }
             .festival-intro .fi-item p {
-              font-size: 15px;
+              font-size: 14px;
               line-height: 1.7;
               color: #555d55;
               margin: 0;
+              font-family: "DM Sans", sans-serif;
             }
             @media (max-width: 900px) {
               .festival-intro {
                 grid-template-columns: 1fr;
-                gap: 60px;
-                padding-top: 60px;
+                gap: 50px;
+                padding-top: 50px;
                 padding-bottom: 40px;
+              }
+              .festival-intro .fi-left {
+                max-width: 100%;
               }
               .festival-intro h2 {
                 font-size: 34px;
@@ -127,217 +316,74 @@ export default function Page() {
             }
           `}</style>
         </section>
-        <nav className="season-nav" aria-label="Choisir une saison">
-          <a href="#janvier">Janvier à mars</a>
-          <a href="#avril">Avril à juin</a>
-          <a href="#juillet">Juillet à septembre</a>
-          <a href="#octobre">Octobre à décembre</a>
+        <nav className="season-nav" aria-label="Choisir une saison" style={themeStyle(st.seasonNav)}>
+          {seasonKeys.map(s => (
+            <a key={s.key} href={`#${s.id}`} style={themeStyle(st.seasonNavLinks)}>
+              {s.label}
+            </a>
+          ))}
         </nav>
-        <section className="section festival-season" id="janvier">
-          <p className="eyebrow">JANVIER</p>
-          <h2>L’année commence en couleurs.</h2>
-          <div className="page-cards">
-            <article className="festival-journal-row">
-              <a href="/holi">
-                <img src="/holi-opt-960.webp" alt="Holi, le printemps en couleurs" loading="lazy" width="1920" height="1280" decoding="async" srcSet="/holi-opt-480.webp 480w, /holi-opt-960.webp 960w, /holi-opt-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">{"Février–mars · Rajasthan & Inde du Nord"}</p>
-                <h3>Holi, le printemps en couleurs</h3>
-                <p>La fête des couleurs marque le printemps. Elle se vit différemment d’une ville à l’autre, entre rencontres, musique et célébrations.</p>
-                <a className="text-link" href="/holi">Découvrir cette inspiration</a>
+        {seasonKeys.map(s => {
+          const sData = seasons[s.key] || {};
+          const cards = sData.cards || [];
+          return (
+            <section key={s.key} className="section festival-season" id={s.id} style={themeStyle(st.seasonSection)}>
+              <p className="eyebrow" style={themeStyle(st.seasonEyebrow)}>{sData.eyebrow}</p>
+              <h2 style={themeStyle(st.seasonTitle)}>{sData.title}</h2>
+              <div className="page-cards" style={themeStyle(st.cardsContainer)}>
+                {cards.map((card, idx) => (
+                  <article key={idx} className="festival-journal-row" style={themeStyle(st.card)}>
+                    <a href={card.link || '#'} style={themeStyle(st.cardImageWrapper)}>
+                      <img
+                        src={card.image || '/detail-rhythm.jpg'}
+                        alt={card.imageAlt || card.title || ''}
+                        loading="lazy"
+                        width="1920"
+                        height="1280"
+                        decoding="async"
+                        style={themeStyle(st.cardImage)}
+                      />
+                    </a>
+                    <div style={themeStyle(st.cardContent)}>
+                      {card.eyebrow && <p className="eyebrow" style={themeStyle(st.cardEyebrow)}>{card.eyebrow}</p>}
+                      <h3 style={themeStyle(st.cardTitle)}>{card.title}</h3>
+                      <p style={themeStyle(st.cardDesc)}>{card.desc}</p>
+                      <a className="text-link" href={card.link || '#'} style={themeStyle(st.cardLink)}>Découvrir cette inspiration</a>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </article>
-            <article className="festival-journal-row">
-              <a href="/cerfs-volants">
-                <img src="/detail-rhythm.jpg" alt="Ahmedabad, le ciel en fête" loading="lazy" width="582" height="414" decoding="async" />
-              </a>
-              <div>
-                <p className="eyebrow">Janvier · Gujarat</p>
-                <h3>Ahmedabad, le ciel en fête</h3>
-                <p>Les cerfs-volants transforment le ciel d’Ahmedabad autour d’Uttarayan. Le regard se porte vers les toits, les ateliers et les gestes de ceux qui préparent la fête.</p>
-                <a className="text-link" href="/cerfs-volants">Découvrir cette inspiration</a>
-              </div>
-            </article>
-            <article className="festival-journal-row">
-              <a href="/desert-festival">
-                <img src="/jaipur-opt-960.webp" alt="Le désert se met à chanter" loading="lazy" width="4032" height="3024" decoding="async" srcSet="/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">{"Hiver · Jaisalmer & Rajasthan"}</p>
-                <h3>Le désert se met à chanter</h3>
-                <p>La culture du désert se raconte à travers ses musiques, ses costumes et ses rassemblements. Une occasion de découvrir le Rajasthan sous un autre angle.</p>
-                <a className="text-link" href="/desert-festival">Découvrir cette inspiration</a>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section className="section festival-season" id="avril">
-          <p className="eyebrow">AVRIL</p>
-          <h2>Le temps des traditions vivantes.</h2>
-          <div className="page-cards">
-            <article className="festival-journal-row">
-              <a href="/baisakhi">
-                <img src="/artisan-reference-opt-946.webp" alt="Baisakhi, le Punjab en fête" loading="lazy" width="946" height="570" decoding="async" srcSet="/artisan-reference-opt-480.webp 480w, /artisan-reference-opt-946.webp 946w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">Avril · Punjab</p>
-                <h3>Baisakhi, le Punjab en fête</h3>
-                <p>Une fête liée aux récoltes et à l’histoire sikhe, qui invite à découvrir le Punjab et Amritsar avec un regard attentif.</p>
-                <a className="text-link" href="/baisakhi">Découvrir cette inspiration</a>
-              </div>
-            </article>
-            <article className="festival-journal-row">
-              <a href="/buddha-purnima">
-                <img src="/varanasi-opt-960.webp" alt="Bodhgaya, au temps du Bouddha" loading="lazy" width="1936" height="1288" decoding="async" srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">{"Avril–mai · Bihar & Sarnath"}</p>
-                <h3>Bodhgaya, au temps du Bouddha</h3>
-                <p>Buddha Purnima rassemble les pratiquants autour de lieux essentiels de la tradition bouddhique. Le voyage invite à comprendre et à observer.</p>
-                <a className="text-link" href="/buddha-purnima">Découvrir cette inspiration</a>
-              </div>
-            </article>
-            <article className="festival-journal-row">
-              <a href="/yoga-day">
-                <img src="/rishikesh-source-opt-960.webp" alt="Pratique du yoga face au Gange à Rishikesh" loading="lazy" width="1200" height="600" decoding="async" srcSet="/rishikesh-source-opt-480.webp 480w, /rishikesh-source-opt-960.webp 960w, /rishikesh-source-opt-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">Juin · Rishikesh</p>
-                <h3>Le yoga au bord du Gange</h3>
-                <p>Un temps pour découvrir la pratique du yoga dans son contexte indien, au-delà d’une simple séance.</p>
-                <a className="text-link" href="/yoga-day">Découvrir cette inspiration</a>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section className="section festival-season" id="juillet">
-          <p className="eyebrow">JUILLET</p>
-          <h2>La nature et les cultures en fête.</h2>
-          <div className="page-cards">
-            <article className="festival-journal-row">
-              <a href="/onam">
-                <img src="/kerala-opt-960.webp" alt="Onam, le Kerala en partage" loading="lazy" width="4032" height="2688" decoding="async" srcSet="/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">Août–septembre · Kerala</p>
-                <h3>Onam, le Kerala en partage</h3>
-                <p>Au Kerala, Onam réunit traditions, décors floraux et repas de fête. Une découverte de la culture locale à travers ses gestes et ses saveurs.</p>
-                <a className="text-link" href="/onam">Découvrir cette inspiration</a>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section className="section festival-season" id="octobre">
-          <p className="eyebrow">OCTOBRE</p>
-          <h2>La saison des lumières.</h2>
-          <div className="page-cards">
-            <article className="festival-journal-row">
-              <a href="/durga-puja">
-                <img src="/artisan-reference-opt-946.webp" alt="Kolkata, l’énergie de Durga Puja" loading="lazy" width="946" height="570" decoding="async" srcSet="/artisan-reference-opt-480.webp 480w, /artisan-reference-opt-946.webp 946w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">Septembre–octobre · Bengale</p>
-                <h3>Kolkata, l’énergie de Durga Puja</h3>
-                <p>Les créations éphémères, les quartiers et la vie collective donnent à Kolkata une atmosphère particulière pendant Durga Puja.</p>
-                <a className="text-link" href="/durga-puja">Découvrir cette inspiration</a>
-              </div>
-            </article>
-            <article className="festival-journal-row">
-              <a href="/diwali">
-                <img src="/varanasi-opt-960.webp" alt="Diwali, une Inde de lumière" loading="lazy" width="1936" height="1288" decoding="async" srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">Octobre–novembre · Plusieurs régions de l’Inde</p>
-                <h3>Diwali, une Inde de lumière</h3>
-                <p>La fête des lumières se déploie dans les maisons, les rues et les lieux de pratique. Ses traditions varient selon les régions.</p>
-                <a className="text-link" href="/diwali">Découvrir cette inspiration</a>
-              </div>
-            </article>
-            <article className="festival-journal-row">
-              <a href="/pushkar">
-                <img src="/jaipur-opt-960.webp" alt="Pushkar, le Rajasthan se rassemble" loading="lazy" width="4032" height="3024" decoding="async" srcSet="/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 44px), 50vw" />
-              </a>
-              <div>
-                <p className="eyebrow">{"Automne · Pushkar & Rajasthan"}</p>
-                <h3>Pushkar, le Rajasthan se rassemble</h3>
-                <p>La foire et le pèlerinage de Pushkar réunissent plusieurs facettes du Rajasthan. Le voyage demande de distinguer les manifestations et les temps religieux.</p>
-                <a className="text-link" href="/pushkar">Découvrir cette inspiration</a>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section className="calendar-section section">
-          <p className="eyebrow">CHOISIR SA PÉRIODE</p>
-          <h2>Le calendrier : un repère, pas une date unique.</h2>
-          <p>Plusieurs fêtes suivent un calendrier lunaire ou régional : elles changent de date dans notre calendrier d&apos;une année à l&apos;autre. Une célébration peut aussi commencer avant le jour férié et se poursuivre après. Les périodes ci-dessous servent à préparer un projet ; elles ne remplacent pas le programme officiel de votre année.</p>
+            </section>
+          );
+        })}
+        <section className="calendar-section section" style={themeStyle(ct.section)}>
+          <p className="eyebrow" style={themeStyle(ct.eyebrow)}>{cal.eyebrow || 'CHOISIR SA PÉRIODE'}</p>
+          <h2 style={themeStyle(ct.title)}>{cal.title || 'Le calendrier : un repère, pas une date unique.'}</h2>
+          <p style={themeStyle(ct.intro)}>{cal.intro || 'Plusieurs fêtes suivent un calendrier lunaire ou régional : elles changent de date dans notre calendrier d\'une année à l\'autre. Une célébration peut aussi commencer avant le jour férié et se poursuivre après. Les périodes ci-dessous servent à préparer un projet ; elles ne remplacent pas le programme officiel de votre année.'}</p>
 
-          <div className="calendar-table-container">
-            <table className="calendar-table">
-              <caption className="table-caption">Périodes habituelles des dix célébrations présentées</caption>
+          <div className="calendar-table-container" style={themeStyle(ct.tableContainer)}>
+            <table className="calendar-table" style={themeStyle(ct.table)}>
+              <caption className="table-caption" style={themeStyle(ct.caption)}>{cal.caption || 'Périodes habituelles des dix célébrations présentées'}</caption>
               <thead>
                 <tr>
-                  <th>Fête ou événement</th>
-                  <th>Période</th>
-                  <th>Où la découvrir</th>
+                  <th style={themeStyle(ct.th)}>Fête ou événement</th>
+                  <th style={themeStyle(ct.th)}>Période</th>
+                  <th style={themeStyle(ct.th)}>Où la découvrir</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><a href="/holi">Holi</a></td>
-                  <td>Février–mars</td>
-                  <td>Rajasthan, Braj et Inde du Nord</td>
-                </tr>
-                <tr>
-                  <td><a href="/cerfs-volants">Uttarayan</a></td>
-                  <td>Autour du 14 janvier</td>
-                  <td>Ahmedabad et Gujarat</td>
-                </tr>
-                <tr>
-                  <td><a href="/desert-festival">Le Festival du désert de Jaisalmer</a></td>
-                  <td>Janvier–février, selon l&apos;édition</td>
-                  <td>Jaisalmer et dunes de Sam</td>
-                </tr>
-                <tr>
-                  <td><a href="/baisakhi">Baisakhi / Vaisakhi</a></td>
-                  <td>Autour du 13–14 avril</td>
-                  <td>Punjab - Amritsar, Anandpur Sahib, Talwandi Sabo</td>
-                </tr>
-                <tr>
-                  <td><a href="/buddha-purnima">Buddha Purnima</a></td>
-                  <td>Avril–mai, selon la pleine lune</td>
-                  <td>Bodhgaya, Sarnath et lieux bouddhiques</td>
-                </tr>
-                <tr>
-                  <td><a href="/yoga-day">La Journée internationale du yoga</a></td>
-                  <td>21 juin, chaque année</td>
-                  <td>Rishikesh et de nombreuses villes de l&apos;Inde</td>
-                </tr>
-                <tr>
-                  <td><a href="/onam">Onam</a></td>
-                  <td>Août–septembre · mois de Chingam</td>
-                  <td>Kerala</td>
-                </tr>
-                <tr>
-                  <td><a href="/durga-puja">Durga Puja</a></td>
-                  <td>Septembre–octobre</td>
-                  <td>Kolkata et Bengale occidental</td>
-                </tr>
-                <tr>
-                  <td><a href="/diwali">Diwali / Deepavali</a></td>
-                  <td>Octobre–novembre</td>
-                  <td>Plusieurs régions de l&apos;Inde</td>
-                </tr>
-                <tr>
-                  <td><a href="/pushkar">La foire de Pushkar</a></td>
-                  <td>Octobre–novembre · période de Kartik Purnima</td>
-                  <td>Pushkar, près d&apos;Ajmer au Rajasthan</td>
-                </tr>
+                {(cal.rows || []).map((row, i) => (
+                  <tr key={i} style={themeStyle(ct.tr)}>
+                    <td style={themeStyle(ct.tdFestival)}><a href={row.link || '#'} style={themeStyle(ct.tdLink)}>{row.festival}</a></td>
+                    <td style={themeStyle(ct.td)}>{row.period}</td>
+                    <td style={themeStyle(ct.td)}>{row.where}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-          <p className="calendar-note">
-            Uttarayan est généralement lié à la mi-janvier ; la Journée internationale du yoga a lieu le 21 juin. Pour les autres rendez-vous, vérifiez la date religieuse et, séparément, celle des manifestations publiques. Les courses de bateaux, les concerts ou la présence des animaux à Pushkar peuvent avoir un calendrier différent du temps fort de la fête.
+          <p className="calendar-note" style={themeStyle(ct.note)}>
+            {cal.note || 'Uttarayan est généralement lié à la mi-janvier ; la Journée internationale du yoga a lieu le 21 juin. Pour les autres rendez-vous, vérifiez la date religieuse et, séparément, celle des manifestations publiques. Les courses de bateaux, les concerts ou la présence des animaux à Pushkar peuvent avoir un calendrier différent du temps fort de la fête.'}
           </p>
           <style>{`
             .calendar-section {
@@ -426,40 +472,30 @@ export default function Page() {
             }
           `}</style>
         </section>
-        <section className="practical-advice-section section">
-          <div className="pa-header">
-            <p className="eyebrow">ASSISTER, COMPRENDRE, PARTICIPER</p>
-            <h2>Choisir la rencontre qui vous ressemble.</h2>
+        <section className="practical-advice-section section" style={themeStyle(pat.section)}>
+          <div className="pa-header" style={themeStyle(pat.header)}>
+            <p className="eyebrow" style={themeStyle(pat.eyebrow)}>{pa.eyebrow}</p>
+            <h2 style={themeStyle(pat.title)}>{pa.title}</h2>
           </div>
 
-          <div className="pa-grid">
-            <div className="pa-item">
-              <h3>Une cérémonie, une foule ou un moment en petit comité ?</h3>
-              <p>La réponse change le programme. Pour écouter des récits et poser des questions, une rencontre préparée ou un parcours avec un guide local est souvent plus adapté qu&apos;un grand rassemblement. Pour découvrir l&apos;énergie d&apos;une ville en fête, choisissez un quartier et un horaire précis, avec du temps pour sortir de la foule. Il est possible de regarder sans participer à un rite.</p>
-            </div>
-            <div className="pa-item">
-              <h3>Combien de temps prévoir ?</h3>
-              <p>Gardez une marge autour du jour principal. Les préparatifs, un atelier ou un marché peuvent être aussi intéressants que la cérémonie elle-même. Les déplacements prennent parfois plus de temps et les hébergements les mieux situés se remplissent. Évitez d&apos;arriver juste avant un rendez-vous important ou de réserver un transfert serré immédiatement après.</p>
-            </div>
-            <div className="pa-item">
-              <h3>Photographier et partager avec respect</h3>
-              <p>Demandez l&apos;accord des personnes, notamment dans les ateliers, les maisons et près des espaces de prière. Un accès public ne signifie pas que chaque geste peut être photographié. Ne bloquez pas les passages pour obtenir une image et respectez les consignes sur les chaussures, la tenue, le flash ou les appareils. Les captions de nos guides précisent quand une photo représente un lieu ou une tradition plutôt qu&apos;une édition précise du festival.</p>
-            </div>
-            <div className="pa-item">
-              <h3>Avec des enfants ou un besoin de calme</h3>
-              <p>Privilégiez une sortie courte, un point de retour simple et un espace où se reposer. Précisez les besoins de mobilité, les allergies et la sensibilité au bruit avant de choisir l&apos;événement. Un repas de fête, une démonstration artisanale ou une petite rencontre permettent aussi de découvrir la culture sans passer une journée entière dans une foule.</p>
-            </div>
+          <div className="pa-grid" style={themeStyle(pat.grid)}>
+            {(pa.items || []).map((item, i) => (
+              <div key={i} className="pa-item" style={themeStyle(pat.item)}>
+                <h3 style={themeStyle(pat.itemTitle)}>{item.title}</h3>
+                <p style={themeStyle(pat.itemText)}>{item.text}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="pa-footer-item">
-            <h3>Vérifier les programmes à la source</h3>
-            <p>Les pages ci-dessous expliquent le sens des célébrations. Pour les horaires, les accès et les dates de l&apos;édition, consultez aussi les organismes officiels. Les traditions locales et les programmes évoluent ; un concert, une procession ou une invitation ne doit être considéré comme confirmé qu&apos;après vérification.</p>
+          <div className="pa-footer-item" style={themeStyle(pat.footerItem)}>
+            <h3 style={themeStyle(pat.footerTitle)}>{pa.footerTitle}</h3>
+            <p style={themeStyle(pat.footerText)}>{pa.footerText}</p>
           </div>
 
-          <div className="pa-links-container">
-            <a href="#">Indian Culture · Festivals of India</a>
-            <a href="#">Incredible India · fêtes et événements</a>
-            <a href="#">Rajasthan Tourism · Pushkar</a>
+          <div className="pa-links-container" style={themeStyle(pat.linksContainer)}>
+            {(pa.links || []).map((link, i) => (
+              <a key={i} href={link.url || '#'} style={themeStyle(pat.link)}>{link.label}</a>
+            ))}
           </div>
 
           <style>{`
@@ -544,12 +580,12 @@ export default function Page() {
             }
           `}</style>
         </section>
-        <section className="bon-moment-section section">
-          <div className="bm-container">
-            <h2>Choisir le bon moment.</h2>
-            <div className="bm-text">
-              <p>Vous souhaitez voyager pendant Holi, Diwali ou une fête régionale ? Dites-nous ce qui vous attire : une célébration intime, un événement public, la photographie ou une rencontre culturelle.</p>
-              <p>La période, les dates officielles et le niveau d&apos;affluence guideront notre proposition. Nous gardons de la souplesse pour que la fête trouve sa juste place dans votre voyage.</p>
+        <section className="bon-moment-section section" style={themeStyle(bmt.section)}>
+          <div className="bm-container" style={themeStyle(bmt.container)}>
+            <h2 style={themeStyle(bmt.title)}>{bm.title}</h2>
+            <div className="bm-text" style={themeStyle(bmt.textBlock)}>
+              <p style={themeStyle(bmt.para)}>{bm.para1}</p>
+              <p style={themeStyle(bmt.para)}>{bm.para2}</p>
             </div>
           </div>
           <style>{`

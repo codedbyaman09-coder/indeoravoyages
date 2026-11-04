@@ -17,6 +17,10 @@ Open http://localhost:3000. For production:
 npm run build
 npm start
 ```
+# seeder file run 
+```bash
+node indeora-nextjs/seeder.mjs
+```
 
 `npm run check` validates the source routes, images and links. The exact dependency versions are recorded in package-lock.json. The production build uses webpack explicitly.
 

@@ -147,7 +147,7 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                             <img src={bannerData.image} alt="Banner Seal" style={{ width: '100%', height: '100%', objectFit: bannerData?.styles?.image?.objectFit || 'contain' }} />
                         </div>
                     ) : (
-                        <div className="postage-seal original-indeora-stamp" aria-hidden="true">
+                        <div className="postage-seal original-indeora-stamp" aria-hidden="true" style={getStyleObj(bannerData?.styles?.image)}>
                         </div>
                     )}
                 </section>
@@ -870,7 +870,7 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                             <p>
                                 {getChapterData('gange-spiritualite', { desc: "De l’effervescence des pèlerinages de Varanasi à l’atmosphère littéraire et coloniale de Kolkata. Une Inde plus intense." }).desc}
                             </p>
-                            <a className="text-link" href={getChapterData('gange-spiritualite', { link: "/gange-bengale" }).link}>
+                            <a className="text-link" href={getChapterData('gange-spiritualite', { link: "/gange-spiritualite" }).link}>
                                 {getChapterData('gange-spiritualite', { linkText: "Découvrir cette région" }).linkText}
                             </a>
                         </div>

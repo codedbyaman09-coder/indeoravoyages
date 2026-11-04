@@ -501,15 +501,31 @@ export default function AdminDestinationsPage() {
     newData[chapterIndex].cards[cardIndex][field] = value;
     setChaptersData(newData);
   };
+  const resetChapterContent = (chapterIndex) => {
+    const defaultItem = DEFAULT_CHAPTERS[chapterIndex];
+    if (!defaultItem) return;
+    setChaptersData(prev => prev.map((chap, idx) => {
+      if (idx !== chapterIndex) return chap;
+      return {
+        ...chap,
+        eyebrow: defaultItem.eyebrow,
+        title: defaultItem.title,
+        desc: defaultItem.desc,
+        link: defaultItem.link,
+        linkText: defaultItem.linkText,
+        image: defaultItem.image,
+      };
+    }));
+  };
   const addNavItem = () => setNavData([...navData, { label: '', link: '' }]);
   const removeNavItem = (index) => setNavData(navData.filter((_, i) => i !== index));
   const handleImageUpload = async (e, stateSetter, keyName) => {
     const file = e.target.files[0];
     if (!file) return;
     const formData = new FormData();
-    formData.append('logo', file);
+    formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         stateSetter(prev => ({ ...prev, [keyName]: data.url }));
@@ -525,9 +541,9 @@ export default function AdminDestinationsPage() {
     const file = e.target.files[0];
     if (!file) return;
     const formData = new FormData();
-    formData.append('logo', file);
+    formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         handleChapterChange(index, 'image', data.url);
@@ -543,9 +559,9 @@ export default function AdminDestinationsPage() {
     const file = e.target.files[0];
     if (!file) return;
     const formData = new FormData();
-    formData.append('logo', file);
+    formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         handleChapterCardChange(chapterIndex, cardIndex, 'image', data.url);
@@ -561,9 +577,9 @@ export default function AdminDestinationsPage() {
     const file = e.target.files[0];
     if (!file) return;
     const formData = new FormData();
-    formData.append('logo', file);
+    formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         handleWhyCardChange(cardIndex, 'image', data.url);
@@ -959,15 +975,32 @@ export default function AdminDestinationsPage() {
                       <div>
                         {chapter.image && <img src={chapter.image} alt="Preview" className="h-20 object-cover rounded shadow-sm border" />}
                       </div>
-                      <Link
-                        href={`/admin/${chapter.id}`}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors"
-                      >
-                        <span>Page</span>
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={savingChapters}
+                          onClick={() => saveSettings('destinations_chapters', chaptersData, setSavingChapters)}
+                          className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                        >
+                          {savingChapters ? 'Saving...' : 'Save'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => resetChapterContent(index)}
+                          className="px-4 py-2 border border-gray-300 hover:bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg shadow-sm transition"
+                        >
+                          Reset
+                        </button>
+                        <Link
+                          href={chapter.id === 'gange-spiritualite' ? '/admin/gange-bengale' : `/admin/${chapter.id}`}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors"
+                        >
+                          <span>Page</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

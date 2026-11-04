@@ -398,10 +398,10 @@ export default function AdminHomePage() {
     if (!file) return;
 
     const formData = new FormData();
-    formData.append('logo', file);
+    formData.append('image', file);
 
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         stateSetter(prev => ({ ...prev, [keyName]: data.url }));
@@ -591,8 +591,8 @@ export default function AdminHomePage() {
                     const file = e.target.files[0];
                     if (!file) return;
                     const formData = new FormData();
-                    formData.append('logo', file);
-                    const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                    formData.append('image', file);
+                    const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
                     const data = await res.json();
                     if (data.success) {
                       setCollectionData(prev => ({ ...prev, [tripKey]: { ...prev[tripKey], img: data.url } }));
@@ -641,8 +641,8 @@ export default function AdminHomePage() {
                     const file = e.target.files[0];
                     if (!file) return;
                     const formData = new FormData();
-                    formData.append('logo', file);
-                    const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                    formData.append('image', file);
+                    const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
                     const data = await res.json();
                     if (data.success) {
                       setDestinationsData(prev => ({ ...prev, [destKey]: { ...prev[destKey], img: data.url } }));
@@ -699,8 +699,8 @@ export default function AdminHomePage() {
                     const file = e.target.files[0];
                     if (!file) return;
                     const formData = new FormData();
-                    formData.append('logo', file);
-                    const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                    formData.append('image', file);
+                    const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
                     const data = await res.json();
                     if (data.success) {
                       setInspirationData(prev => ({ ...prev, img: data.url }));
@@ -741,8 +741,8 @@ export default function AdminHomePage() {
                     const file = e.target.files[0];
                     if (!file) return;
                     const formData = new FormData();
-                    formData.append('logo', file);
-                    const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                    formData.append('image', file);
+                    const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
                     const data = await res.json();
                     if (data.success) {
                       setEditorialData(prev => ({ ...prev, [rowKey]: { ...prev[rowKey], img: data.url } }));
@@ -1099,9 +1099,9 @@ export default function AdminHomePage() {
                       const file = e.target.files[0];
                       if (!file) return;
                       const formData = new FormData();
-                      formData.append('logo', file);
+                      formData.append('image', file);
                       try {
-                        const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                        const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
                         const data = await res.json();
                         if (data.success) {
                           setWhyData(prev => ({ ...prev, [itemKey]: { ...prev[itemKey], image: data.url } }));

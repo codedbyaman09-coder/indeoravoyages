@@ -33,7 +33,11 @@ export async function POST(request) {
 
     // Revalidate frontend cache
     try {
-      if (key && key.startsWith('page_')) {
+      if (key && key.startsWith('page_inde_du_sud')) {
+        revalidatePath('/inde-du-sud');
+      } else if (key && key.startsWith('page_inde_du_nord')) {
+        revalidatePath('/inde-du-nord');
+      } else if (key && key.startsWith('page_')) {
         const parts = key.split('_');
         if (parts.length >= 2) {
           revalidatePath(`/destination-${parts[1]}`);

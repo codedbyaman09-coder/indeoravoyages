@@ -18,14 +18,14 @@ export const DEFAULT_BANNER = {
   eyebrow: 'VOYAGER AUTREMENT',
   title: 'L’Inde commence là où les itinéraires s’arrêtent.',
   desc: 'Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine.',
-  image: '/postage-strip.jpg',
-  leftImage: '/postage-strip.jpg',
+  image: '',
+  leftImage: '',
   styles: {
-    section: { backgroundColor: '#f6eedb', margin: '-38px auto 25px', padding: '27px 36px 27px 120px', border: '1px solid #ded1b1', borderRadius: '', width: '86%', height: '220px', gap: '32px' },
-    eyebrow: { color: '#946d3e', backgroundColor: '', fontSize: '12px', fontWeight: '', fontFamily: '', textAlign: '', textTransform: '', letterSpacing: '2px', lineHeight: '', margin: '0 0 12px', padding: '', border: '', borderRadius: '', width: '', height: '' },
-    title: { color: '#244330', backgroundColor: '', fontSize: '27px', fontWeight: '', fontFamily: "'Playfair Display', serif", textAlign: '', textTransform: '', letterSpacing: '', lineHeight: '1.22', margin: '0 0 13px', padding: '', border: '', borderRadius: '', width: '', height: '' },
-    desc: { color: '#5a604c', backgroundColor: '', fontSize: '16px', fontWeight: '', fontFamily: "'Playfair Display', serif", textAlign: '', textTransform: '', letterSpacing: '', lineHeight: '1.6', margin: '0', padding: '', border: '', borderRadius: '', width: '', height: '' },
-    image: { margin: '', padding: '', border: '3px double #9c9470', borderRadius: '50%', width: '155px', height: '155px', objectFit: '', objectPosition: '' }
+    section: { backgroundColor: '#f6eedb', margin: '-47px auto 28px', padding: '18px 26px 18px 90px', border: '1px solid #ded1b1', borderRadius: '0px', width: '72.6%', height: '', gap: '25px' },
+    eyebrow: { color: '#946d3e', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '2px', lineHeight: '1.6', margin: '0 0 8px', padding: '0px', border: '', borderRadius: '', width: '', height: '' },
+    title: { color: '#244330', backgroundColor: '', fontSize: '25px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.22', margin: '0 0 9px', padding: '0px', border: '', borderRadius: '', width: '', height: '' },
+    desc: { color: '#5a604c', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.55', margin: '0px', padding: '0px', border: '', borderRadius: '', width: '', height: '' },
+    image: { margin: '0px', padding: '0px', border: '0px', borderRadius: '50%', width: '138px', height: '138px', objectFit: '', objectPosition: '' }
   }
 };
 
@@ -154,7 +154,7 @@ export const DEFAULT_CHAPTERS = [
     eyebrow: 'Rishikesh · Varanasi · Bengale',
     title: 'Suivre le courant. Écouter une ville.',
     desc: 'De l’effervescence des pèlerinages de Varanasi à l’atmosphère littéraire et coloniale de Kolkata. Une Inde plus intense.',
-    link: '/gange-bengale',
+    link: '/gange-spiritualite',
     linkText: 'Découvrir cette région',
     image: '/varanasi-opt-960.webp',
     cards: [

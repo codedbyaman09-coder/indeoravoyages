@@ -5,7 +5,7 @@ import PageBehaviour from "../../_components/PageBehaviour";
 export const metadata: Metadata = {
   title: "Ladakh et Himalaya : histoire, vallées et culture | Indeora",
   description:
-    "Comprendre le Ladakh : géographie, histoire, monastères, Leh, Nubra, Pangong, cuisine et vie locale. Préparer un voyage d’altitude à votre rythme.",
+    "Grands espaces et monastères invitent à ralentir. Un voyage d’altitude demande du temps, une préparation individuelle et un programme adapté aux conditions.",
 };
 
 const behaviour = {
@@ -35,14 +35,123 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+export default function Page({
+  heroData,
+  heroTheme,
+  postageData,
+  postageTheme,
+  navLinks,
+  navTheme,
+  regionData,
+  regionTheme,
+  geographieData,
+  geographieTheme,
+  histoireData,
+  histoireTheme,
+  lieuxData,
+  lieuxTheme,
+  tripsHeaderData,
+  tripsHeaderTheme,
+  saveursData,
+  saveursTheme,
+  vieLocaleData,
+  vieLocaleTheme,
+  preparerData,
+  preparerTheme,
+  reperesData,
+  reperesTheme,
+  cardsData,
+  cardsTheme,
+  ctaData,
+  ctaTheme,
+  whyData,
+  whyTheme
+}: {
+  heroData?: any;
+  heroTheme?: any;
+  postageData?: any;
+  postageTheme?: any;
+  navLinks?: any[];
+  navTheme?: any;
+  regionData?: any;
+  regionTheme?: any;
+  geographieData?: any;
+  geographieTheme?: any;
+  histoireData?: any;
+  histoireTheme?: any;
+  lieuxData?: any;
+  lieuxTheme?: any;
+  tripsHeaderData?: any;
+  tripsHeaderTheme?: any;
+  saveursData?: any;
+  saveursTheme?: any;
+  vieLocaleData?: any;
+  vieLocaleTheme?: any;
+  preparerData?: any;
+  preparerTheme?: any;
+  reperesData?: any;
+  reperesTheme?: any;
+  cardsData?: any[];
+  cardsTheme?: any[];
+  ctaData?: any;
+  ctaTheme?: any;
+  whyData?: any;
+  whyTheme?: any;
+}) {
+  const getStyleObj = (s: any) => {
+    if (!s) return {};
+    const style: Record<string, string> = {};
+    Object.keys(s).forEach((key) => {
+      if (s[key] && s[key] !== '') {
+        style[key] = s[key];
+      }
+    });
+    return style;
+  };
+
+  const defaultLinks = [
+    { label: "La région", url: "#comprendre" },
+    { label: "Géographie", url: "#geographie" },
+    { label: "Histoire", url: "#histoire" },
+    { label: "Lieux à visiter", url: "#lieux" },
+    { label: "Saveurs", url: "#saveurs" },
+    { label: "Vie locale", url: "#vie-locale" },
+    { label: "Préparer le voyage", url: "#preparer" },
+    { label: "Idées de voyage", url: "#idees-voyage" }
+  ];
+
+  const links = navLinks && navLinks.length > 0 ? navLinks : defaultLinks;
+
+    const defaultCards = [
+    {
+      link: "/ladakh-route",
+      image: "/ladakh-opt-960.webp",
+      alt: "Vers le Ladakh, par la route",
+      eyebrow: "Route de montagne",
+      title: "Vers le Ladakh, par la route",
+      desc: "Amritsar, Manali et Jispa jusqu’à Leh.",
+      linkText: "Découvrir ce voyage"
+    },
+    {
+      link: "/ladakh-essentiel",
+      image: "/ladakh-opt-960.webp",
+      alt: "Le Ladakh, l’essentiel",
+      eyebrow: "Vallées & monastères",
+      title: "Le Ladakh, l’essentiel",
+      desc: "Leh, Nubra et Pangong, selon les conditions.",
+      linkText: "Découvrir ce voyage"
+    }
+  ];
+
+  const cards = cardsData && cardsData.length > 0 ? cardsData : defaultCards;
+
   return (
     <>
       <link rel="stylesheet" href={"/style.css"} />
       <link rel="stylesheet" href={"/signature.css"} />
       <link rel="stylesheet" href={"/destination-guide.css"} />
       <link rel="stylesheet" href={"/indeora-chat.css"} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html\", \"name\": \"Ladakh et Himalaya : histoire, vallées et culture | Indeora\", \"description\": \"Comprendre le Ladakh : géographie, histoire, monastères, Leh, Nubra, Pangong, cuisine et vie locale. Préparer un voyage d’altitude à votre rythme.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}, \"keywords\": \"voyage Ladakh, Himalaya indien, culture Ladakh, Leh Nubra Pangong, monastères Ladakh\"}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Himalaya & Ladakh\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html\"}]}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html\", \"name\": \"Ladakh et Himalaya : histoire, vallées et culture | Indeora\", \"description\": \"Découvrez le Tamil Nadu, le Kerala et le Karnataka : histoire, géographie, villes, temples, backwaters, gastronomie et rencontres locales.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}, \"keywords\": \"voyage Ladakh, Himalaya indien, culture Ladakh, Leh Nubra Pangong, monastères Ladakh\"}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Inde du Sud\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/himalaya-ladakh.html\"}]}]}" }} />
       <PageBehaviour {...behaviour} />
       <a className={"skip-link"} href={"#main-content"}>
         {"Aller au contenu"}
@@ -134,418 +243,600 @@ export default function Page() {
         </div>
       </header>
       <main id={"main-content"}>
-        <section className={"page-hero"}>
-          <nav className={"hero-breadcrumbs"} aria-label={"Fil d’Ariane"}>
-            <a href={"/"}>
-              {"Accueil"}
+        <section className={"page-hero"} style={getStyleObj(heroTheme?.section)}>
+          <nav className={"hero-breadcrumbs"} aria-label={"Fil d’Ariane"} style={getStyleObj(heroTheme?.breadcrumbs)}>
+            <a href={"/"} style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
+              {heroData?.breadcrumbHome || "Accueil"}
             </a>
-            <span>
+            <span style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
               {"/"}
             </span>
-            <a href={"/destinations"}>
-              {"Destinations"}
+            <a href={"/destinations"} style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
+              {heroData?.breadcrumbDestinations || "Destinations"}
             </a>
-            <span>
+            <span style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
               {"/"}
             </span>
-            <span>
-              {"Himalaya & Ladakh"}
+            <span style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
+              {heroData?.breadcrumbText || "Himalaya & Ladakh"}
             </span>
           </nav>
-          <img src={"/ladakh-opt-1600.webp"} alt={"L’horizon  prend de la hauteur. "} width={"2048"} height={"1149"} decoding={"async"} fetchPriority={"high"} srcSet={"/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"} sizes={"100vw"} />
-          <div>
-            <p className={"eyebrow"}>
-              {"DESTINATION · Ladakh · Himalaya"}
+          <img
+            src={heroData?.image || "/ladakh-opt-1600.webp"}
+            alt={heroData?.imageAlt || "L’horizon prend de la hauteur."}
+            width={"2048"}
+            height={"1149"}
+            decoding={"async"}
+            fetchPriority={"high"}
+            srcSet={`${heroData?.image || "/ladakh-opt-1600.webp"} 1600w`}
+            sizes={"100vw"}
+            style={getStyleObj(heroTheme?.image)}
+          />
+          <div style={getStyleObj(heroTheme?.content)}>
+            <p className={"eyebrow"} style={getStyleObj(heroTheme?.eyebrow)}>
+              {heroData?.eyebrow || "DESTINATION · Ladakh · Himalaya"}
             </p>
-            <h1>
-              {"L’horizon"}
-              <br />
-              <em>
-                {"prend de la hauteur."}
-              </em>
+            <h1 style={getStyleObj(heroTheme?.title)}>
+              {heroData?.title ? (
+                heroData.title.includes('\n') ? (
+                  heroData.title.split('\n').map((part: string, idx: number) => (
+                    <span key={idx}>
+                      {idx === 0 ? part : <em style={{ color: 'inherit' }}>{part}</em>}
+                      {idx < heroData.title.split('\n').length - 1 && <br />}
+                    </span>
+                  ))
+                ) : (
+                  heroData.title
+                )
+              ) : (
+                <>
+                  {"L’horizon"}
+                  <br />
+                  <em style={{ color: 'inherit' }}>
+                    {"prend de la hauteur."}
+                  </em>
+                </>
+              )}
             </h1>
-            <p>
-              {"Grands espaces et monastères invitent à ralentir. Un voyage d’altitude demande du temps, une préparation individuelle et un programme adapté aux conditions."}
+            <p style={getStyleObj(heroTheme?.desc)}>
+              {heroData?.desc || "Grands espaces et monastères invitent à ralentir. Un voyage d’altitude demande du temps, une préparation individuelle et un programme adapté aux conditions."}
             </p>
           </div>
         </section>
-        <section className={"postage-strip"} aria-label={"Notre signature"}>
-          <div className={"postage-copy"}>
-            <p className={"eyebrow"}>
-              {"VOYAGER AUTREMENT"}
+        <section className={"postage-strip"} aria-label={"Notre signature"} style={getStyleObj(postageTheme?.section)}>
+          <div className={"postage-copy"} style={getStyleObj(postageTheme?.copy)}>
+            <p className={"eyebrow"} style={getStyleObj(postageTheme?.eyebrow)}>
+              {postageData?.eyebrow || "VOYAGER AUTREMENT"}
             </p>
-            <h2>
-              {"L’Inde commence là où les itinéraires s’arrêtent."}
+            <h2 style={getStyleObj(postageTheme?.title)}>
+              {postageData?.title || "L’Inde commence là où les itinéraires s’arrêtent."}
             </h2>
-            <p>
-              {"Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."}
+            <p style={getStyleObj(postageTheme?.desc)}>
+              {postageData?.desc || "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."}
             </p>
           </div>
-          <div className={"postage-seal original-indeora-stamp"} aria-hidden={"true"}>
+          <div className={"postage-seal original-indeora-stamp"} aria-hidden={"true"} style={getStyleObj(postageTheme?.seal)}>
           </div>
         </section>
-        <nav className={"reading-index destination-guide-index"} aria-label={"Sommaire de la destination"}>
-          <a href={"#comprendre"}>
-            {"La région"}
-          </a>
-          <a href={"#geographie"}>
-            {"Géographie"}
-          </a>
-          <a href={"#histoire"}>
-            {"Histoire"}
-          </a>
-          <a href={"#lieux"}>
-            {"Lieux à visiter"}
-          </a>
-          <a href={"#saveurs"}>
-            {"Saveurs"}
-          </a>
-          <a href={"#vie-locale"}>
-            {"Vie locale"}
-          </a>
-          <a href={"#preparer"}>
-            {"Préparer le voyage"}
-          </a>
-          <a href={"#idees-voyage"}>
-            {"Idées de voyage"}
-          </a>
+        <nav className={"reading-index destination-guide-index"} aria-label={"Sommaire de la destination"} style={getStyleObj(navTheme?.nav)}>
+          {links.map((item, idx) => (
+            <a
+              key={idx}
+              href={item.url || "#"}
+              style={getStyleObj(navTheme?.link)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
-        <section className={"page-text section destination-guide"} id={"comprendre"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Le Ladakh, une autre manière d’habiter la montagne."}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"comprendre"}
+          style={getStyleObj(regionTheme?.section)}
+        >
+          {regionData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(regionTheme?.heading)}>
+              <h2 style={getStyleObj(regionTheme?.title)}>
+                {regionData?.title || "Le Ladakh, une autre manière d’habiter la montagne."}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(regionTheme?.photo)}>
+                <img 
+                  src={regionData.image} 
+                  alt={regionData?.imageAlt || regionData?.title || "Le monastère de Thiksey et les montagnes du Ladakh."} 
+                  width={"942"} 
+                  height={"698"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(regionTheme?.image)}
+                />
+                {regionData?.caption && (
+                  <figcaption style={getStyleObj(regionTheme?.caption)}>
+                    {regionData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <h2 style={getStyleObj(regionTheme?.title)}>
+              {regionData?.title || "Le Ladakh, une autre manière d’habiter la montagne."}
             </h2>
-            <figure className={"destination-chapter-photo"}>
-              <img src={"/ladakh-opt-1600.webp"} alt={"Le monastère de Thiksey et les montagnes du Ladakh."} width={"1600"} height={"898"} loading={"lazy"} decoding={"async"} srcSet={"/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"} sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} />
-              <figcaption>
-                {"Le monastère de Thiksey et les montagnes du Ladakh."}
-              </figcaption>
-            </figure>
-          </div>
-          <div>
-            <p>
-              {"Le Ladakh est un territoire de haute altitude du nord de l’Inde. Des vallées cultivées, des montagnes minérales et des monastères composent un paysage qui surprend souvent après les villes du pays. L’eau, les saisons et les distances y déterminent fortement la vie quotidienne. Ce voyage convient aux amateurs de grands espaces, d’histoire et de rencontres, prêts à avancer lentement."}
+          )}
+          <div style={getStyleObj(regionTheme?.content)}>
+            <p style={getStyleObj(regionTheme?.desc1)}>
+              {regionData?.desc1 || "Le Ladakh est un territoire de haute altitude du nord de l’Inde. Des vallées cultivées, des montagnes minérales et des monastères composent un paysage qui surprend souvent après les villes du pays. L’eau, les saisons et les distances y déterminent fortement la vie quotidienne. Ce voyage convient aux amateurs de grands espaces, d’histoire et de rencontres, prêts à avancer lentement."}
             </p>
-            <p>
-              {"L’Himalaya est une vaste chaîne qui traverse plusieurs pays ; le Ladakh n’en représente qu’une partie. Dans nos propositions, une arrivée par la route peut aussi faire découvrir le Punjab et l’Himachal Pradesh avant Leh. Amritsar n’est pas au Ladakh, et Manali se trouve dans l’Himachal Pradesh. Comprendre ces différences aide à choisir entre une traversée et un séjour centré sur les vallées ladakhies."}
+            <p style={getStyleObj(regionTheme?.desc2)}>
+              {regionData?.desc2 || "L’Himalaya est une vaste chaîne qui traverse plusieurs pays ; le Ladakh n’en représente qu’une partie. Dans nos propositions, une arrivée par la route peut aussi faire découvrir le Punjab et l’Himachal Pradesh avant Leh. Amritsar n’est pas au Ladakh, et Manali se trouve dans l’Himachal Pradesh. Comprendre ces différences aide à choisir entre une traversée et un séjour centré sur les vallées ladakhies."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide"} id={"geographie"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Situer les vallées, l’Indus et les hauts plateaux."}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"geographie"}
+          style={getStyleObj(geographieTheme?.section)}
+        >
+          {geographieData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(geographieTheme?.heading)}>
+              <h2 style={getStyleObj(geographieTheme?.title)}>
+                {geographieData?.title || "Situer les vallées, l’Indus et les hauts plateaux."}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(geographieTheme?.photo)}>
+                <img 
+                  src={geographieData.image} 
+                  alt={geographieData?.imageAlt || geographieData?.caption || "La vallée de Nubra : reliefs minéraux et terres habitées."} 
+                  width={"942"} 
+                  height={"576"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(geographieTheme?.image)}
+                />
+                {geographieData?.caption && (
+                  <figcaption style={getStyleObj(geographieTheme?.caption)}>
+                    {geographieData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <h2 style={getStyleObj(geographieTheme?.title)}>
+              {geographieData?.title || "Situer les vallées, l’Indus et les hauts plateaux."}
             </h2>
-            <figure className={"destination-chapter-photo"}>
-              <img src={"/destination-nubra-1200.webp"} alt={"La vallée de Nubra : reliefs minéraux et terres habitées."} width={"1200"} height={"585"} loading={"lazy"} decoding={"async"} srcSet={"/destination-nubra-480.webp 480w, /destination-nubra-960.webp 960w, /destination-nubra-1200.webp 1200w"} sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} />
-              <figcaption>
-                {"La vallée de Nubra : reliefs minéraux et terres habitées."}
-                <a href={"https://commons.wikimedia.org/wiki/File:Nubra_Valley_Landscape.jpg"} target={"_blank"} rel={"noopener noreferrer"}>
-                  {"Photo : Shri 4545 · CC BY-SA 4.0 · recadrage à l’affichage"}
-                </a>
-              </figcaption>
-            </figure>
-          </div>
-          <div>
-            <p>
-              {"L’administration du Ladakh indique une superficie d’environ 59 146 km² pour le territoire qu’elle administre. Le Ladakh est un territoire de l’Union depuis le 31 octobre 2019, séparé de l’ancien État du Jammu-et-Cachemire. Il est voisin de l’Himachal Pradesh au sud et du Jammu-et-Cachemire à l’ouest ; ses zones frontalières au nord et à l’est sont sensibles et certaines limites sont disputées."}
+          )}
+          <div style={getStyleObj(geographieTheme?.content)}>
+            <p style={getStyleObj(geographieTheme?.desc1)}>
+              {geographieData?.desc1 || "L’administration du Ladakh indique une superficie d’environ 59 146 km² pour le territoire qu’elle administre. Le Ladakh est un territoire de l’Union depuis le 31 octobre 2019, séparé de l’ancien État du Jammu-et-Cachemire. Il est voisin de l’Himachal Pradesh au sud et du Jammu-et-Cachemire à l’ouest ; ses zones frontalières au nord et à l’est sont sensibles et certaines limites sont disputées."}
             </p>
-            <p>
-              {"Les reliefs associent Himalaya, chaîne du Ladakh et Karakoram. L’Indus traverse le territoire et nourrit des vallées où se concentrent villages et cultures. La faible pluviométrie explique l’aspect de désert d’altitude. Les torrents issus de la fonte des neiges et les systèmes d’irrigation rendent possibles champs, vergers et jardins dans les endroits habités."}
+            <p style={getStyleObj(geographieTheme?.desc2)}>
+              {geographieData?.desc2 || "Les reliefs associent Himalaya, chaîne du Ladakh et Karakoram. L’Indus traverse le territoire et nourrit des vallées où se concentrent villages et cultures. La faible pluviométrie explique l’aspect de désert d’altitude. Les torrents issus de la fonte des neiges et les systèmes d’irrigation rendent possibles champs, vergers et jardins dans les endroits habités."}
             </p>
-            <p>
-              {"Leh se situe autour de 3 500 mètres d’altitude. La vallée de Nubra, les hauts plateaux du Changthang et le Zanskar ont chacun leurs caractéristiques. Un col élevé n’est pas une attraction à collectionner : son franchissement doit être cohérent avec l’acclimatation, les conditions et le programme. Les kilomètres donnent une idée incomplète des temps de déplacement."}
+            <p style={getStyleObj(geographieTheme?.desc3)}>
+              {geographieData?.desc3 || "Leh se situe autour de 3 500 mètres d’altitude. La vallée de Nubra, les hauts plateaux du Changthang et le Zanskar ont chacun leurs caractéristiques. Un col élevé n’est pas une attraction à collectionner : son franchissement doit être cohérent avec l’acclimatation, les conditions et le programme. Les kilomètres donnent une idée incomplète des temps de déplacement."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide"} id={"histoire"}>
-          <h2>
-            {"Un carrefour entre vallées et routes caravanières."}
-          </h2>
-          <div>
-            <p>
-              {"L’histoire du Ladakh s’est construite dans les échanges entre le Tibet, le Cachemire, l’Asie centrale et les régions du nord de l’Inde. Marchands, voyageurs et populations des vallées ont fait circuler marchandises, langues et pratiques religieuses. Les influences tibétaines ont profondément marqué les arts et les traditions bouddhiques, sans effacer les autres héritages locaux."}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"histoire"}
+          style={getStyleObj(histoireTheme?.section)}
+        >
+          {histoireData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(histoireTheme?.heading)}>
+              <h2 style={getStyleObj(histoireTheme?.title)}>
+                {histoireData?.title || "Un carrefour entre vallées et routes caravanières."}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(histoireTheme?.photo)}>
+                <img 
+                  src={histoireData.image} 
+                  alt={histoireData?.imageAlt || "Histoire du Ladakh"} 
+                  width={"1200"} 
+                  height={"799"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(histoireTheme?.image)}
+                />
+                {histoireData?.caption && (
+                  <figcaption style={getStyleObj(histoireTheme?.caption)}>
+                    {histoireData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <div className={"destination-chapter-heading"} style={{ display: 'block', ...(getStyleObj(histoireTheme?.heading) || {}) }}>
+              <h2 style={getStyleObj(histoireTheme?.title)}>
+                {histoireData?.title || "Un carrefour entre vallées et routes caravanières."}
+              </h2>
+            </div>
+          )}
+          <div style={getStyleObj(histoireTheme?.content)}>
+            <p style={getStyleObj(histoireTheme?.desc1)}>
+              {histoireData?.desc1 || "L’histoire du Ladakh s’est construite dans les échanges entre le Tibet, le Cachemire, l’Asie centrale et les régions du nord de l’Inde. Marchands, voyageurs et populations des vallées ont fait circuler marchandises, langues et pratiques religieuses. Les influences tibétaines ont profondément marqué les arts et les traditions bouddhiques, sans effacer les autres héritages locaux."}
             </p>
-            <p>
-              {"Les dynasties royales, notamment les Namgyal, ont développé palais et monastères. Le palais de Leh rappelle le rôle politique de la ville ; les grands ensembles monastiques montrent l’importance des communautés religieuses. Au XIXe siècle, la région est intégrée au royaume dogra du Jammu-et-Cachemire. L’ouverture au tourisme international en 1974 constitue ensuite une étape importante des transformations contemporaines."}
+            <p style={getStyleObj(histoireTheme?.desc2)}>
+              {histoireData?.desc2 || "Les dynasties royales, notamment les Namgyal, ont développé palais et monastères. Le palais de Leh rappelle le rôle politique de la ville ; les grands ensembles monastiques montrent l’importance des communautés religieuses. Au XIXe siècle, la région est intégrée au royaume dogra du Jammu-et-Cachemire. L’ouverture au tourisme international en 1974 constitue ensuite une étape importante des transformations contemporaines."}
             </p>
-            <p>
-              {"Le Ladakh n’est pas exclusivement bouddhiste. Il accueille aussi d’importantes communautés musulmanes et d’autres traditions, particulièrement dans l’ouest. Leh, Kargil et les villages n’ont pas tous la même histoire ni la même vie culturelle. Une découverte attentive laisse une place à cette diversité et aux enjeux actuels : eau, agriculture, travail saisonnier et évolution du tourisme."}
+            <p style={getStyleObj(histoireTheme?.desc3)}>
+              {histoireData?.desc3 || "Le Ladakh n’est pas exclusivement bouddhiste. Il accueille aussi d’importantes communautés musulmanes et d’autres traditions, particulièrement dans l’ouest. Leh, Kargil et les villages n’ont pas tous la même histoire ni la même vie culturelle. Une découverte attentive laisse une place à cette diversité et aux enjeux actuels : eau, agriculture, travail saisonnier et évolution du tourisme."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide destination-city-chapter"} id={"lieux"}>
-          <h2>
-            {"Les lieux qui donnent du sens au parcours."}
-          </h2>
-          <div>
-            <article>
-              <h3>
-                {"Leh : commencer doucement, puis comprendre la ville."}
+        <section 
+          className={"page-text section destination-guide destination-city-chapter"} 
+          id={"lieux"}
+          style={getStyleObj(lieuxTheme?.section)}
+        >
+          {lieuxData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(lieuxTheme?.heading)}>
+              <h2 style={getStyleObj(lieuxTheme?.title)}>
+                {lieuxData?.title || "Que voir, ville par ville ?"}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(lieuxTheme?.photo)}>
+                <img 
+                  src={lieuxData.image} 
+                  alt={lieuxData?.imageAlt || lieuxData?.title || "Villes et patrimoine"} 
+                  width={"1600"} 
+                  height={"1200"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(lieuxTheme?.image)}
+                />
+                {lieuxData?.caption && (
+                  <figcaption style={getStyleObj(lieuxTheme?.caption)}>
+                    {lieuxData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <div className={"destination-chapter-heading"} style={{ display: 'block', ...(getStyleObj(lieuxTheme?.heading) || {}) }}>
+              <h2 style={getStyleObj(lieuxTheme?.title)}>
+                {lieuxData?.title || "Que voir, ville par ville ?"}
+              </h2>
+            </div>
+          )}
+          <div style={getStyleObj(lieuxTheme?.content)}>
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city1_title || "Leh : premier contact et acclimatation."}
               </h3>
-              <p>
-                {"Le bazar, les ruelles anciennes et le palais permettent de prendre ses repères. On peut découvrir le patrimoine local avec un guide plutôt que multiplier les excursions dès l’arrivée. Le Shanti Stupa offre un panorama, mais les marches et l’effort s’adaptent à votre état et à votre acclimatation. Quelques jours dans la vallée de Leh donnent une meilleure entrée dans le voyage."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city1_desc || "Leh donne une première lecture du Ladakh à travers son palais, ses ruelles et les paysages des environs. Les monuments permettent d’aborder les anciens pouvoirs et les traditions religieuses. Cette étape doit aussi laisser une place au repos : le rythme d’arrivée ne se décide pas uniquement selon les visites souhaitées."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Shey, Thiksey et Hemis : trois lectures du patrimoine bouddhique."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city2_title || "Diskit et la vallée de Nubra : dunes et monastères."}
               </h3>
-              <p>
-                {"Shey évoque l’histoire royale ; Thiksey permet d’approcher architecture, images et organisation monastique ; Hemis est associé à une importante tradition religieuse et à un festival connu. Ces lieux abritent des communautés : les prières, les accès et la photographie obéissent à des règles. Une explication des peintures et des symboles enrichit davantage la visite qu’un passage rapide."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city2_desc || "Le monastère de Diskit constitue un repère culturel dans la vallée de Nubra. Son implantation et les paysages environnants permettent de relier la découverte des traditions bouddhiques à la géographie de cette vallée. Le passage de hauts cols et les conditions d’accès font partie intégrante de la préparation."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Alchi, Basgo et Lamayuru : regarder les détails."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city3_title || "Shey, Thiksey et Hemis : les monastères de la haute vallée de l’Indus."}
               </h3>
-              <p>
-                {"Alchi est particulièrement apprécié pour ses peintures anciennes et son art religieux. Basgo mêle vestiges fortifiés et patrimoine ; Lamayuru associe monastère et reliefs érodés. La vallée de l’Indus offre aussi des villages et des cultures qui permettent de comprendre l’environnement. Ces étapes peuvent constituer une découverte plus progressive avant des déplacements vers des secteurs plus élevés."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city3_desc || "Thiksey rappelle l’architecture du Potala avec ses terrasses étagées face à la vallée. Hemis abrite de riches collections d’art religieux et accueille des danses sacrées renommées. L’ancien palais de Shey témoigne des premières dynasties. Ces étapes s’abordent dans le calme des matins himalayens."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Nubra : villages, dunes et vie agricole."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city4_title || "Alchi, Basgo et Lamayuru : trésors d’art et paysages lunaires."}
               </h3>
-              <p>
-                {"La vallée associe oasis, rivières, reliefs et, près de Hunder, des dunes et des chameaux de Bactriane. Diskit est un repère monastique majeur. Turtuk offre une autre approche des cultures de la vallée, lorsque l’accès est autorisé. Un séjour prend son sens dans les promenades et les échanges, avec l’accord des habitants ; il ne se résume pas à une photographie dans les dunes."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city4_desc || "Les fresques d’Alchi comptent parmi les plus précieux témoignages de l’art kashmiri-tibétain du XIe siècle. Basgo conserve d’anciennes fortifications en pisé, tandis que Lamayuru impressionne par ses formations géologiques spectaculaires au milieu des reliefs arides."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Pangong et Tso Moriri : des lacs dans des milieux fragiles."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city5_title || "Pangong Tso et les lacs d’altitude du Changthang."}
               </h3>
-              <p>
-                {"Pangong est un lac de haute altitude qui s’étend au-delà de la partie accessible côté indien. Tso Moriri se situe dans le Changthang. Lumière et couleurs changent avec la météo, mais ces étapes restent exigeantes en altitude et en distance. Hébergements, eau et gestion des déchets demandent de l’attention. L’accès dépend des autorisations et des conditions ; les deux lacs ne sont pas à ajouter systématiquement."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city5_desc || "S’étendant à plus de 4 200 mètres, le lac Pangong change de teintes selon la lumière du jour. Les plateaux du Changthang offrent une expérience de haute altitude auprès des pasteurs nomades, dans un environnement où la préparation médicale et logistique est primordiale."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Kargil et Zanskar : une autre profondeur de voyage."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city6_title || "Kargil et le Zanskar : au cœur des vallées isolées."}
               </h3>
-              <p>
-                {"Kargil ouvre une lecture différente du Ladakh, de ses communautés et de ses échanges. Le Zanskar propose vallées, villages et monastères, mais nécessite un programme spécifique. Les routes, les saisons et les distances peuvent rendre un court séjour trop serré. Ces régions se découvrent mieux comme un choix central que comme une extension improvisée."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city6_desc || "Kargil offre une lecture du Ladakh différente de celle de Leh, à la rencontre de traditions plurielles. Le Zanskar, longtemps accessible uniquement à pied ou par des pistes exigeantes, dévoile des monastères perchés et une vie pastorale d’une grande authenticité."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Manali et Jispa : la route est déjà un voyage."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city7_title || "Manali, Jispa et la grande traversée himalayenne."}
               </h3>
-              <p>
-                {"Une approche depuis Manali traverse l’Himachal Pradesh et des paysages de haute montagne avant de rejoindre le Ladakh. Les nuits et les étapes doivent être étudiées avec soin. Cette liaison est saisonnière et peut subir fermetures ou retards. Une arrivée par avion à Leh constitue une autre formule ; aucune des deux ne dispense d’un temps d’acclimatation adapté."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city7_desc || "Rejoindre Leh par la route depuis l’Himachal Pradesh permet une montée graduelle à travers les vallées verdoyantes de Kullu, les forêts de pins, puis les cols lunaires de Baralacha La et Tanglang La, pour une aventure au rythme des saisons montagnardes."}
               </p>
             </article>
+            {lieuxData?.city8_title && (
+              <article style={getStyleObj(lieuxTheme?.article)}>
+                <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                  {lieuxData.city8_title}
+                </h3>
+                <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                  {lieuxData?.city8_desc}
+                </p>
+              </article>
+            )}
           </div>
         </section>
-        <section className={"section"} id={"idees-voyage"}>
-          <div className={"section-heading"}>
+        <section className={"section"} id={"idees-voyage"} style={getStyleObj(tripsHeaderTheme?.section)}>
+          <div className={"section-heading"} style={getStyleObj(tripsHeaderTheme?.heading)}>
             <div>
-              <p className={"eyebrow"}>
-                {"POUR IMAGINER VOTRE PARCOURS"}
+              <p className={"eyebrow"} style={getStyleObj(tripsHeaderTheme?.eyebrow)}>
+                {tripsHeaderData?.eyebrow || "POUR IMAGINER VOTRE PARCOURS"}
               </p>
-              <h2>
-                {"Deux idées de voyage dans cette région."}
+              <h2 style={getStyleObj(tripsHeaderTheme?.title)}>
+                {tripsHeaderData?.title || "Deux idées de voyage dans cette région."}
               </h2>
             </div>
           </div>
           <div className={"page-cards"}>
-            <a className={"page-card"} href={"/ladakh-route"}>
-              <img src={"/ladakh-opt-960.webp"} alt={"Vers le Ladakh, par la route"} loading={"lazy"} width={"2048"} height={"1149"} decoding={"async"} srcSet={"/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"} sizes={"(max-width: 700px) calc(100vw - 44px), 50vw"} />
-              <div>
-                <p className={"eyebrow"}>
-                  {"Route de montagne"}
-                </p>
-                <h3>
-                  {"Vers le Ladakh, par la route"}
-                </h3>
-                <p>
-                  {"Amritsar, Manali et Jispa jusqu’à Leh."}
-                </p>
-                <span className={"text-link"}>
-                  {"Découvrir ce voyage"}
-                </span>
-              </div>
-            </a>
-            <a className={"page-card"} href={"/ladakh-essentiel"}>
-              <img src={"/ladakh-opt-960.webp"} alt={"Le Ladakh, l’essentiel"} loading={"lazy"} width={"2048"} height={"1149"} decoding={"async"} srcSet={"/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"} sizes={"(max-width: 700px) calc(100vw - 44px), 50vw"} />
-              <div>
-                <p className={"eyebrow"}>
-                  {"Vallées & monastères"}
-                </p>
-                <h3>
-                  {"Le Ladakh, l’essentiel"}
-                </h3>
-                <p>
-                  {"Leh, Nubra et Pangong, selon les conditions."}
-                </p>
-                <span className={"text-link"}>
-                  {"Découvrir ce voyage"}
-                </span>
-              </div>
-            </a>
+            {cards.map((card, idx) => {
+              const theme = cardsTheme?.[idx];
+              return (
+                <a key={idx} className={"page-card"} href={card.link || "#"} style={getStyleObj(theme?.card)}>
+                  <img
+                    src={card.image || "/kerala-opt-960.webp"}
+                    alt={card.alt || card.title}
+                    loading={"lazy"}
+                    width={"4032"}
+                    height={"2688"}
+                    decoding={"async"}
+                    srcSet={`${card.image || "/kerala-opt-960.webp"} 960w`}
+                    sizes={"(max-width: 700px) calc(100vw - 44px), 50vw"}
+                    style={getStyleObj(theme?.image)}
+                  />
+                  <div style={getStyleObj(theme?.content)}>
+                    <p className={"eyebrow"} style={getStyleObj(theme?.eyebrow)}>
+                      {card.eyebrow}
+                    </p>
+                    <h3 style={getStyleObj(theme?.title)}>
+                      {card.title}
+                    </h3>
+                    <p style={getStyleObj(theme?.desc)}>
+                      {card.desc}
+                    </p>
+                    <span className={"text-link"} style={getStyleObj(theme?.link)}>
+                      {card.linkText || "Découvrir ce voyage"}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
-        <section className={"page-text section destination-guide"} id={"saveurs"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Les saveurs des vallées."}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"saveurs"}
+          style={getStyleObj(saveursTheme?.section)}
+        >
+          <div className={"destination-chapter-heading"} style={getStyleObj(saveursTheme?.heading)}>
+            <h2 style={getStyleObj(saveursTheme?.title)}>
+              {saveursData?.title || "Les saveurs des vallées."}
             </h2>
-            <figure className={"destination-chapter-photo destination-meal-photo"}>
-              <img src={"/meal-himalaya-ladakh-1200.webp"} srcSet={"/meal-himalaya-ladakh-480.webp 480w, /meal-himalaya-ladakh-960.webp 960w, /meal-himalaya-ladakh-1200.webp 1200w"} sizes={"(max-width: 700px) calc(100vw - 44px), 40vw"} alt={"Thukpa photographié à Leh, au Ladakh : une soupe de nouilles tibétaine partagée par les cuisines de l’Himalaya."} width={"1200"} height={"795"} loading={"lazy"} decoding={"async"} />
-              <figcaption>
-                {"Thukpa photographié à Leh, au Ladakh : une soupe de nouilles tibétaine partagée par les cuisines de l’Himalaya."}
-                <a href={"https://commons.wikimedia.org/wiki/File:Thukpa_(27989841733).jpg"} target={"_blank"} rel={"noopener noreferrer"}>
-                  {"Photo : Ashwin Kumar · CC BY-SA 2.0 · format WebP"}
-                </a>
+            <figure className={"destination-chapter-photo destination-meal-photo"} style={getStyleObj(saveursTheme?.photo)}>
+              <img 
+                src={saveursData?.image || "/meal-himalaya-ladakh-1200.webp"} 
+                alt={saveursData?.imageAlt || "Thukpa photographié à Leh, au Ladakh : une soupe de nouilles tibétaine partagée par les cuisines de l’Himalaya."} 
+                width={"1200"} 
+                height={"900"} 
+                loading={"lazy"} 
+                decoding={"async"} 
+                style={getStyleObj(saveursTheme?.image)}
+              />
+              <figcaption style={getStyleObj(saveursTheme?.caption)}>
+                {saveursData?.caption || "Thukpa photographié à Leh, au Ladakh : une soupe de nouilles tibétaine partagée par les cuisines de l’Himalaya."}
+                {saveursData?.creditText && (
+                  saveursData?.creditLink ? (
+                    <a href={saveursData.creditLink} target={"_blank"} rel={"noopener noreferrer"} style={getStyleObj(saveursTheme?.creditLink)}>
+                      {saveursData.creditText}
+                    </a>
+                  ) : (
+                    <span>{saveursData.creditText}</span>
+                  )
+                )}
+                {!saveursData?.creditText && (
+                  <a href={"https://commons.wikimedia.org/wiki/File:Thukpa_(27989841733).jpg"} target={"_blank"} rel={"noopener noreferrer"}>
+                    {"Photo : Ashwin Kumar · CC BY-SA 2.0 · format WebP"}
+                  </a>
+                )}
               </figcaption>
             </figure>
           </div>
-          <div>
-            <p>
-              {"La thukpa, soupe de nouilles, et les momos font partie des plats que les voyageurs rencontrent souvent. Les skyu, à base de pâte et de légumes, donnent une autre approche de la cuisine ladakhie. L’orge et la tsampa rappellent les cultures adaptées au milieu ; abricots et produits des vergers sont présents dans plusieurs vallées. Les recettes et les pratiques varient entre familles et communautés."}
+          <div style={getStyleObj(saveursTheme?.content)}>
+            <p style={getStyleObj(saveursTheme?.desc1)}>
+              {saveursData?.desc1 || "La thukpa, soupe de nouilles, et les momos font partie des plats que les voyageurs rencontrent souvent. Les skyu, à base de pâte et de légumes, donnent une autre approche de la cuisine ladakhie. L’orge et la tsampa rappellent les cultures adaptées au milieu ; abricots et produits des vergers sont présents dans plusieurs vallées. Les recettes et les pratiques varient entre familles et communautés."}
             </p>
-            <p>
-              {"Un thé, un repas préparé dans une maison ou une visite de ferme, lorsqu’ils sont organisés avec les habitants, permettent de comprendre le lien entre cuisine et saisons. Demandez ce qui est cultivé sur place plutôt que de chercher seulement un plat « typique ». La disponibilité de certains ingrédients et le confort des adresses changent selon les secteurs et la période."}
+            <p style={getStyleObj(saveursTheme?.desc2)}>
+              {saveursData?.desc2 || "Un thé, un repas préparé dans une maison ou une visite de ferme, lorsqu’ils sont organisés avec les habitants, permettent de comprendre le lien entre cuisine et saisons. Demandez ce qui est cultivé sur place plutôt que de chercher seulement un plat « typique ». La disponibilité de certains ingrédients et le confort des adresses changent selon les secteurs et la période."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide destination-culture-chapter"} id={"vie-locale"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Une culture vivante, au-delà des monastères."}
+        <section 
+          className={"page-text section destination-guide destination-culture-chapter"} 
+          id={"vie-locale"}
+          style={getStyleObj(vieLocaleTheme?.section)}
+        >
+          <div className={"destination-chapter-heading"} style={getStyleObj(vieLocaleTheme?.heading)}>
+            <h2 style={getStyleObj(vieLocaleTheme?.title)}>
+              {vieLocaleData?.title || "Une culture vivante, au-delà des monastères."}
             </h2>
-            <figure className={"destination-chapter-photo destination-culture-photo"}>
-              <img src={"/culture-himalaya-ladakh-1200.webp"} srcSet={"/culture-himalaya-ladakh-480.webp 480w, /culture-himalaya-ladakh-960.webp 960w, /culture-himalaya-ladakh-1200.webp 1200w"} sizes={"(max-width: 700px) calc(100vw - 44px), 44vw"} alt={"Danses masquées au festival de Hemis, au Ladakh."} width={"1200"} height={"900"} loading={"lazy"} decoding={"async"} />
-              <figcaption>
-                {"Danses masquées au festival de Hemis, au Ladakh."}
-                <a href={"https://commons.wikimedia.org/wiki/File:Reverie_-_Sarang_Deshpande.jpg"} target={"_blank"} rel={"noopener noreferrer"}>
-                  {"Photo : Sdesh (Sarang Deshpande) · CC BY-SA 4.0 · format WebP"}
-                </a>
+            <figure className={"destination-chapter-photo"} style={getStyleObj(vieLocaleTheme?.photo1)}>
+              <img 
+                src={vieLocaleData?.image1 || "/culture-himalaya-ladakh-1200.webp"} 
+                alt={vieLocaleData?.image1Alt || "Danses masquées au festival de Hemis, au Ladakh."} 
+                width={"1200"} 
+                height={"700"} 
+                loading={"lazy"} 
+                decoding={"async"} 
+                style={getStyleObj(vieLocaleTheme?.image1)}
+              />
+              <figcaption style={getStyleObj(vieLocaleTheme?.caption1)}>
+                {vieLocaleData?.caption1 || "Danses masquées au festival de Hemis, au Ladakh."}
               </figcaption>
             </figure>
+            {vieLocaleData?.image2 && (
+              <figure className={"destination-chapter-photo destination-culture-photo"} style={getStyleObj(vieLocaleTheme?.photo2)}>
+                <img 
+                  src={vieLocaleData.image2} 
+                  alt={vieLocaleData?.image2Alt || "Culture et traditions au Ladakh"} 
+                  width={"1200"} 
+                  height={"873"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  style={getStyleObj(vieLocaleTheme?.image2)}
+                />
+                {vieLocaleData?.caption2 && (
+                  <figcaption style={getStyleObj(vieLocaleTheme?.caption2)}>
+                    {vieLocaleData.caption2}
+                  </figcaption>
+                )}
+              </figure>
+            )}
           </div>
-          <div>
-            <p>
-              {"Les moulins à prières, les stupas et les murs de mani font partie du paysage religieux. Leurs usages s’expliquent avec respect ; on suit les consignes locales plutôt que de les traiter comme des accessoires. Les festivals peuvent inclure danses et cérémonies, mais ils sont d’abord des événements pour les communautés. Les dates se vérifient chaque année."}
+          <div style={getStyleObj(vieLocaleTheme?.content)}>
+            <p style={getStyleObj(vieLocaleTheme?.desc1)}>
+              {vieLocaleData?.desc1 || "Les moulins à prières, les stupas et les murs de mani font partie du paysage religieux. Leurs usages s’expliquent avec respect ; on suit les consignes locales plutôt que de les traiter comme des accessoires. Les festivals peuvent inclure danses et cérémonies, mais ils sont d’abord des événements pour les communautés. Les dates se vérifient chaque année."}
             </p>
-            <p>
-              {"L’agriculture irriguée, l’élevage, le travail de la laine et les échanges entre villages racontent une autre dimension du Ladakh. Une promenade accompagnée dans un village peut permettre de voir l’organisation des champs et de l’eau. Demandez avant toute photographie et choisissez des rencontres consenties. Limiter les déchets et utiliser l’eau avec mesure a ici un effet concret."}
+            <p style={getStyleObj(vieLocaleTheme?.desc2)}>
+              {vieLocaleData?.desc2 || "L’agriculture irriguée, l’élevage, le travail de la laine et les échanges entre villages racontent une autre dimension du Ladakh. Une promenade accompagnée dans un village peut permettre de voir l’organisation des champs et de l’eau. Demandez avant toute photographie et choisissez des rencontres consenties. Limiter les déchets et utiliser l’eau avec mesure a ici un effet concret."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide"} id={"preparer"}>
-          <h2>
-            {"Préparer l’altitude et choisir la saison."}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"preparer"}
+          style={getStyleObj(preparerTheme?.section)}
+        >
+          <h2 style={getStyleObj(preparerTheme?.title)}>
+            {preparerData?.title || "Préparer l’altitude et choisir la saison."}
           </h2>
-          <div>
-            <p>
-              {"L’été, souvent de juin à septembre, est la période la plus simple pour de nombreux circuits, mais la route depuis Manali et chaque secteur suivent leurs propres conditions. Mai et octobre peuvent convenir à certaines découvertes avec davantage de froid et de contraintes. L’hiver nécessite une proposition spécifique : hébergements, routes et activités ne fonctionnent pas comme en été."}
+          <div style={getStyleObj(preparerTheme?.content)}>
+            <p style={getStyleObj(preparerTheme?.desc1)}>
+              {preparerData?.desc1 || "L’été, souvent de juin à septembre, est la période la plus simple pour de nombreux circuits, mais la route depuis Manali et chaque secteur suivent leurs propres conditions. Mai et octobre peuvent convenir à certaines découvertes avec davantage de froid et de contraintes. L’hiver nécessite une proposition spécifique : hébergements, routes et activités ne fonctionnent pas comme en été."}
             </p>
-            <p>
-              {"Un séjour d’environ dix à quatorze jours laisse plus de place à la vallée de Leh et à une sélection d’autres secteurs. À l’arrivée à Leh, prévoyez au moins 48 heures de repos complet avant de partir vers des secteurs plus élevés, conformément à l’avis du tourisme local. Demandez aussi un avis médical individualisé avant un voyage d’altitude. Notre programme tient compte de l’acclimatation, sans promettre qu’elle supprime tous les risques. Autorisations, accès, météo et liaisons sont vérifiés avant confirmation ; des étapes peuvent être adaptées sur place."}
+            <p style={getStyleObj(preparerTheme?.desc2)}>
+              {preparerData?.desc2 || "Un séjour d’environ dix à quatorze jours laisse plus de place à la vallée de Leh et à une sélection d’autres secteurs. À l’arrivée à Leh, prévoyez au moins 48 heures de repos complet avant de partir vers des secteurs plus élevés, conformément à l’avis du tourisme local. Demandez aussi un avis médical individualisé avant un voyage d’altitude. Notre programme tient compte de l’acclimatation, sans promettre qu’elle supprime tous les risques. Autorisations, accès, météo et liaisons sont vérifiés avant confirmation ; des étapes peuvent être adaptées sur place."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide destination-guide-sources"} id={"reperes"}>
-          <h2>
-            {"Pour approfondir votre découverte."}
+        <section 
+          className={"page-text section destination-guide destination-guide-sources"} 
+          id={"reperes"}
+          style={getStyleObj(reperesTheme?.section)}
+        >
+          <h2 style={getStyleObj(reperesTheme?.title)}>
+            {reperesData?.title || "Pour approfondir votre découverte."}
           </h2>
-          <div>
-            <p>
-              {"Ces repères s’appuient notamment sur les organismes publics du tourisme et du patrimoine. Les accès, les horaires et les conditions saisonnières sont vérifiés pour votre parcours."}
+          <div style={getStyleObj(reperesTheme?.content)}>
+            <p style={getStyleObj(reperesTheme?.desc)}>
+              {reperesData?.desc || "Ces repères s’appuient notamment sur les organismes publics du tourisme et du patrimoine. Les accès, les horaires et les conditions saisonnières sont vérifiés pour votre parcours."}
             </p>
-            <nav aria-label={"Sources et guides utiles"}>
-              <a href={"https://ladakh.gov.in/public-works-department/"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Ladakh : territoire et superficie"}
-              </a>
-              <a href={"https://leh.nic.in/about-district/history/"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Leh : histoire"}
-              </a>
-              <a href={"https://ladakh.gov.in/tourism/"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Tourisme et accès"}
-              </a>
-              <a href={"https://heritage.ladakh.gov.in/"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Patrimoine ladakhi"}
-              </a>
-              <a href={"/quand-partir-inde"}>
-                {"Quand partir en Inde ?"}
-              </a>
-              <a href={"/conseils-pratiques"}>
-                {"Conseils pratiques pour votre voyage"}
-              </a>
+            <nav aria-label={"Sources et guides utiles"} style={getStyleObj(reperesTheme?.nav)}>
+              {(reperesData?.links && reperesData.links.length > 0 ? reperesData.links : [
+                { label: "Ladakh · vue d’ensemble", url: "https://www.incredibleindia.gov.in/en/ladakh", external: true },
+                { label: "Leh, histoire et premiers repères", url: "https://www.incredibleindia.gov.in/en/ladakh/leh", external: true },
+                { label: "Diskit et la vallée de Nubra", url: "https://www.incredibleindia.gov.in/en/ladakh/leh/diskit-monastery", external: true },
+                { label: "Shanti Stupa, au-dessus de Leh", url: "https://www.incredibleindia.gov.in/en/ladakh/leh/shanti-stupa", external: true },
+                { label: "Kargil, une autre vallée du Ladakh", url: "https://www.incredibleindia.gov.in/en/ladakh/kargil", external: true },
+                { label: "Quand partir en Inde ?", url: "/quand-partir-inde", external: false },
+                { label: "Conseils pratiques pour votre voyage", url: "/conseils-pratiques", external: false }
+              ]).map((linkItem: any, idx: number) => (
+                <a 
+                  key={idx} 
+                  href={linkItem.url} 
+                  target={linkItem.external ? "_blank" : undefined} 
+                  rel={linkItem.external ? "noopener noreferrer" : undefined}
+                  style={getStyleObj(reperesTheme?.link)}
+                >
+                  {linkItem.label}
+                </a>
+              ))}
             </nav>
           </div>
         </section>
-        <section className={"page-cta section"}>
-          <p className={"eyebrow"}>
-            {"LA SUITE S’ÉCRIT AVEC VOUS"}
+        <section className={"page-cta section"} style={getStyleObj(ctaTheme?.section)}>
+          <p className={"eyebrow"} style={getStyleObj(ctaTheme?.eyebrow)}>
+            {ctaData?.eyebrow || "LA SUITE S’ÉCRIT AVEC VOUS"}
           </p>
-          <h2>
-            {"Et si nous en parlions ?"}
+          <h2 style={getStyleObj(ctaTheme?.title)}>
+            {ctaData?.title || "Et si nous en parlions ?"}
           </h2>
-          <p>
-            {"Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent."}
+          <p style={getStyleObj(ctaTheme?.desc)}>
+            {ctaData?.desc || "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent."}
           </p>
-          <a className={"button gold"} href={"/creer-mon-voyage?envie=Ladakh%20%C2%B7%20Himalaya"}>
-            {"Créons votre voyage"}
+          <a
+            className={"button gold"}
+            href={ctaData?.buttonLink || "/creer-mon-voyage?envie=Himalaya%20%26%20Ladakh"}
+            style={getStyleObj(ctaTheme?.button)}
+          >
+            {ctaData?.buttonText || "Créons votre voyage"}
           </a>
         </section>
-        <section className={"why-indeora section"} aria-label={"Pourquoi voyager avec Indeora"}>
-          <div className={"why-heading"}>
+        <section className={"why-indeora section"} aria-label={"Pourquoi voyager avec Indeora"} style={getStyleObj(whyTheme?.section)}>
+          <div className={"why-heading"} style={getStyleObj(whyTheme?.heading)}>
             <div>
-              <p className={"eyebrow"}>
-                {"L’ATTENTION INDEORA"}
+              <p className={"eyebrow"} style={getStyleObj(whyTheme?.eyebrow)}>
+                {whyData?.eyebrow || "L’ATTENTION INDEORA"}
               </p>
-              <h2>
-                {"Pourquoi voyager "}
-                <em>
-                  {"avec Indeora ?"}
+              <h2 style={getStyleObj(whyTheme?.title)}>
+                {whyData?.title_start || "Pourquoi voyager "}
+                <em style={getStyleObj(whyTheme?.titleEm)}>
+                  {whyData?.title_em || "avec Indeora ?"}
                 </em>
               </h2>
             </div>
-            <a className={"text-link"} href={"/a-propos"}>
-              {"Rencontrer notre équipe →"}
+            <a className={"text-link"} href={whyData?.linkUrl || "/a-propos"} style={getStyleObj(whyTheme?.link)}>
+              {whyData?.linkText || "Rencontrer notre équipe →"}
             </a>
           </div>
-          <div className={"why-grid"}>
-            <article>
-              <span className={"why-illustration why-illustration-1"} aria-hidden={"true"}>
+          <div className={"why-grid"} style={getStyleObj(whyTheme?.grid)}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-1"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Experts locaux"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box1_title || "Experts locaux"}
               </h3>
-              <p>
-                {"Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box1_desc || "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
               </p>
             </article>
-            <article>
-              <span className={"why-illustration why-illustration-2"} aria-hidden={"true"}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-2"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Voyages sur mesure"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box2_title || "Voyages sur mesure"}
               </h3>
-              <p>
-                {"Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box2_desc || "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
               </p>
             </article>
-            <article>
-              <span className={"why-illustration why-illustration-3"} aria-hidden={"true"}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-3"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Guides privés"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box3_title || "Guides privés"}
               </h3>
-              <p>
-                {"Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box3_desc || "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
               </p>
             </article>
-            <article>
-              <span className={"why-illustration why-illustration-4"} aria-hidden={"true"}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-4"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Assistance voyage 24h/24 et 7j/7"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"}
               </h3>
-              <p>
-                {"Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box4_desc || "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
               </p>
             </article>
           </div>
@@ -673,42 +964,25 @@ export default function Page() {
           </a>
         </div>
         <div className={"footer-bottom"}>
-          <div className={"footer-meta"}>
-            <p>
-              {"© 2026 Indeora Voyages Private Limited · Tous droits réservés"}
-            </p>
-            <a href={"https://www.indeoravoyages.com"} target={"_blank"} rel={"noopener"}>
-              {"indeoravoyages.com"}
-            </a>
-            <span>
-              {"FR · Français"}
-            </span>
-          </div>
-          <nav className={"footer-legal-nav"} aria-label={"Informations et liens légaux"}>
-            <a href={"/plan-du-site"}>
-              {"Plan du site"}
+          <p>
+            {"© 2026 Indeora Voyages. Tous droits réservés."}
+          </p>
+          <nav aria-label={"Informations légales"}>
+            <a href={"/mentions-legales-cgu"}>
+              {"Mentions légales"}
             </a>
             <a href={"/conditions-de-voyage"}>
-              {"Conditions de vente"}
+              {"Conditions de voyage"}
             </a>
             <a href={"/cookies"}>
               {"Cookies"}
             </a>
-            <a href={"/mentions-legales-cgu"}>
-              {"Mentions légales & CGU"}
-            </a>
-            <button type={"button"} className={"cookie-settings-link"}>
-              {"Préférences cookies"}
-            </button>
           </nav>
         </div>
-        <details className={"credits"}>
+        <details className={"footer-credits"}>
           <summary>
             {"Crédits photographiques"}
           </summary>
-          <p>
-            {"Portraits, visuels yoga et carte : repris du site Indeora Voyages fourni comme référence. Visuels illustratifs pour les séjours de bien-être."}
-          </p>
           <p>
             {"Photographies additionnelles recadrées : Ladakh, "}
             <a href={"https://commons.wikimedia.org/wiki/File:Thiksey_Monastery,_Ladakh,_India_(2011).jpg"}>

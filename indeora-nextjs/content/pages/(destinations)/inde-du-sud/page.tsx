@@ -35,7 +35,116 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+export default function Page({
+  heroData,
+  heroTheme,
+  postageData,
+  postageTheme,
+  navLinks,
+  navTheme,
+  regionData,
+  regionTheme,
+  geographieData,
+  geographieTheme,
+  histoireData,
+  histoireTheme,
+  lieuxData,
+  lieuxTheme,
+  tripsHeaderData,
+  tripsHeaderTheme,
+  saveursData,
+  saveursTheme,
+  vieLocaleData,
+  vieLocaleTheme,
+  preparerData,
+  preparerTheme,
+  reperesData,
+  reperesTheme,
+  cardsData,
+  cardsTheme,
+  ctaData,
+  ctaTheme,
+  whyData,
+  whyTheme
+}: {
+  heroData?: any;
+  heroTheme?: any;
+  postageData?: any;
+  postageTheme?: any;
+  navLinks?: any[];
+  navTheme?: any;
+  regionData?: any;
+  regionTheme?: any;
+  geographieData?: any;
+  geographieTheme?: any;
+  histoireData?: any;
+  histoireTheme?: any;
+  lieuxData?: any;
+  lieuxTheme?: any;
+  tripsHeaderData?: any;
+  tripsHeaderTheme?: any;
+  saveursData?: any;
+  saveursTheme?: any;
+  vieLocaleData?: any;
+  vieLocaleTheme?: any;
+  preparerData?: any;
+  preparerTheme?: any;
+  reperesData?: any;
+  reperesTheme?: any;
+  cardsData?: any[];
+  cardsTheme?: any[];
+  ctaData?: any;
+  ctaTheme?: any;
+  whyData?: any;
+  whyTheme?: any;
+}) {
+  const getStyleObj = (s: any) => {
+    if (!s) return {};
+    const style: Record<string, string> = {};
+    Object.keys(s).forEach((key) => {
+      if (s[key] && s[key] !== '') {
+        style[key] = s[key];
+      }
+    });
+    return style;
+  };
+
+  const defaultLinks = [
+    { label: "La région", url: "#comprendre" },
+    { label: "Géographie", url: "#geographie" },
+    { label: "Histoire", url: "#histoire" },
+    { label: "Lieux à visiter", url: "#lieux" },
+    { label: "Saveurs", url: "#saveurs" },
+    { label: "Vie locale", url: "#vie-locale" },
+    { label: "Préparer le voyage", url: "#preparer" },
+    { label: "Idées de voyage", url: "#idees-voyage" }
+  ];
+
+  const links = navLinks && navLinks.length > 0 ? navLinks : defaultLinks;
+
+  const defaultCards = [
+    {
+      link: "/parfums-du-sud",
+      image: "/kerala-opt-960.webp",
+      alt: "Du Tamil Nadu au Kerala",
+      eyebrow: "12 jours suggérés",
+      title: "Du Tamil Nadu au Kerala",
+      desc: "Des temples aux backwaters, entre culture et douceur.",
+      linkText: "Découvrir ce voyage"
+    },
+    {
+      link: "/karnataka",
+      image: "/artisan-reference-opt-946.webp",
+      alt: "Le Karnataka, terres de royaumes",
+      eyebrow: "Voyage à personnaliser",
+      title: "Le Karnataka, terres de royaumes",
+      desc: "Mysore, Coorg et Hampi, avant Goa.",
+      linkText: "Découvrir ce voyage"
+    }
+  ];
+
+  const cards = cardsData && cardsData.length > 0 ? cardsData : defaultCards;
+
   return (
     <>
       <link rel="stylesheet" href={"/style.css"} />
@@ -134,446 +243,615 @@ export default function Page() {
         </div>
       </header>
       <main id={"main-content"}>
-        <section className={"page-hero"}>
-          <nav className={"hero-breadcrumbs"} aria-label={"Fil d’Ariane"}>
-            <a href={"/"}>
-              {"Accueil"}
+        <section className={"page-hero"} style={getStyleObj(heroTheme?.section)}>
+          <nav className={"hero-breadcrumbs"} aria-label={"Fil d’Ariane"} style={getStyleObj(heroTheme?.breadcrumbs)}>
+            <a href={"/"} style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
+              {heroData?.breadcrumbHome || "Accueil"}
             </a>
             <span>
               {"/"}
             </span>
-            <a href={"/destinations"}>
-              {"Destinations"}
+            <a href={"/destinations"} style={heroTheme?.breadcrumbs?.color ? { color: heroTheme.breadcrumbs.color } : undefined}>
+              {heroData?.breadcrumbDestinations || "Destinations"}
             </a>
             <span>
               {"/"}
             </span>
             <span>
-              {"Inde du Sud"}
+              {heroData?.breadcrumbText || "Inde du Sud"}
             </span>
           </nav>
-          <img src={"/kerala-opt-1600.webp"} alt={"L’Inde des eaux  et des temples. "} width={"4032"} height={"2688"} decoding={"async"} fetchPriority={"high"} srcSet={"/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w"} sizes={"100vw"} />
-          <div>
-            <p className={"eyebrow"}>
-              {"DESTINATION · Tamil Nadu · Kerala · Karnataka"}
+          <img
+            src={heroData?.image || "/kerala-opt-1600.webp"}
+            alt={heroData?.imageAlt || "L’Inde des eaux et des temples."}
+            width={"4032"}
+            height={"2688"}
+            decoding={"async"}
+            fetchPriority={"high"}
+            srcSet={`${heroData?.image || "/kerala-opt-1600.webp"} 1600w`}
+            sizes={"100vw"}
+            style={getStyleObj(heroTheme?.image)}
+          />
+          <div style={getStyleObj(heroTheme?.content)}>
+            <p className={"eyebrow"} style={getStyleObj(heroTheme?.eyebrow)}>
+              {heroData?.eyebrow || "DESTINATION · Tamil Nadu · Kerala · Karnataka"}
             </p>
-            <h1>
-              {"L’Inde des eaux"}
-              <br />
-              <em>
-                {"et des temples."}
-              </em>
+            <h1 style={getStyleObj(heroTheme?.title)}>
+              {heroData?.title ? (
+                heroData.title.includes('et') ? (
+                  <>
+                    {heroData.title.split('et')[0]}
+                    <br />
+                    <em style={{ color: 'inherit' }}>{`et${heroData.title.split('et').slice(1).join('et')}`}</em>
+                  </>
+                ) : (
+                  heroData.title
+                )
+              ) : (
+                <>
+                  {"L’Inde des eaux"}
+                  <br />
+                  <em style={{ color: 'inherit' }}>
+                    {"et des temples."}
+                  </em>
+                </>
+              )}
             </h1>
-            <p>
-              {"Au Sud, les cultures et les paysages changent d’une étape à l’autre. Temples vivants, maisons de caractère, collines et backwaters invitent à varier les découvertes."}
+            <p style={getStyleObj(heroTheme?.desc)}>
+              {heroData?.desc || "Au Sud, les cultures et les paysages changent d’une étape à l’autre. Temples vivants, maisons de caractère, collines et backwaters invitent à varier les découvertes."}
             </p>
           </div>
         </section>
-        <section className={"postage-strip"} aria-label={"Notre signature"}>
-          <div className={"postage-copy"}>
-            <p className={"eyebrow"}>
-              {"VOYAGER AUTREMENT"}
+        <section className={"postage-strip"} aria-label={"Notre signature"} style={getStyleObj(postageTheme?.section)}>
+          <div className={"postage-copy"} style={getStyleObj(postageTheme?.copy)}>
+            <p className={"eyebrow"} style={getStyleObj(postageTheme?.eyebrow)}>
+              {postageData?.eyebrow || "VOYAGER AUTREMENT"}
             </p>
-            <h2>
-              {"L’Inde commence là où les itinéraires s’arrêtent."}
+            <h2 style={getStyleObj(postageTheme?.title)}>
+              {postageData?.title || "L’Inde commence là où les itinéraires s’arrêtent."}
             </h2>
-            <p>
-              {"Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."}
+            <p style={getStyleObj(postageTheme?.desc)}>
+              {postageData?.desc || "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."}
             </p>
           </div>
-          <div className={"postage-seal original-indeora-stamp"} aria-hidden={"true"}>
+          <div className={"postage-seal original-indeora-stamp"} aria-hidden={"true"} style={getStyleObj(postageTheme?.seal)}>
           </div>
         </section>
-        <nav className={"reading-index destination-guide-index"} aria-label={"Sommaire de la destination"}>
-          <a href={"#comprendre"}>
-            {"La région"}
-          </a>
-          <a href={"#geographie"}>
-            {"Géographie"}
-          </a>
-          <a href={"#histoire"}>
-            {"Histoire"}
-          </a>
-          <a href={"#lieux"}>
-            {"Lieux à visiter"}
-          </a>
-          <a href={"#saveurs"}>
-            {"Saveurs"}
-          </a>
-          <a href={"#vie-locale"}>
-            {"Vie locale"}
-          </a>
-          <a href={"#preparer"}>
-            {"Préparer le voyage"}
-          </a>
-          <a href={"#idees-voyage"}>
-            {"Idées de voyage"}
-          </a>
+        <nav className={"reading-index destination-guide-index"} aria-label={"Sommaire de la destination"} style={getStyleObj(navTheme?.nav)}>
+          {links.map((item, idx) => (
+            <a
+              key={idx}
+              href={item.url || "#"}
+              style={getStyleObj(navTheme?.link)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
-        <section className={"page-text section destination-guide"} id={"comprendre"}>
-          <div className={"destination-chapter-heading"}>
-            <h2 style={{ whiteSpace: "nowrap", marginLeft: "-20px" }}>
-              {"Qu’est-ce que le Rajasthan ?"}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"comprendre"}
+          style={getStyleObj(regionTheme?.section)}
+        >
+          {regionData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(regionTheme?.heading)}>
+              <h2 style={getStyleObj(regionTheme?.title)}>
+                {regionData?.title || "Plusieurs cultures, une péninsule à explorer."}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(regionTheme?.photo)}>
+                <img 
+                  src={regionData.image} 
+                  alt={regionData?.imageAlt || regionData?.title || "Inde du Sud"} 
+                  width={"942"} 
+                  height={"698"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(regionTheme?.image)}
+                />
+                {regionData?.caption && (
+                  <figcaption style={getStyleObj(regionTheme?.caption)}>
+                    {regionData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <h2 style={getStyleObj(regionTheme?.title)}>
+              {regionData?.title || "Plusieurs cultures, une péninsule à explorer."}
             </h2>
-            <figure className={"destination-chapter-photo"}>
-              <img src={"/guide-reference-opt-942.webp"} alt={"Une rencontre accompagnée au Rajasthan."} width={"942"} height={"698"} loading={"lazy"} decoding={"async"} srcSet={"/guide-reference-opt-480.webp 480w, /guide-reference-opt-942.webp 942w"} sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} />
-              <figcaption>
-                {"Une rencontre accompagnée au Rajasthan."}
+          )}
+          <div style={getStyleObj(regionTheme?.content)}>
+            <p style={getStyleObj(regionTheme?.desc1)}>
+              {regionData?.desc1 || "L’Inde du Sud n’est pas un seul État ni une culture uniforme. Elle comprend notamment le Tamil Nadu, le Kerala, le Karnataka, l’Andhra Pradesh et le Telangana, ainsi que des territoires comme Puducherry. Nos deux idées de voyage se concentrent sur le Tamil Nadu, le Kerala et le Karnataka : trois ensembles qui se complètent, mais demandent de faire des choix."}
+            </p>
+            <p style={getStyleObj(regionTheme?.desc2)}>
+              {regionData?.desc2 || "On vient y découvrir des temples encore fréquentés, des villes marchandes, des paysages tropicaux et des traditions artistiques. Le voyage peut associer patrimoine et repos : une visite de temple, un marché de fleurs, une promenade dans les collines, puis quelques jours au bord des eaux. Cette diversité convient à ceux qui veulent comprendre la vie quotidienne autant que voir de grands monuments."}
+            </p>
+          </div>
+        </section>
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"geographie"}
+          style={getStyleObj(geographieTheme?.section)}
+        >
+          {geographieData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(geographieTheme?.heading)}>
+              <h2 style={getStyleObj(geographieTheme?.title)}>
+                {geographieData?.title || "Situer le Tamil Nadu, le Kerala et le Karnataka."}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(geographieTheme?.photo)}>
+                <img 
+                  src={geographieData.image} 
+                  alt={geographieData?.imageAlt || geographieData?.caption || "Canaux et végétation tropicale dans les backwaters du Kerala."} 
+                  width={"942"} 
+                  height={"576"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(geographieTheme?.image)}
+                />
+                {geographieData?.caption && (
+                  <figcaption style={getStyleObj(geographieTheme?.caption)}>
+                    {geographieData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <h2 style={getStyleObj(geographieTheme?.title)}>
+              {geographieData?.title || "Situer le Tamil Nadu, le Kerala et le Karnataka."}
+            </h2>
+          )}
+          <div style={getStyleObj(geographieTheme?.content)}>
+            <p style={getStyleObj(geographieTheme?.desc1)}>
+              {geographieData?.desc1 || "Le Tamil Nadu couvre environ 130 058 km² et a pour capitale Chennai. Il est voisin de l’Andhra Pradesh, du Karnataka et du Kerala. Son littoral s’ouvre sur le golfe du Bengale ; plusieurs enclaves du territoire de Puducherry se trouvent le long de cette côte. Plaines agricoles, villes de temples et reliefs des Ghats occidentaux composent des paysages contrastés."}
+            </p>
+            <p style={getStyleObj(geographieTheme?.desc2)}>
+              {geographieData?.desc2 || "Le Kerala, dont la capitale est Thiruvananthapuram, couvre environ 38 863 km². Il s’étire entre la mer d’Arabie et les Ghats occidentaux, à côté du Karnataka et du Tamil Nadu ; l’enclave de Mahé appartient à Puducherry. Les backwaters sont un réseau de lacs, lagunes et canaux, et non une rivière unique. Les collines intérieures offrent une ambiance différente de celle du littoral."}
+            </p>
+            <p style={getStyleObj(geographieTheme?.desc3)}>
+              {geographieData?.desc3 || "Le Karnataka s’étend sur environ 191 791 km², avec Bengaluru pour capitale. Il touche le Maharashtra, Goa, le Telangana, l’Andhra Pradesh, le Tamil Nadu et le Kerala. Son territoire relie le plateau du Deccan aux Ghats occidentaux et à la mer d’Arabie. Goa peut prolonger un itinéraire, mais c’est un autre État. Les distances entre Chennai, Kochi, Mysuru et Hampi demandent un parcours réaliste."}
+            </p>
+          </div>
+        </section>
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"histoire"}
+          style={getStyleObj(histoireTheme?.section)}
+        >
+          <div className={"destination-chapter-heading"} style={getStyleObj(histoireTheme?.heading)}>
+            <h2 style={getStyleObj(histoireTheme?.title)}>
+              {histoireData?.title || "Des royaumes, des ports et des échanges."}
+            </h2>
+            <figure className={"destination-chapter-photo"} style={getStyleObj(histoireTheme?.photo)}>
+              <img 
+                src={histoireData?.image || "/destination-hampi-1200.webp"} 
+                alt={histoireData?.imageAlt || "Le patrimoine de Vijayanagara à Hampi, au Karnataka."} 
+                width={"1200"} 
+                height={"799"} 
+                loading={"lazy"} 
+                decoding={"async"} 
+                srcSet={histoireData?.image ? undefined : "/destination-hampi-480.webp 480w, /destination-hampi-960.webp 960w, /destination-hampi-1200.webp 1200w"} 
+                sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                style={getStyleObj(histoireTheme?.image)}
+              />
+              <figcaption style={getStyleObj(histoireTheme?.caption)}>
+                {histoireData?.caption || "Le patrimoine de Vijayanagara à Hampi, au Karnataka."}
+                {histoireData?.creditText && (
+                  histoireData?.creditLink ? (
+                    <a href={histoireData.creditLink} target={"_blank"} rel={"noopener noreferrer"} style={getStyleObj(histoireTheme?.creditLink)}>
+                      {histoireData.creditText}
+                    </a>
+                  ) : (
+                    <span>{histoireData.creditText}</span>
+                  )
+                )}
+                {!histoireData && (
+                  <a href={"https://commons.wikimedia.org/wiki/File:Hampi_chariot.jpg"} target={"_blank"} rel={"noopener noreferrer"}>
+                    {"Photo : Apadegal · CC BY-SA 3.0 · recadrage à l’affichage"}
+                  </a>
+                )}
               </figcaption>
             </figure>
           </div>
-          <div>
-            <p>
-              {"Le Rajasthan se situe dans le nord-ouest de l’Inde. Son nom évoque le « pays des rois », mais ses palais ne racontent qu’une partie de son histoire : marchands, artisans, agriculteurs, musiciens et communautés rurales ont aussi façonné cette région. On vient pour ses forteresses et ses villes anciennes ; on y reste volontiers pour les ruelles, les marchés et les paysages entre deux étapes."}
+          <div style={getStyleObj(histoireTheme?.content)}>
+            <p style={getStyleObj(histoireTheme?.desc1)}>
+              {histoireData?.desc1 || "Les anciens royaumes tamouls, notamment les Chera, Chola et Pandya, ont développé commerce, littérature et traditions religieuses. Les Pallava ont laissé à Mamallapuram des monuments sculptés ; les Chola ont édifié de grands temples, dont celui de Brihadishvara à Thanjavur. Ces lieux ne sont pas seulement des vestiges : plusieurs restent au cœur de pratiques vivantes."}
             </p>
-            <p>
-              {"C’est une bonne porte d’entrée pour une première découverte culturelle de l’Inde. L’architecture se lit facilement, les villes ont chacune leur caractère et les expériences peuvent varier : un musée le matin, un atelier de textile l’après-midi, puis une promenade au calme. Un parcours équilibré laisse le temps de comprendre les lieux plutôt que d’enchaîner les monuments."}
+            <p style={getStyleObj(histoireTheme?.desc2)}>
+              {histoireData?.desc2 || "Au Karnataka, les Chalukya et les Hoysala ont marqué l’architecture de temples. Plus tard, Vijayanagara développe une capitale dont Hampi conserve des vestiges spectaculaires. Mysuru raconte une autre histoire, liée à la dynastie Wodeyar et aux transformations politiques du sud du Deccan. Ces périodes expliquent pourquoi les monuments changent autant d’une région à l’autre."}
             </p>
-          </div>
-        </section>
-        <section className={"page-text section destination-guide"} id={"geographie"}>
-          <h2>
-            {"Un grand État, entre désert et montagnes."}
-          </h2>
-          <div>
-            <p>
-              {"Avec environ 342 000 km², le Rajasthan est le plus grand État indien par sa superficie. Jaipur est sa capitale. Il partage ses frontières avec cinq États : le Punjab au nord, l’Haryana et l’Uttar Pradesh au nord-est, le Madhya Pradesh à l’est et au sud-est, et le Gujarat au sud-ouest. À l’ouest et au nord-ouest, il possède une frontière internationale avec le Pakistan."}
-            </p>
-            <p>
-              {"Le Thar occupe une grande partie de l’ouest : dunes, terrains pierreux, villages et cultures adaptées à un milieu sec. La chaîne des Aravalli traverse l’État et donne au sud des reliefs, des vallées et des paysages plus verts. Le Rajasthan n’est donc pas un désert uniforme. Les lacs d’Udaipur, les collines de Ranakpur et les forêts de Ranthambore proposent des ambiances très différentes."}
-            </p>
-            <p>
-              {"Delhi et Agra ne sont pas au Rajasthan. Delhi est un territoire de la capitale nationale ; Agra appartient à l’Uttar Pradesh. On les associe souvent au Rajasthan pour relier l’histoire moghole, le Taj Mahal et les anciennes cours rajputes. Cette combinaison constitue un voyage dans le Nord, et non une visite d’un seul État."}
+            <p style={getStyleObj(histoireTheme?.desc3)}>
+              {histoireData?.desc3 || "Sur la côte du Kerala, le commerce des épices a relié depuis longtemps l’Inde à des partenaires de l’océan Indien. Les présences juive, chrétienne et musulmane, puis les puissances européennes, ont laissé des traces dans les ports et les quartiers de Kochi. Puducherry porte un héritage français, au sein d’une ville profondément tamoule. Le voyage gagne à croiser ces histoires plutôt qu’à considérer le Sud comme un simple paysage exotique."}
             </p>
           </div>
         </section>
-        <section className={"page-text section destination-guide"} id={"histoire"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Quelques repères pour lire son histoire."}
-            </h2>
-            <figure className={"destination-chapter-photo"}>
-              <img src={"/destination-hampi-1200.webp"} alt={"Le patrimoine de Vijayanagara à Hampi, au Karnataka."} width={"1200"} height={"799"} loading={"lazy"} decoding={"async"} srcSet={"/destination-hampi-480.webp 480w, /destination-hampi-960.webp 960w, /destination-hampi-1200.webp 1200w"} sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} />
-              <figcaption>
-                {"Le Taj Mahal à Agra, pour relier le Rajasthan à l’histoire du Nord."}
-                <a href={"https://commons.wikimedia.org/wiki/File:Hampi_chariot.jpg"} target={"_blank"} rel={"noopener noreferrer"}>
-                  {"Photo : Apadegal · CC BY-SA 3.0 · recadrage à l’affichage"}
-                </a>
-              </figcaption>
-            </figure>
-          </div>
-          <div>
-            <p>
-              {"Bien avant les palais actuels, la région accueillait des communautés agricoles et des échanges commerciaux. Kalibangan, dans le nord du Rajasthan, témoigne de la civilisation de l’Indus. Les routes caravanières ont ensuite relié le désert aux grands marchés du sous-continent, créant des richesses dont les demeures marchandes gardent la trace."}
-            </p>
-            <p>
-              {"Au Moyen Âge, plusieurs dynasties rajputes développent leurs royaumes. Le Mewar, autour de Chittorgarh puis d’Udaipur, et le Marwar, autour de Jodhpur, possèdent des histoires distinctes. Les forteresses protègent des territoires, mais abritent aussi des palais, des temples et une vie de cour. Les relations avec les souverains moghols mêlent selon les périodes alliances, mariages politiques et conflits."}
-            </p>
-            <p>
-              {"À partir du XIXe siècle, les États princiers conservent leurs souverains sous la prépondérance britannique. Après l’indépendance de l’Inde en 1947, leur intégration construit progressivement le Rajasthan moderne. Le 30 mars 1949 est une date majeure de cette union ; les ajustements territoriaux se poursuivent ensuite. Les palais devenus musées ou hôtels permettent aujourd’hui d’approcher ce passé, sans oublier la société contemporaine qui les entoure."}
-            </p>
-          </div>
-        </section>
-        <section className={"page-text section destination-guide destination-city-chapter"} id={"lieux"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Les villes et les lieux à découvrir."}
-            </h2>
-            <figure className={"destination-chapter-photo"}>
-              <img src={"/jaipur-opt-1600.webp"} alt={"Le Hawa Mahal, au cœur de Jaipur."} width={"1600"} height={"1200"} loading={"lazy"} decoding={"async"} srcSet={"/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w"} sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} />
-              <figcaption>
-                {"Le Hawa Mahal, au cœur de Jaipur."}
-              </figcaption>
-            </figure>
-          </div>
-          <div>
-            <article>
-              <h3>
-                {"Jaipur : urbanisme, palais et savoir-faire."}
+        <section 
+          className={"page-text section destination-guide destination-city-chapter"} 
+          id={"lieux"}
+          style={getStyleObj(lieuxTheme?.section)}
+        >
+          {lieuxData?.image ? (
+            <div className={"destination-chapter-heading"} style={getStyleObj(lieuxTheme?.heading)}>
+              <h2 style={getStyleObj(lieuxTheme?.title)}>
+                {lieuxData?.title || "Que voir, ville par ville ?"}
+              </h2>
+              <figure className={"destination-chapter-photo"} style={getStyleObj(lieuxTheme?.photo)}>
+                <img 
+                  src={lieuxData.image} 
+                  alt={lieuxData?.imageAlt || lieuxData?.title || "Villes et patrimoine"} 
+                  width={"1600"} 
+                  height={"1200"} 
+                  loading={"lazy"} 
+                  decoding={"async"} 
+                  sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} 
+                  style={getStyleObj(lieuxTheme?.image)}
+                />
+                {lieuxData?.caption && (
+                  <figcaption style={getStyleObj(lieuxTheme?.caption)}>
+                    {lieuxData.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          ) : (
+            <div className={"destination-chapter-heading"} style={{ display: 'block', ...(getStyleObj(lieuxTheme?.heading) || {}) }}>
+              <h2 style={getStyleObj(lieuxTheme?.title)}>
+                {lieuxData?.title || "Que voir, ville par ville ?"}
+              </h2>
+            </div>
+          )}
+          <div style={getStyleObj(lieuxTheme?.content)}>
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city1_title || "Chennai et Mamallapuram : une première lecture du pays tamoul."}
               </h3>
-              <p>
-                {"Fondée en 1727 par Sawai Jai Singh II, Jaipur est une capitale planifiée. Le City Palace raconte la vie de cour ; le Jantar Mantar montre l’importance de l’astronomie ; le Hawa Mahal permet de comprendre une architecture pensée pour regarder la rue. À proximité, Amber relie fortifications et décors de palais. Les bazars et les ateliers de bijoux ou d’impression textile complètent les visites."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city1_desc || "Chennai permet d’approcher les quartiers anciens, le temple Kapaleeshwarar et la vie culturelle de la capitale. À Mamallapuram, le temple du Rivage, les rathas et les reliefs sculptés illustrent l’art pallava. Les ateliers de sculpture rappellent que le travail de la pierre se poursuit. Une étape calme facilite un début de voyage plus doux après l’arrivée."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Jodhpur : le Marwar autour de Mehrangarh."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city2_title || "Puducherry : deux héritages dans une même ville."}
               </h3>
-              <p>
-                {"Le fort Mehrangarh domine la vieille ville et présente armes, peintures et objets de cour. En contrebas, ruelles et maisons bleues conduisent aux marchés autour de la tour de l’horloge. Jaswant Thada offre une autre lecture de l’architecture funéraire royale. Dans les environs, une visite préparée avec des habitants permet de découvrir poterie, tissage et modes de vie ruraux."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city2_desc || "Les rues de l’ancien quartier français contrastent avec les marchés et les maisons du quartier tamoul. On peut parcourir le bord de mer, visiter des lieux liés à Sri Aurobindo et découvrir la cuisine locale. Auroville est une communauté distincte, située à proximité : ses modalités de visite se préparent. Il vaut mieux garder du temps pour marcher que réduire l’étape à quelques façades."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Udaipur : les lacs et l’histoire du Mewar."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city3_title || "Thanjavur, Darasuram et Kumbakonam : les temples chola."}
               </h3>
-              <p>
-                {"Le City Palace surplombe le lac Pichola. Le temple Jagdish, les petites rues et les ateliers de peinture miniature invitent à marcher entre deux visites. Une sortie sur le lac dépend des conditions du jour. Udaipur convient aux voyageurs qui souhaitent mêler patrimoine, promenades et temps libre, avec au moins deux nuits pour éviter une découverte trop rapide."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city3_desc || "Le temple Brihadishvara à Thanjavur aide à comprendre l’ampleur des constructions chola. Darasuram permet une lecture plus intime des sculptures. Kumbakonam et ses environs mêlent temples, rues commerçantes et artisanat ; Swamimalai est connu pour la fonte de bronzes à la cire perdue. Un guide donne des clés sur les images et les usages, sans demander de tout retenir."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Bikaner : une ville du désert qui se vit à pied."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city4_title || "Chettinad et Madurai : maisons marchandes et ville de pèlerinage."}
               </h3>
-              <p>
-                {"Le fort Junagarh se distingue par ses cours et ses décors, tandis que la vieille ville conserve havelis, temples jaïns et commerces. Bikaner est aussi connue pour ses spécialités salées et sa peinture miniature. Les environs ouvrent sur les villages et les paysages du Thar. C’est notre région d’ancrage : nous aimons y montrer le quotidien autant que les monuments."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city4_desc || "Le Chettinad conserve de grandes demeures liées aux familles commerçantes chettiars et une cuisine particulière. À Madurai, le temple Meenakshi structure la ville et la vie de ses quartiers. Les marchés, les fleurs et les repas du matin complètent la visite. Certains espaces religieux sont réservés ; les conditions d’accès et les règles de photographie se respectent."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Jaisalmer : une cité de grès dans le Thar."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city5_title || "Kochi : un port, plusieurs mémoires."}
               </h3>
-              <p>
-                {"Le fort et les havelis témoignent des anciennes routes commerciales. Une partie de la cité fortifiée demeure habitée : on la visite en respectant ses résidents et la fragilité du patrimoine. Au-delà des excursions dans les dunes, les villages, les points d’eau et les musiques du désert donnent du sens à cette étape. L’éloignement demande de prévoir suffisamment de temps."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city5_desc || "Fort Kochi et Mattancherry permettent de relier commerce, architecture et traditions religieuses. Les filets de pêche, le palais de Mattancherry et le quartier de la synagogue constituent des repères. Une représentation de kathakali peut faire découvrir gestes, maquillage et récit, à condition de choisir un format expliqué. Les cafés et les petites galeries ajoutent une lecture contemporaine de la ville."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Shekhawati, Bundi et les étapes moins connues."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city6_title || "Munnar, Thekkady et les backwaters : changer de rythme."}
               </h3>
-              <p>
-                {"Mandawa et Nawalgarh sont réputées pour leurs havelis peintes, héritage de familles marchandes. Bundi offre palais, peintures et puits à degrés. Chittorgarh éclaire l’histoire du Mewar ; Ranakpur permet de découvrir l’architecture jaïne. Pushkar et Ajmer rapprochent traditions hindoues et soufies. Ces étapes se choisissent selon vos intérêts, plutôt que comme une liste à compléter."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city6_desc || "Munnar ouvre sur les plantations de thé et les reliefs. Thekkady permet d’approcher les épices et, selon les activités ouvertes, les milieux naturels de Periyar. Alappuzha et Kumarakom donnent accès aux backwaters : une petite embarcation ou une nuit sur un bateau proposent des expériences différentes. Marari convient à une pause côtière ; la mer et les courants déterminent les possibilités de baignade."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Delhi et Agra : comprendre le patrimoine du Nord."}
+            <article style={getStyleObj(lieuxTheme?.article)}>
+              <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                {lieuxData?.city7_title || "Bengaluru, Mysuru, Coorg et Hampi : le Karnataka en plusieurs temps."}
               </h3>
-              <p>
-                {"Delhi permet de relier le Qutb Minar, le tombeau de Humayun et les quartiers d’Old Delhi à la capitale contemporaine. À Agra, le Taj Mahal est un mausolée moghol ; le fort d’Agra éclaire la vie et le pouvoir de cette dynastie. Fatehpur Sikri peut compléter cette lecture selon le parcours. Ces étapes enrichissent un voyage au Rajasthan, mais demandent des nuits et du temps de transport supplémentaires : elles ne sont pas des excursions depuis Jaipur."}
+              <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                {lieuxData?.city7_desc || "Bengaluru associe jardins, marchés et vie urbaine. Mysuru est connue pour son palais et le marché Devaraja ; Coorg pour ses paysages et ses plantations de café. Hampi révèle l’ancienne capitale de Vijayanagara, au milieu des rochers et des cultures. Belur et Halebidu peuvent compléter un parcours d’architecture. L’ensemble demande plusieurs étapes : une carte ne montre pas toujours le temps de route."}
               </p>
             </article>
-            <article>
-              <h3>
-                {"Nature : Ranthambore et Bharatpur."}
-              </h3>
-              <p>
-                {"Ranthambore associe forêt, vestiges et observation de la faune, dont le tigre, sans garantie de rencontre. Le parc de Keoladeo, à Bharatpur, intéresse les amateurs d’oiseaux et de marche douce. Les saisons, les zones ouvertes et les disponibilités conditionnent les visites. Un safari ne remplace pas le temps nécessaire aux villes : il ajoute une autre dimension au parcours."}
-              </p>
-            </article>
+            {(lieuxData?.city8_title || (!lieuxData && false)) && (
+              <article style={getStyleObj(lieuxTheme?.article)}>
+                <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
+                  {lieuxData?.city8_title}
+                </h3>
+                <p style={getStyleObj(lieuxTheme?.articleDesc)}>
+                  {lieuxData?.city8_desc}
+                </p>
+              </article>
+            )}
           </div>
         </section>
-        <section className={"section"} id={"idees-voyage"}>
-          <div className={"section-heading"}>
+        <section className={"section"} id={"idees-voyage"} style={getStyleObj(tripsHeaderTheme?.section)}>
+          <div className={"section-heading"} style={getStyleObj(tripsHeaderTheme?.heading)}>
             <div>
-              <p className={"eyebrow"}>
-                {"POUR IMAGINER VOTRE PARCOURS"}
+              <p className={"eyebrow"} style={getStyleObj(tripsHeaderTheme?.eyebrow)}>
+                {tripsHeaderData?.eyebrow || "POUR IMAGINER VOTRE PARCOURS"}
               </p>
-              <h2>
-                {"Deux idées de voyage dans cette région."}
+              <h2 style={getStyleObj(tripsHeaderTheme?.title)}>
+                {tripsHeaderData?.title || "Deux idées de voyage dans cette région."}
               </h2>
             </div>
           </div>
           <div className={"page-cards"}>
-            <a className={"page-card"} href={"/parfums-du-sud"}>
-              <img src={"/kerala-opt-960.webp"} alt={"Du Tamil Nadu au Kerala"} loading={"lazy"} width={"4032"} height={"2688"} decoding={"async"} srcSet={"/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w"} sizes={"(max-width: 700px) calc(100vw - 44px), 50vw"} />
-              <div>
-                <p className={"eyebrow"}>
-                  {"12 jours suggérés"}
-                </p>
-                <h3>
-                  {"Du Tamil Nadu au Kerala"}
-                </h3>
-                <p>
-                  {"Des temples aux backwaters, entre culture et douceur."}
-                </p>
-                <span className={"text-link"}>
-                  {"Découvrir ce voyage"}
-                </span>
-              </div>
-            </a>
-            <a className={"page-card"} href={"/karnataka"}>
-              <img src={"/artisan-reference-opt-946.webp"} alt={"Le Karnataka, terres de royaumes"} loading={"lazy"} width={"946"} height={"570"} decoding={"async"} srcSet={"/artisan-reference-opt-480.webp 480w, /artisan-reference-opt-946.webp 946w"} sizes={"(max-width: 700px) calc(100vw - 44px), 50vw"} />
-              <div>
-                <p className={"eyebrow"}>
-                  {"Voyage à personnaliser"}
-                </p>
-                <h3>
-                  {"Le Karnataka, terres de royaumes"}
-                </h3>
-                <p>
-                  {"Mysore, Coorg et Hampi, avant Goa."}
-                </p>
-                <span className={"text-link"}>
-                  {"Découvrir ce voyage"}
-                </span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section className={"page-text section destination-guide"} id={"saveurs"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Goûter le Sud, sans le réduire au dosa."}
-            </h2>
-            <figure className={"destination-chapter-photo destination-meal-photo"}>
-              <img src={"/meal-inde-du-sud-1200.webp"} srcSet={"/meal-inde-du-sud-480.webp 480w, /meal-inde-du-sud-960.webp 960w, /meal-inde-du-sud-1200.webp 1200w"} sizes={"(max-width: 700px) calc(100vw - 44px), 40vw"} alt={"Sadya végétarien du Kerala, servi sur une feuille de bananier."} width={"1200"} height={"900"} loading={"lazy"} decoding={"async"} />
-              <figcaption>
-                {"Sadya végétarien du Kerala, servi sur une feuille de bananier."}
-                <a href={"https://commons.wikimedia.org/wiki/File:Kerala_sadhya.jpg"} target={"_blank"} rel={"noopener noreferrer"}>
-                  {"Photo : Joelgeorge181 · CC BY-SA 4.0 · format WebP"}
+            {cards.map((card, idx) => {
+              const theme = cardsTheme?.[idx];
+              return (
+                <a key={idx} className={"page-card"} href={card.link || "#"} style={getStyleObj(theme?.card)}>
+                  <img
+                    src={card.image || "/kerala-opt-960.webp"}
+                    alt={card.alt || card.title}
+                    loading={"lazy"}
+                    width={"4032"}
+                    height={"2688"}
+                    decoding={"async"}
+                    srcSet={`${card.image || "/kerala-opt-960.webp"} 960w`}
+                    sizes={"(max-width: 700px) calc(100vw - 44px), 50vw"}
+                    style={getStyleObj(theme?.image)}
+                  />
+                  <div style={getStyleObj(theme?.content)}>
+                    <p className={"eyebrow"} style={getStyleObj(theme?.eyebrow)}>
+                      {card.eyebrow}
+                    </p>
+                    <h3 style={getStyleObj(theme?.title)}>
+                      {card.title}
+                    </h3>
+                    <p style={getStyleObj(theme?.desc)}>
+                      {card.desc}
+                    </p>
+                    <span className={"text-link"} style={getStyleObj(theme?.link)}>
+                      {card.linkText || "Découvrir ce voyage"}
+                    </span>
+                  </div>
                 </a>
-              </figcaption>
-            </figure>
-          </div>
-          <div>
-            <p>
-              {"Les idlis, dosas, sambars et chutneys constituent de bons premiers repères, mais les recettes changent d’un État à l’autre. Au Tamil Nadu, découvrez un repas de riz et de légumes, le café filtre et les épices du Chettinad. Au Kerala, noix de coco, poissons et épices occupent une place importante ; les appams, le puttu ou une sadya végétarienne montrent d’autres textures et manières de servir."}
-            </p>
-            <p>
-              {"Au Karnataka, les cuisines de Mysuru, de la côte et de Coorg diffèrent. Le bisi bele bath, les dosas et le Mysore pak peuvent ouvrir la découverte. Un marché ou un atelier de cuisine aide à comprendre les ingrédients. Un repas sur feuille de bananier est une expérience à expliquer, pas une obligation de manger à la main. Les choix végétariens sont nombreux ; les allergies se signalent à l’avance."}
-            </p>
+              );
+            })}
           </div>
         </section>
-        <section className={"page-text section destination-guide destination-culture-chapter"} id={"vie-locale"}>
-          <div className={"destination-chapter-heading"}>
-            <h2>
-              {"Observer, apprendre et rencontrer."}
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"saveurs"}
+          style={getStyleObj(saveursTheme?.section)}
+        >
+          <div className={"destination-chapter-heading"} style={getStyleObj(saveursTheme?.heading)}>
+            <h2 style={getStyleObj(saveursTheme?.title)}>
+              {saveursData?.title || "Goûter le Sud, sans le réduire au dosa."}
             </h2>
-            <figure className={"destination-chapter-photo"}>
-              <img src={"/kerala-original-opt-770.webp"} alt={"Une scène de pêche sur les eaux du Kerala."} width={"770"} height={"700"} loading={"lazy"} decoding={"async"} srcSet={"/kerala-original-opt-480.webp 480w, /kerala-original-opt-770.webp 770w"} sizes={"(max-width: 700px) calc(100vw - 44px), 38vw"} />
-              <figcaption>
-                {"Une scène de pêche sur les eaux du Kerala."}
+            <figure className={"destination-chapter-photo destination-meal-photo"} style={getStyleObj(saveursTheme?.photo)}>
+              <img 
+                src={saveursData?.image || "/meal-inde-du-sud-1200.webp"} 
+                alt={saveursData?.imageAlt || "Sadya végétarien du Kerala, servi sur une feuille de bananier."} 
+                width={"1200"} 
+                height={"900"} 
+                loading={"lazy"} 
+                decoding={"async"} 
+                style={getStyleObj(saveursTheme?.image)}
+              />
+              <figcaption style={getStyleObj(saveursTheme?.caption)}>
+                {saveursData?.caption || "Sadya végétarien du Kerala, servi sur une feuille de bananier."}
+                {saveursData?.creditText && (
+                  saveursData?.creditLink ? (
+                    <a href={saveursData.creditLink} target={"_blank"} rel={"noopener noreferrer"} style={getStyleObj(saveursTheme?.creditLink)}>
+                      {saveursData.creditText}
+                    </a>
+                  ) : (
+                    <span>{saveursData.creditText}</span>
+                  )
+                )}
+                {!saveursData?.creditText && (
+                  <a href={"https://commons.wikimedia.org/wiki/File:Kerala_sadhya.jpg"} target={"_blank"} rel={"noopener noreferrer"}>
+                    {"Photo : Joelgeorge181 · CC BY-SA 4.0 · format WebP"}
+                  </a>
+                )}
               </figcaption>
             </figure>
-            <figure className={"destination-chapter-photo destination-culture-photo"}>
-              <img src={"/culture-inde-du-sud-1200.webp"} srcSet={"/culture-inde-du-sud-480.webp 480w, /culture-inde-du-sud-960.webp 960w, /culture-inde-du-sud-1200.webp 1200w"} sizes={"(max-width: 700px) calc(100vw - 44px), 44vw"} alt={"Artistes de kathakali au Kerala : costumes, gestes et récits."} width={"1200"} height={"873"} loading={"lazy"} decoding={"async"} />
-              <figcaption>
-                {"Artistes de kathakali au Kerala : costumes, gestes et récits."}
-                <a href={"https://commons.wikimedia.org/wiki/File:Kathakali_1(Kerala).jpg"} target={"_blank"} rel={"noopener noreferrer"}>
-                  {"Photo : Jijojoygd · CC BY-SA 4.0 · format WebP"}
+          </div>
+          <div style={getStyleObj(saveursTheme?.content)}>
+            <p style={getStyleObj(saveursTheme?.desc1)}>
+              {saveursData?.desc1 || "Les idlis, dosas, sambars et chutneys constituent de bons premiers repères, mais les recettes changent d’un État à l’autre. Au Tamil Nadu, découvrez un repas de riz et de légumes, le café filtre et les épices du Chettinad. Au Kerala, noix de coco, poissons et épices occupent une place importante ; les appams, le puttu ou une sadya végétarienne montrent d’autres textures et manières de servir."}
+            </p>
+            <p style={getStyleObj(saveursTheme?.desc2)}>
+              {saveursData?.desc2 || "Au Karnataka, les cuisines de Mysuru, de la côte et de Coorg diffèrent. Le bisi bele bath, les dosas et le Mysore pak peuvent ouvrir la découverte. Un marché ou un atelier de cuisine aide à comprendre les ingrédients. Un repas sur feuille de bananier est une expérience à expliquer, pas une obligation de manger à la main. Les choix végétariens sont nombreux ; les allergies se signalent à l’avance."}
+            </p>
+          </div>
+        </section>
+        <section 
+          className={"page-text section destination-guide destination-culture-chapter"} 
+          id={"vie-locale"}
+          style={getStyleObj(vieLocaleTheme?.section)}
+        >
+          <div className={"destination-chapter-heading"} style={getStyleObj(vieLocaleTheme?.heading)}>
+            <h2 style={getStyleObj(vieLocaleTheme?.title)}>
+              {vieLocaleData?.title || "Observer, apprendre et rencontrer."}
+            </h2>
+            <figure className={"destination-chapter-photo"} style={getStyleObj(vieLocaleTheme?.photo1)}>
+              <img 
+                src={vieLocaleData?.image1 || "/kerala-original-opt-770.webp"} 
+                alt={vieLocaleData?.image1Alt || "Une scène de pêche sur les eaux du Kerala."} 
+                width={"770"} 
+                height={"700"} 
+                loading={"lazy"} 
+                decoding={"async"} 
+                style={getStyleObj(vieLocaleTheme?.image1)}
+              />
+              <figcaption style={getStyleObj(vieLocaleTheme?.caption1)}>
+                {vieLocaleData?.caption1 || "Une scène de pêche sur les eaux du Kerala."}
+              </figcaption>
+            </figure>
+            <figure className={"destination-chapter-photo destination-culture-photo"} style={getStyleObj(vieLocaleTheme?.photo2)}>
+              <img 
+                src={vieLocaleData?.image2 || "/culture-inde-du-sud-1200.webp"} 
+                alt={vieLocaleData?.image2Alt || "Artistes de kathakali au Kerala : costumes, gestes et récits."} 
+                width={"1200"} 
+                height={"873"} 
+                loading={"lazy"} 
+                decoding={"async"} 
+                style={getStyleObj(vieLocaleTheme?.image2)}
+              />
+              <figcaption style={getStyleObj(vieLocaleTheme?.caption2)}>
+                {vieLocaleData?.caption2 || "Artistes de kathakali au Kerala : costumes, gestes et récits."}
+                {vieLocaleData?.creditText && (
+                  vieLocaleData?.creditLink ? (
+                    <a href={vieLocaleData.creditLink} target={"_blank"} rel={"noopener noreferrer"} style={getStyleObj(vieLocaleTheme?.creditLink)}>
+                      {vieLocaleData.creditText}
+                    </a>
+                  ) : (
+                    <span>{vieLocaleData.creditText}</span>
+                  )
+                )}
+                {!vieLocaleData && (
+                  <a href={"https://commons.wikimedia.org/wiki/File:Kathakali_1(Kerala).jpg"} target={"_blank"} rel={"noopener noreferrer"}>
+                    {"Photo : Jijojoygd · CC BY-SA 4.0 · format WebP"}
+                  </a>
+                )}
+              </figcaption>
+            </figure>
+          </div>
+          <div style={getStyleObj(vieLocaleTheme?.content)}>
+            <p style={getStyleObj(vieLocaleTheme?.desc1)}>
+              {vieLocaleData?.desc1 || "Le bharatanatyam et la musique carnatique appartiennent à de riches traditions du pays tamoul ; le kathakali est associé au Kerala. Les bronziers, tisserands, sculpteurs et fabricants de carreaux transmettent aussi des savoir-faire. Un atelier doit laisser les artisans travailler et rémunérer correctement leur temps. Dans les villages des backwaters, la pêche, les déplacements et l’agriculture font partie d’une vie quotidienne réelle."}
+            </p>
+            <p style={getStyleObj(vieLocaleTheme?.desc2)}>
+              {vieLocaleData?.desc2 || "Le tamoul, le malayalam et le kannada sont trois langues différentes. Les usages religieux et les cuisines le sont également. Dans les temples, prévoyez une tenue couvrante, retirez vos chaussures lorsque c’est demandé et suivez les règles propres à chaque lieu. Pongal et Onam permettent d’approcher des traditions de récolte et de célébration, si les dates de votre séjour correspondent."}
+            </p>
+          </div>
+        </section>
+        <section 
+          className={"page-text section destination-guide"} 
+          id={"preparer"}
+          style={getStyleObj(preparerTheme?.section)}
+        >
+          <h2 style={getStyleObj(preparerTheme?.title)}>
+            {preparerData?.title || "Quelle saison, quelle durée ?"}
+          </h2>
+          <div style={getStyleObj(preparerTheme?.content)}>
+            <p style={getStyleObj(preparerTheme?.desc1)}>
+              {preparerData?.desc1 || "Le Sud a plusieurs régimes de pluie. Le Kerala et la côte occidentale reçoivent une grande partie de la mousson du sud-ouest entre juin et septembre. Le Tamil Nadu peut connaître de fortes pluies pendant la mousson du nord-est, surtout en octobre et novembre. Décembre à mars est souvent adapté à de nombreux parcours, avec des nuances selon les côtes, les reliefs et les activités."}
+            </p>
+            <p style={getStyleObj(preparerTheme?.desc2)}>
+              {preparerData?.desc2 || "Pour environ douze jours, choisissez un fil conducteur : du Tamil Nadu au Kerala, ou un parcours au Karnataka. Pour combiner les trois États sans multiplier les longues journées, davantage de temps est préférable. Un séjour ayurvédique demande une organisation spécifique et ne se confond pas avec une simple pause de bien-être. Nous ajustons les étapes aux distances, à la chaleur et au temps que vous souhaitez consacrer aux rencontres."}
+            </p>
+          </div>
+        </section>
+        <section 
+          className={"page-text section destination-guide destination-guide-sources"} 
+          id={"reperes"}
+          style={getStyleObj(reperesTheme?.section)}
+        >
+          <h2 style={getStyleObj(reperesTheme?.title)}>
+            {reperesData?.title || "Pour approfondir votre découverte."}
+          </h2>
+          <div style={getStyleObj(reperesTheme?.content)}>
+            <p style={getStyleObj(reperesTheme?.desc)}>
+              {reperesData?.desc || "Ces repères s’appuient notamment sur les organismes publics du tourisme et du patrimoine. Les accès, les horaires et les conditions saisonnières sont vérifiés pour votre parcours."}
+            </p>
+            <nav aria-label={"Sources et guides utiles"} style={getStyleObj(reperesTheme?.nav)}>
+              {(reperesData?.links && reperesData.links.length > 0 ? reperesData.links : [
+                { label: "Tamil Nadu : géographie", url: "https://www.tamilnadutourism.tn.gov.in/plan-your-trip/tamil-nadu-at-a-glance", external: true },
+                { label: "Kerala : repères géographiques", url: "https://keralahouse.kerala.gov.in/about-the-state-of-kerala", external: true },
+                { label: "Karnataka : territoire", url: "https://kla.kar.nic.in/council/karnataka.htm", external: true },
+                { label: "Tamil Nadu : patrimoine", url: "https://www.incredibleindia.gov.in/en/tamil-nadu", external: true },
+                { label: "Kerala : découvertes", url: "https://www.incredibleindia.gov.in/en/kerala", external: true },
+                { label: "Karnataka : découvertes", url: "https://www.incredibleindia.gov.in/en/karnataka", external: true },
+                { label: "Quand partir en Inde ?", url: "/quand-partir-inde", external: false },
+                { label: "Conseils pratiques pour votre voyage", url: "/conseils-pratiques", external: false }
+              ]).map((linkItem: any, idx: number) => (
+                <a 
+                  key={idx} 
+                  href={linkItem.url} 
+                  target={linkItem.external ? "_blank" : undefined} 
+                  rel={linkItem.external ? "noopener noreferrer" : undefined}
+                  style={getStyleObj(reperesTheme?.link)}
+                >
+                  {linkItem.label}
                 </a>
-              </figcaption>
-            </figure>
-          </div>
-          <div>
-            <p>
-              {"Le bharatanatyam et la musique carnatique appartiennent à de riches traditions du pays tamoul ; le kathakali est associé au Kerala. Les bronziers, tisserands, sculpteurs et fabricants de carreaux transmettent aussi des savoir-faire. Un atelier doit laisser les artisans travailler et rémunérer correctement leur temps. Dans les villages des backwaters, la pêche, les déplacements et l’agriculture font partie d’une vie quotidienne réelle."}
-            </p>
-            <p>
-              {"Le tamoul, le malayalam et le kannada sont trois langues différentes. Les usages religieux et les cuisines le sont également. Dans les temples, prévoyez une tenue couvrante, retirez vos chaussures lorsque c’est demandé et suivez les règles propres à chaque lieu. Pongal et Onam permettent d’approcher des traditions de récolte et de célébration, si les dates de votre séjour correspondent."}
-            </p>
-          </div>
-        </section>
-        <section className={"page-text section destination-guide"} id={"preparer"}>
-          <h2>
-            {"Quelle saison, quelle durée ?"}
-          </h2>
-          <div>
-            <p>
-              {"Le Sud a plusieurs régimes de pluie. Le Kerala et la côte occidentale reçoivent une grande partie de la mousson du sud-ouest entre juin et septembre. Le Tamil Nadu peut connaître de fortes pluies pendant la mousson du nord-est, surtout en octobre et novembre. Décembre à mars est souvent adapté à de nombreux parcours, avec des nuances selon les côtes, les reliefs et les activités."}
-            </p>
-            <p>
-              {"Pour environ douze jours, choisissez un fil conducteur : du Tamil Nadu au Kerala, ou un parcours au Karnataka. Pour combiner les trois États sans multiplier les longues journées, davantage de temps est préférable. Un séjour ayurvédique demande une organisation spécifique et ne se confond pas avec une simple pause de bien-être. Nous ajustons les étapes aux distances, à la chaleur et au temps que vous souhaitez consacrer aux rencontres."}
-            </p>
-          </div>
-        </section>
-        <section className={"page-text section destination-guide destination-guide-sources"} id={"reperes"}>
-          <h2>
-            {"Pour approfondir votre découverte."}
-          </h2>
-          <div>
-            <p>
-              {"Ces repères s’appuient notamment sur les organismes publics du tourisme et du patrimoine. Les accès, les horaires et les conditions saisonnières sont vérifiés pour votre parcours."}
-            </p>
-            <nav aria-label={"Sources et guides utiles"}>
-              <a href={"https://www.tamilnadutourism.tn.gov.in/plan-your-trip/tamil-nadu-at-a-glance"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Tamil Nadu : géographie"}
-              </a>
-              <a href={"https://keralahouse.kerala.gov.in/about-the-state-of-kerala"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Kerala : repères géographiques"}
-              </a>
-              <a href={"https://kla.kar.nic.in/council/karnataka.htm"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Karnataka : territoire"}
-              </a>
-              <a href={"https://www.incredibleindia.gov.in/en/tamil-nadu"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Tamil Nadu : patrimoine"}
-              </a>
-              <a href={"https://www.incredibleindia.gov.in/en/kerala"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Kerala : découvertes"}
-              </a>
-              <a href={"https://www.incredibleindia.gov.in/en/karnataka"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Karnataka : découvertes"}
-              </a>
-              <a href={"/quand-partir-inde"}>
-                {"Quand partir en Inde ?"}
-              </a>
-              <a href={"/conseils-pratiques"}>
-                {"Conseils pratiques pour votre voyage"}
-              </a>
+              ))}
             </nav>
           </div>
         </section>
-        <section className={"page-cta section"}>
-          <p className={"eyebrow"}>
-            {"LA SUITE S’ÉCRIT AVEC VOUS"}
+        <section className={"page-cta section"} style={getStyleObj(ctaTheme?.section)}>
+          <p className={"eyebrow"} style={getStyleObj(ctaTheme?.eyebrow)}>
+            {ctaData?.eyebrow || "LA SUITE S’ÉCRIT AVEC VOUS"}
           </p>
-          <h2>
-            {"Et si nous en parlions ?"}
+          <h2 style={getStyleObj(ctaTheme?.title)}>
+            {ctaData?.title || "Et si nous en parlions ?"}
           </h2>
-          <p>
-            {"Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent."}
+          <p style={getStyleObj(ctaTheme?.desc)}>
+            {ctaData?.desc || "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent."}
           </p>
-          <a className={"button gold"} href={"/creer-mon-voyage?envie=Tamil%20Nadu%20%C2%B7%20Kerala%20%C2%B7%20Karnataka"}>
-            {"Créons votre voyage"}
+          <a
+            className={"button gold"}
+            href={ctaData?.buttonLink || "/creer-mon-voyage?envie=Tamil%20Nadu%20%C2%B7%20Kerala%20%C2%B7%20Karnataka"}
+            style={getStyleObj(ctaTheme?.button)}
+          >
+            {ctaData?.buttonText || "Créons votre voyage"}
           </a>
         </section>
-        <section className={"why-indeora section"} aria-label={"Pourquoi voyager avec Indeora"}>
-          <div className={"why-heading"}>
+        <section className={"why-indeora section"} aria-label={"Pourquoi voyager avec Indeora"} style={getStyleObj(whyTheme?.section)}>
+          <div className={"why-heading"} style={getStyleObj(whyTheme?.heading)}>
             <div>
-              <p className={"eyebrow"}>
-                {"L’ATTENTION INDEORA"}
+              <p className={"eyebrow"} style={getStyleObj(whyTheme?.eyebrow)}>
+                {whyData?.eyebrow || "L’ATTENTION INDEORA"}
               </p>
-              <h2>
-                {"Pourquoi voyager "}
-                <em>
-                  {"avec Indeora ?"}
+              <h2 style={getStyleObj(whyTheme?.title)}>
+                {whyData?.title_start || "Pourquoi voyager "}
+                <em style={getStyleObj(whyTheme?.titleEm)}>
+                  {whyData?.title_em || "avec Indeora ?"}
                 </em>
               </h2>
             </div>
-            <a className={"text-link"} href={"/a-propos"}>
-              {"Rencontrer notre équipe →"}
+            <a className={"text-link"} href={whyData?.linkUrl || "/a-propos"} style={getStyleObj(whyTheme?.link)}>
+              {whyData?.linkText || "Rencontrer notre équipe →"}
             </a>
           </div>
-          <div className={"why-grid"}>
-            <article>
-              <span className={"why-illustration why-illustration-1"} aria-hidden={"true"}>
+          <div className={"why-grid"} style={getStyleObj(whyTheme?.grid)}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-1"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Experts locaux"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box1_title || "Experts locaux"}
               </h3>
-              <p>
-                {"Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box1_desc || "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."}
               </p>
             </article>
-            <article>
-              <span className={"why-illustration why-illustration-2"} aria-hidden={"true"}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-2"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Voyages sur mesure"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box2_title || "Voyages sur mesure"}
               </h3>
-              <p>
-                {"Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box2_desc || "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."}
               </p>
             </article>
-            <article>
-              <span className={"why-illustration why-illustration-3"} aria-hidden={"true"}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-3"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Guides privés"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box3_title || "Guides privés"}
               </h3>
-              <p>
-                {"Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box3_desc || "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."}
               </p>
             </article>
-            <article>
-              <span className={"why-illustration why-illustration-4"} aria-hidden={"true"}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className={"why-illustration why-illustration-4"} aria-hidden={"true"} style={getStyleObj(whyTheme?.illustration)}>
               </span>
-              <h3>
-                {"Assistance voyage 24h/24 et 7j/7"}
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>
+                {whyData?.box4_title || "Assistance voyage 24h/24 et 7j/7"}
               </h3>
-              <p>
-                {"Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
+              <p style={getStyleObj(whyTheme?.boxDesc)}>
+                {whyData?.box4_desc || "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."}
               </p>
             </article>
           </div>
@@ -701,42 +979,25 @@ export default function Page() {
           </a>
         </div>
         <div className={"footer-bottom"}>
-          <div className={"footer-meta"}>
-            <p>
-              {"© 2026 Indeora Voyages Private Limited · Tous droits réservés"}
-            </p>
-            <a href={"https://www.indeoravoyages.com"} target={"_blank"} rel={"noopener"}>
-              {"indeoravoyages.com"}
-            </a>
-            <span>
-              {"FR · Français"}
-            </span>
-          </div>
-          <nav className={"footer-legal-nav"} aria-label={"Informations et liens légaux"}>
-            <a href={"/plan-du-site"}>
-              {"Plan du site"}
+          <p>
+            {"© 2026 Indeora Voyages. Tous droits réservés."}
+          </p>
+          <nav aria-label={"Informations légales"}>
+            <a href={"/mentions-legales-cgu"}>
+              {"Mentions légales"}
             </a>
             <a href={"/conditions-de-voyage"}>
-              {"Conditions de vente"}
+              {"Conditions de voyage"}
             </a>
             <a href={"/cookies"}>
               {"Cookies"}
             </a>
-            <a href={"/mentions-legales-cgu"}>
-              {"Mentions légales & CGU"}
-            </a>
-            <button type={"button"} className={"cookie-settings-link"}>
-              {"Préférences cookies"}
-            </button>
           </nav>
         </div>
-        <details className={"credits"}>
+        <details className={"footer-credits"}>
           <summary>
             {"Crédits photographiques"}
           </summary>
-          <p>
-            {"Portraits, visuels yoga et carte : repris du site Indeora Voyages fourni comme référence. Visuels illustratifs pour les séjours de bien-être."}
-          </p>
           <p>
             {"Photographies additionnelles recadrées : Ladakh, "}
             <a href={"https://commons.wikimedia.org/wiki/File:Thiksey_Monastery,_Ladakh,_India_(2011).jpg"}>

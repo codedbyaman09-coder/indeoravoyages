@@ -1,0 +1,2382 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+
+const DEFAULT_HERO = {
+  breadcrumbHome: "Accueil",
+  breadcrumbDestinations: "Inspirations",
+  breadcrumbText: "Ahmedabad, le ciel en fête — voyage autour des festivals en Inde",
+  image: "/artisan-reference-opt-946.webp",
+  imageAlt: "Travail d’impression textile, illustration des couleurs et savoir-faire indiens",
+  eyebrow: "INSPIRATIONS · FÊTES ET CULTURES DE L’INDE",
+  title: "Ahmedabad, le ciel en fête",
+  desc: "Les cerfs-volants transforment le ciel d’Ahmedabad autour d’Uttarayan. Le regard se porte vers les toits, les ateliers et les gestes de ceux qui préparent la fête."
+};
+
+const DEFAULT_GUIDE_INTRO = {
+  eyebrow: "COMPRENDRE AVANT DE PARTIR",
+  title: "Uttarayan : les repères essentiels",
+  desc: "Une fête se découvre dans ses récits, ses préparatifs et les gestes de ceux qui la vivent. Ce guide explique les traditions, distingue les régions et vous aide à choisir le bon lieu et le bon moment pour votre visite.",
+  fact1_label: "PÉRIODE HABITUELLE",
+  fact1_value: "Janvier",
+  fact2_label: "OÙ VOYAGER",
+  fact2_value: "Gujarat",
+  fact3_label: "À PRÉVOIR",
+  fact3_value: "Dates à confirmer pour votre année"
+};
+
+const DEFAULT_GUIDE_INTRO_THEME = {
+ factsContainer: {
+  backgroundColor: '#303737',
+  margin: '0px',
+  padding: '25px 7%',
+  border: '0px',
+  borderRadius: '0px',
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  gap: '0px',
+},
+
+fact1Item: {
+  backgroundColor: 'transparent',
+  margin: '0px',
+  padding: '0px',
+  border: '0px',
+  borderRadius: '0px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+},
+
+fact1Label: {
+  color: '#ddb77e',
+  backgroundColor: '',
+  fontSize: '12px',
+  fontWeight: '500',
+  fontFamily: "'DM Sans', sans-serif",
+  textAlign: 'left',
+  textTransform: 'uppercase',
+  letterSpacing: '1px',
+  lineHeight: '1.3',
+  margin: '0 0 16px',
+  padding: '0px',
+},
+
+fact1Value: {
+  color: '#ffffff',
+  backgroundColor: '',
+  fontSize: '16px',
+  fontWeight: '400',
+  fontFamily: "'DM Sans', sans-serif",
+  textAlign: 'left',
+  textTransform: 'none',
+  letterSpacing: 'normal',
+  lineHeight: '1.4',
+  margin: '0px',
+  padding: '0px',
+},
+
+fact2Item: {
+  backgroundColor: 'transparent',
+  margin: '0px',
+  padding: '0px',
+  border: '0px',
+  borderRadius: '0px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+},
+
+fact2Label: {
+  color: '#ddb77e',
+  backgroundColor: '',
+  fontSize: '12px',
+  fontWeight: '500',
+  fontFamily: "'DM Sans', sans-serif",
+  textAlign: 'left',
+  textTransform: 'uppercase',
+  letterSpacing: '1px',
+  lineHeight: '1.3',
+  margin: '0 0 16px',
+  padding: '0px',
+},
+
+fact2Value: {
+  color: '#ffffff',
+  backgroundColor: '',
+  fontSize: '16px',
+  fontWeight: '400',
+  fontFamily: "'DM Sans', sans-serif",
+  textAlign: 'left',
+  textTransform: 'none',
+  letterSpacing: 'normal',
+  lineHeight: '1.4',
+  margin: '0px',
+  padding: '0px',
+},
+
+fact3Item: {
+  backgroundColor: 'transparent',
+  margin: '0px',
+  padding: '0px',
+  border: '0px',
+  borderRadius: '0px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+},
+
+fact3Label: {
+  color: '#ddb77e',
+  backgroundColor: '',
+  fontSize: '12px',
+  fontWeight: '500',
+  fontFamily: "'DM Sans', sans-serif",
+  textAlign: 'left',
+  textTransform: 'uppercase',
+  letterSpacing: '1px',
+  lineHeight: '1.3',
+  margin: '0 0 16px',
+  padding: '0px',
+},
+
+fact3Value: {
+  color: '#ffffff',
+  backgroundColor: '',
+  fontSize: '16px',
+  fontWeight: '400',
+  fontFamily: "'DM Sans', sans-serif",
+  textAlign: 'left',
+  textTransform: 'none',
+  letterSpacing: 'normal',
+  lineHeight: '1.4',
+  margin: '0px',
+  padding: '0px',
+},
+};
+
+const DEFAULT_POSTAGE = {
+  eyebrow: "VOYAGER AUTREMENT",
+  title: "L’Inde commence là où les itinéraires s’arrêtent.",
+  desc: "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."
+};
+
+const DEFAULT_NAV = [
+  { label: "Origines", url: "#origines" },
+  { label: "Quand", url: "#quand" },
+  { label: "Traditions", url: "#traditions" },
+  { label: "Importance", url: "#importance" },
+  { label: "Saveurs", url: "#saveurs" },
+  { label: "Le déroulement", url: "#le-deroulement" },
+  { label: "Les lieux", url: "#les-lieux" },
+  { label: "Repères pratiques", url: "#reperes-pratiques" },
+  { label: "Votre visite", url: "#votre-visite" },
+  { label: "Sources officielles", url: "#sources-officielles" }
+];
+
+const DEFAULT_NAV_THEME = {
+  nav: { backgroundColor: '#ffffff', margin: '0px', padding: '16px 7%', border: '0', borderRadius: '0px', width: '100%', height: '', gap: '4px 28px' },
+  label: { color: '#999999', backgroundColor: '', fontSize: '12px', fontWeight: '600', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.5px', lineHeight: 'normal', margin: '0 8px 0 0', padding: '0px' },
+  link: { color: '#393e3a', backgroundColor: '', fontSize: '14px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.5', margin: '0px', padding: '10px 0', border: '', borderRadius: '' }
+};
+
+const DEFAULT_ARTICLES = {
+  origines: {
+    eyebrow: "UTTARAYAN",
+    title: "Le nom, les origines et les récits.",
+    desc1: "Uttarayan renvoie au mouvement apparent du Soleil vers le nord dans la tradition du calendrier indien. Au Gujarat, la fête est liée à Makar Sankranti, le passage du Soleil dans le signe de Makara. Ce repère saisonnier accompagne le temps des récoltes et le retour de journées plus lumineuses. Il ne faut pas le confondre avec la date astronomique actuelle du solstice d'hiver.",
+    desc2: "La coutume des cerfs-volants transforme cette transition en une fête collective. L'International Kite Festival d'Ahmedabad, organisé depuis 1989, est un événement contemporain qui donne une dimension internationale à la tradition. Les jeux sur les toits, la fête familiale d'Uttarayan et le programme officiel du festival sont liés, mais ne constituent pas un seul et même événement."
+  },
+  quand: {
+    eyebrow: "UTTARAYAN",
+    title: "Quand la fête a-t-elle lieu ?",
+    desc: "Uttarayan se célèbre habituellement autour du 14 janvier ; les festivités peuvent se prolonger le lendemain. Contrairement aux fêtes de pleine lune, ce repère solaire varie peu dans le calendrier civil. Le festival international dispose toutefois de dates et de sites propres, annoncés chaque année par Gujarat Tourism. Vérifiez cette programmation avant d'organiser un déplacement."
+  },
+  traditions: {
+    eyebrow: "UTTARAYAN",
+    title: "Ce que l'on peut voir et comprendre.",
+    image: "/festival-uttarayan-960.webp",
+    imageAlt: "Cerfs-volants au festival international de 2012, sur les rives de la Sabarmati à Ahmedabad.",
+    captionText: "Cerfs-volants au festival international de 2012, sur les rives de la Sabarmati à Ahmedabad.",
+    authorName: "wedstories.studio",
+    authorLink: "#",
+    licenseName: "CC BY-SA 2.0",
+    licenseLink: "#",
+    captionNote: "WebP, sans recadrage.",
+    desc: "On peut découvrir des ateliers de fabrication, des marchés de papier et de bobines, puis des cerfs-volants traditionnels ou de grandes créations internationales. Sur les toits, des groupes cherchent à maintenir leurs cerfs-volants en vol et, dans certains jeux, à couper le fil adverse. Le festival officiel présente aussi des démonstrations et des stands. La visite d'une terrasse privée exige une invitation et un accès sûr."
+  },
+  importance: {
+    eyebrow: "UTTARAYAN",
+    title: "Pourquoi cette fête compte.",
+    desc: "La fête donne à voir la relation entre espace urbain, artisanat et vie familiale. Les toits deviennent des lieux de rencontre ; la préparation est parfois aussi intéressante que le jour principal. Comprendre comment le papier est équilibré, comment le vent est lu et comment un geste s'apprend rend l'expérience plus riche qu'une simple photographie du ciel."
+  },
+  saveurs: {
+    eyebrow: "UTTARAYAN",
+    title: "Les saveurs et les moments de partage.",
+    desc: "L'undhiyu, mélange de légumes de saison, et les jalebis sont souvent associés à Uttarayan au Gujarat. Une pause gourmande aide à découvrir les habitudes hivernales de la région. Les repas sur les terrasses appartiennent à la vie des familles : on peut les partager si l'on est invité, sans traiter une maison comme une attraction publique."
+  },
+  deroulement: {
+    eyebrow: "UTTARAYAN",
+    title: "Du calendrier solaire au ciel des villes",
+    sub1_title: "Uttarayan et Makar Sankranti",
+    sub1_desc: "Uttarayan renvoie au mouvement du soleil vers le nord dans la tradition indienne. La célébration gujaratie est liée à Makar Sankranti, repère du calendrier solaire autour du 14 janvier. Elle appartient à une famille de fêtes saisonnières : ailleurs, Pongal ou d'autres célébrations des récoltes ont des rites et des cuisines différents. Le même moment de l'année n'implique donc pas une fête identique dans tous les États.",
+    sub2_title: "Une fête populaire et un événement organisé",
+    sub2_desc: "Les cerfs-volants des habitants et l'International Kite Festival constituent deux expériences distinctes. Les premiers animent les terrasses et les quartiers ; le second réunit des créations et des participants dans un cadre programmé. Le calendrier officiel peut couvrir plusieurs jours et plusieurs lieux. Vérifiez le programme de l'édition choisie plutôt que de supposer que tout se déroule le 14 janvier.",
+    sub3_title: "Avant le décollage",
+    sub3_desc: "Le voyage peut commencer par les marchés de cerfs-volants : couleurs du papier, baguettes légères, bobines et choix des modèles. S'arrêter devant un atelier donne du sens aux formes vues ensuite dans le ciel. Il ne s'agit pas seulement d'un objet décoratif : son équilibre et sa légèreté déterminent sa façon de voler. Demandez avant de photographier un artisan ou d'entrer dans son espace de travail."
+  },
+  lieux: {
+    eyebrow: "UTTARAYAN",
+    title: "Comment vivre la journée à Ahmedabad",
+    sub1_title: "Choisir son point de vue",
+    sub1_desc: "Un espace officiel permet de regarder les grands modèles sans monter sur un toit. Une terrasse privée donne un aperçu plus intime, mais nécessite une invitation, un accès sûr et des rebords protégés. Elle ne doit jamais être considérée comme ouverte au public. Avec des enfants ou une mobilité réduite, privilégiez un lieu accessible et vérifiez la possibilité de s'asseoir et de sortir facilement.",
+    sub2_title: "Garder du temps pour la vieille ville",
+    sub2_desc: "Associer la fête à une promenade dans les quartiers anciens aide à comprendre Ahmedabad au-delà de l'événement. Les maisons, les ruelles et les activités quotidiennes restent le cadre réel de la célébration. Préparez une balade courte avec un guide local, puis une pause à l'écart du bruit. La lumière, le vent et l'affluence influencent ce que l'on peut observer."
+  },
+  reperes: {
+    eyebrow: "UTTARAYAN",
+    title: "Saveurs et gestes à connaître",
+    sub1_title: "Un repas d'hiver",
+    sub1_desc: "L'undhiyu, préparation gujaratie de légumes d'hiver, et les jalebi figurent parmi les saveurs associées à cette période. Les douceurs au sésame et au jaggery rappellent également les fêtes de janvier. Plutôt que de chercher un menu prétendument unique, demandez à votre hôte ce qu'il prépare habituellement et pourquoi : les habitudes familiales font partie de l'intérêt de la visite.",
+    sub2_title: "Peut-on essayer de faire voler un cerf-volant ?",
+    sub2_desc: "Oui, dans un espace adapté et avec du matériel sûr. Évitez les fils métalliques ou coupants : ils peuvent blesser les personnes et les oiseaux. Ne courez pas après un cerf-volant tombé dans la circulation et ne vous approchez pas du bord d'un toit pour récupérer un fil. Le plaisir de participer ne dépend pas d'une compétition ; apprendre un geste avec un habitant suffit souvent."
+  },
+  visite: {
+    eyebrow: "UTTARAYAN",
+    title: "Vivre la fête à votre rythme.",
+    desc1: "À Ahmedabad, combinez une visite de marché ou d'atelier avec un temps d'observation au site officiel. Réservez une autre demi-journée pour la vieille ville, afin de ne pas réduire votre séjour à l'événement. Un cadre public aménagé convient mieux qu'un toit non protégé pour les enfants ou les personnes peu à l'aise avec la hauteur.",
+    desc2: "Évitez les fils métalliques et les fils synthétiques abrasifs, dangereux pour les personnes et les oiseaux. Ne ramassez pas un fil près d'une route ou d'un câble électrique. L'accès à une zone de vol ou à une terrasse n'est pas garanti par la présence au festival : choisissez un point de vue autorisé, demandez avant de photographier les familles et conservez du temps pour les déplacements."
+  },
+  sources: {
+    eyebrow: "POUR ALLER PLUS LOIN",
+    title: "Sources officielles et informations utiles.",
+    desc: "Consultez ces organismes pour approfondir les récits, découvrir les traditions et vérifier les dates ou le programme de votre année. Une ancienne édition ne confirme pas les manifestations de l'année suivante. Les liens s'ouvrent dans un nouvel onglet.",
+    link1_label: "Gujarat Tourism · International Kite Festival",
+    link1_url: "#",
+    link2_label: "Site officiel · programme du festival",
+    link2_url: "#"
+  },
+  split: {
+    title: "Un voyage, pas seulement un événement.",
+    desc1: "Une fête peut devenir le fil conducteur de votre circuit en Inde. Nous l'inscrivons dans un parcours équilibré, avec des découvertes culturelles, des adresses choisies et des temps libres.",
+    desc2: "Les périodes indiquées sont des repères saisonniers. Les fêtes liées aux calendriers lunaires changent de date chaque année. Avant toute réservation, nous confirmons les célébrations, leur accessibilité et les prestations possibles."
+  },
+  context: {
+    eyebrow: "LE REGARD INDEORA",
+    title: "Regarder aussi les coulisses.",
+    desc: "Les ateliers et les marchés racontent autant la fête que le ciel d’Ahmedabad. Une promenade dans les quartiers anciens permet de comprendre cette préparation.",
+    aside_eyebrow: "POUR BIEN LE VIVRE",
+    aside_desc: "Une découverte depuis une terrasse ou une rencontre dans un atelier se confirme avec les personnes concernées. Nous ne présentons pas les espaces privés comme des accès acquis.",
+    aside_link_text: "Imaginer mon voyage autour de cette fête",
+    aside_link_url: "/creer-mon-voyage?envie=cerfs-volants"
+  }
+};
+
+const DEFAULT_ARTICLES_THEME = {
+  section: { backgroundColor: '#ffffff', margin: '0px', padding: '20px 5vw 80px', border: '0px', borderRadius: '0px', width: '100%' },
+  container: { maxWidth: '900px', margin: '0 auto' },
+  article: { padding: '40px 0', border: '0px', margin: '0px' },
+  eyebrow: { color: '#c6a86d', fontSize: '11px', fontWeight: '600', fontFamily: '', letterSpacing: '1.5px', textTransform: 'uppercase', margin: '0 0 24px' },
+  title: { color: '#242727', fontSize: '42px', fontWeight: '400', fontFamily: '"Playfair Display", serif', letterSpacing: 'normal', lineHeight: 'normal', margin: '0 0 32px' },
+  subtitle: { color: '#242727', fontSize: '16px', fontWeight: '600', fontFamily: '', margin: '32px 0 8px' },
+  desc: { color: '#555d55', fontSize: '16px', lineHeight: '1.9', fontFamily: '', margin: '0 0 24px' },
+  divider: { border: 'none', borderColor: '#e3e3da', margin: '0px' },
+  figure: { margin: '0 0 32px 0' },
+  image: { width: '100%', height: 'auto', borderRadius: '0px' },
+  caption: { color: '#767676', fontSize: '13px', lineHeight: '1.5' },
+  linksList: { margin: '32px 0 0 0', borderTop: '1px solid #e3e3da' },
+  link: { color: '#80612f', fontSize: '15px', fontFamily: '', padding: '16px 0' }
+};
+
+const DEFAULT_CTA = {
+  eyebrow: "LA SUITE S’ÉCRIT AVEC VOUS",
+  title: "Et si nous en parlions ?",
+  desc: "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent.",
+  buttonText: "Créons votre voyage",
+  buttonLink: "/creer-mon-voyage?envie=Ahmedabad,%20le%20ciel%20en%20f%C3%AAte"
+};
+
+const DEFAULT_CTA_THEME = {
+  section: { backgroundColor: '#ffffff', margin: '0px', padding: '70px 7% 80px', border: '0px', borderRadius: '0px', width: '100%', height: '', gap: '0px' },
+  eyebrow: { color: '#a8762e', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'center', textTransform: 'uppercase', letterSpacing: '2.5px', lineHeight: '1.6', margin: '0 0 25px', padding: '0px' },
+  title: { color: '#193e35', backgroundColor: '', fontSize: '48px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'center', textTransform: 'none', letterSpacing: '-0.5px', lineHeight: '1.2', margin: '0 0 20px', padding: '0px' },
+  desc: { color: '#424a46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'center', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.75', margin: '18px 0 25px', padding: '0px' },
+  button: { color: '#193e35', backgroundColor: '#c5a059', fontSize: '13px', fontWeight: '500', fontFamily: "'DM Sans', sans-serif", textAlign: 'center', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '14px 28px', border: '0px', borderRadius: '0px', width: 'auto', height: 'auto' }
+};
+
+const DEFAULT_WHY = {
+  eyebrow: "L’ATTENTION INDEORA",
+  title_start: "Pourquoi voyager ",
+  title_em: "avec Indeora ?",
+  linkText: "Rencontrer notre équipe →",
+  linkUrl: "/a-propos",
+  box1_title: "Experts locaux",
+  box1_desc: "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.",
+  box2_title: "Voyages sur mesure",
+  box2_desc: "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme.",
+  box3_title: "Guides privés",
+  box3_desc: "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.",
+  box4_title: "Assistance voyage 24h/24 et 7j/7",
+  box4_desc: "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."
+};
+
+const DEFAULT_WHY_THEME = {
+  section: { backgroundColor: 'transparent', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%', height: '', gap: '0px' },
+  heading: { backgroundColor: 'transparent', margin: '0 0 30px', padding: '0px', width: '100%', maxWidth: '' },
+  eyebrow: { color: '#a8762e', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'left', textTransform: 'uppercase', letterSpacing: '2.5px', lineHeight: '1.6', margin: '0 0 25px', padding: '0px' },
+  title: { color: '#123f35', backgroundColor: '', fontSize: '43px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.16', margin: '0px', padding: '0px' },
+  titleEm: { color: '#123f35', fontStyle: 'italic', fontWeight: '400' },
+  link: { color: '#99533f', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'left', textTransform: 'none', letterSpacing: '1.8px', lineHeight: '1.6', margin: '0px', padding: '0 0 8px' },
+  grid: { backgroundColor: 'transparent', margin: '0px', padding: '0px', gap: '22px' },
+  article: { backgroundColor: '#303637', margin: '0px', padding: '28px 24px 32px', border: '1px solid #4a5051', borderRadius: '16px' },
+  illustration: { width: '80px', height: '74px', margin: '0 auto 16px', padding: '0px', borderRadius: '0px' },
+  boxTitle: { color: '#ffffff', backgroundColor: '', fontSize: '22px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'center', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.3', margin: '0 0 12px', padding: '0px' },
+  boxDesc: { color: '#e2ded6', backgroundColor: '', fontSize: '14px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'center', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.75', margin: '0px', padding: '0px' }
+};
+
+const DEFAULT_HERO_THEME = {
+  section: { backgroundColor: '', margin: '-102px 0 0 0', padding: '0px', border: '', borderRadius: '', width: '100%', height: '620px' },
+  image: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', margin: '0px', padding: '0px' },
+  breadcrumbs: { color: '#f5f0e5', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'none', letterSpacing: '', lineHeight: '1.6', margin: '0px', padding: '0px' },
+  content: { backgroundColor: '', margin: '0px', padding: '0px', width: '', maxWidth: '900px' },
+  eyebrow: { color: '#ead2a3', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.8px', lineHeight: '1.6', margin: '0 0 16px', padding: '0px' },
+  title: { color: '#fff8e9', backgroundColor: '', fontSize: '68px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: '-1px', lineHeight: '1.12', margin: '0 0 24px', padding: '0px' },
+  desc: { color: '#f4f1e9', backgroundColor: '', fontSize: '17px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'left', textTransform: 'none', letterSpacing: '', lineHeight: '1.85', margin: '0px', padding: '0px' }
+};
+
+const DEFAULT_POSTAGE_THEME = {
+  section: { backgroundColor: '#f6eedb', margin: '-47px auto 28px', padding: '18px 26px 18px 90px', border: '1px solid #ded1b1', borderRadius: '0px', width: '72.6%', height: '', gap: '25px' },
+  copy: { backgroundColor: 'transparent', margin: '0px', padding: '0px', width: 'auto', maxWidth: '760px' },
+  eyebrow: { color: '#946d3e', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '2px', lineHeight: '1.6', margin: '0 0 8px', padding: '0px' },
+  title: { color: '#244330', backgroundColor: '', fontSize: '25px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.22', margin: '0 0 9px', padding: '0px' },
+  desc: { color: '#5a604c', backgroundColor: '', fontSize: '15px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.55', margin: '0px', padding: '0px' },
+  seal: { backgroundColor: '', margin: '0px', padding: '0px', border: '0px', borderRadius: '50%', width: '138px', height: '138px' }
+};
+
+function HeroThemeControls({ title, value, onChange }) {
+  const labels = {
+    color: 'Text Color', backgroundColor: 'Background Color', fontSize: 'Font Size',
+    fontWeight: 'Font Weight', fontFamily: 'Font Family', textAlign: 'Text Align',
+    textTransform: 'Text Transform', letterSpacing: 'Letter Spacing', lineHeight: 'Line Height',
+    margin: 'Margin', padding: 'Padding', border: 'Border', borderRadius: 'Border Radius',
+    width: 'Width', maxWidth: 'Max Width', height: 'Height', gap: 'Gap', objectFit: 'Object Fit', objectPosition: 'Object Position'
+  };
+  const choices = {
+    textAlign: ['left', 'center', 'right', 'justify'],
+    textTransform: ['none', 'uppercase', 'lowercase', 'capitalize'],
+    objectFit: ['cover', 'contain', 'fill', 'none', 'scale-down']
+  };
+  return (
+    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+      <h5 className="font-medium text-gray-700 mb-4">{title}</h5>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {Object.keys(value).map((field) => (
+          <label key={field} className="block">
+            <span className="block text-xs text-gray-500 mb-1">{labels[field] || field}</span>
+            {choices[field] ? (
+              <select value={value[field] ?? ''} onChange={(e) => onChange(field, e.target.value)} className="w-full px-3 py-1.5 border rounded focus:outline-none text-sm">
+                <option value="">Default</option>
+                {choices[field].map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+            ) : (
+              <input type="text" value={value[field] ?? ''} onChange={(e) => onChange(field, e.target.value)} placeholder="Default" className="w-full px-3 py-1.5 border rounded focus:outline-none text-sm" />
+            )}
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function CerfsVolantsAdminPage() {
+  const [heroData, setHeroData] = useState(DEFAULT_HERO);
+  const [heroTheme, setHeroTheme] = useState(DEFAULT_HERO_THEME);
+  const [savingHeroTheme, setSavingHeroTheme] = useState(false);
+
+  const [postageData, setPostageData] = useState(DEFAULT_POSTAGE);
+  const [postageTheme, setPostageTheme] = useState(DEFAULT_POSTAGE_THEME);
+  const [savingPostageTheme, setSavingPostageTheme] = useState(false);
+
+  const [guideIntroData, setGuideIntroData] = useState(DEFAULT_GUIDE_INTRO);
+  const [savingGuideIntro, setSavingGuideIntro] = useState(false);
+  const [guideIntroTheme, setGuideIntroTheme] = useState(DEFAULT_GUIDE_INTRO_THEME);
+  const [savingGuideIntroTheme, setSavingGuideIntroTheme] = useState(false);
+
+  const [navData, setNavData] = useState(DEFAULT_NAV);
+  const [savingNav, setSavingNav] = useState(false);
+  const [navTheme, setNavTheme] = useState(DEFAULT_NAV_THEME);
+  const [savingNavTheme, setSavingNavTheme] = useState(false);
+
+  const [articlesData, setArticlesData] = useState(DEFAULT_ARTICLES);
+  const [savingArticles, setSavingArticles] = useState(false);
+  const [articlesTheme, setArticlesTheme] = useState(DEFAULT_ARTICLES_THEME);
+  const [savingArticlesTheme, setSavingArticlesTheme] = useState(false);
+
+  const [ctaData, setCtaData] = useState(DEFAULT_CTA);
+  const [ctaTheme, setCtaTheme] = useState(DEFAULT_CTA_THEME);
+  const [savingCtaTheme, setSavingCtaTheme] = useState(false);
+
+  const [whyData, setWhyData] = useState(DEFAULT_WHY);
+  const [whyTheme, setWhyTheme] = useState(DEFAULT_WHY_THEME);
+  const [savingWhyTheme, setSavingWhyTheme] = useState(false);
+
+  const [loading, setLoading] = useState(true);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [savingHero, setSavingHero] = useState(false);
+  const [savingPostage, setSavingPostage] = useState(false);
+  const [savingCta, setSavingCta] = useState(false);
+  const [savingWhy, setSavingWhy] = useState(false);
+
+  useEffect(() => {
+    fetchSettings();
+  }, []);
+
+  const fetchSettings = async () => {
+    try {
+      const results = await Promise.all([
+        fetch('/api/admin/cerfs-volants/hero').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/hero-theme').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/postage').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/postage-theme').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/guide-intro').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/guide-intro-theme').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/nav').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/nav-theme').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/articles').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/articles-theme').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/cta').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/cta-theme').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/why').then(r => r.json()).catch(() => null),
+        fetch('/api/admin/cerfs-volants/why-theme').then(r => r.json()).catch(() => null),
+      ]);
+
+      const [
+        heroRes, heroThemeRes,
+        postageRes, postageThemeRes,
+        guideIntroRes, guideIntroThemeRes, navRes, navThemeRes,
+        articlesRes, articlesThemeRes,
+        ctaRes, ctaThemeRes,
+        whyRes, whyThemeRes
+      ] = results;
+
+      if (heroRes?.success && heroRes.data) setHeroData({ ...DEFAULT_HERO, ...heroRes.data });
+      if (heroThemeRes?.success && heroThemeRes.data) setHeroTheme({ ...DEFAULT_HERO_THEME, ...heroThemeRes.data });
+      if (postageRes?.success && postageRes.data) setPostageData({ ...DEFAULT_POSTAGE, ...postageRes.data });
+      if (postageThemeRes?.success && postageThemeRes.data) setPostageTheme({ ...DEFAULT_POSTAGE_THEME, ...postageThemeRes.data });
+      if (guideIntroRes?.success && guideIntroRes.data) setGuideIntroData({ ...DEFAULT_GUIDE_INTRO, ...guideIntroRes.data });
+      if (guideIntroThemeRes?.success && guideIntroThemeRes.data) setGuideIntroTheme({ ...DEFAULT_GUIDE_INTRO_THEME, ...guideIntroThemeRes.data });
+      if (navRes?.success && navRes.data) setNavData(navRes.data);
+      if (navThemeRes?.success && navThemeRes.data) setNavTheme({ ...DEFAULT_NAV_THEME, ...navThemeRes.data });
+      if (articlesRes?.success && articlesRes.data) setArticlesData({ ...DEFAULT_ARTICLES, ...articlesRes.data });
+      if (articlesThemeRes?.success && articlesThemeRes.data) setArticlesTheme({ ...DEFAULT_ARTICLES_THEME, ...articlesThemeRes.data });
+      if (ctaRes?.success && ctaRes.data) setCtaData({ ...DEFAULT_CTA, ...ctaRes.data });
+      if (ctaThemeRes?.success && ctaThemeRes.data) setCtaTheme({ ...DEFAULT_CTA_THEME, ...ctaThemeRes.data });
+      if (whyRes?.success && whyRes.data) setWhyData({ ...DEFAULT_WHY, ...whyRes.data });
+      if (whyThemeRes?.success && whyThemeRes.data) setWhyTheme({ ...DEFAULT_WHY_THEME, ...whyThemeRes.data });
+    } catch (error) {
+      console.error('Error fetching cerfs-volants settings:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleHeroThemeChange = (element, field, value) => {
+    setHeroTheme((prev) => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleHeroThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingHeroTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/hero-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(heroTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Hero Theme enregistré avec succès !');
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingHeroTheme(false);
+    }
+  };
+
+  const handleHeroThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Hero ?')) return;
+    setHeroTheme(DEFAULT_HERO_THEME);
+    setSavingHeroTheme(true);
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/hero-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_HERO_THEME)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Hero Theme réinitialisé avec succès !');
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingHeroTheme(false);
+    }
+  };
+
+  const handlePostageThemeChange = (element, field, value) => {
+    setPostageTheme((prev) => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handlePostageThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingPostageTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/postage-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(postageTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Signature / Postage Theme enregistré avec succès !');
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingPostageTheme(false);
+    }
+  };
+
+  const handlePostageThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de la section Signature ?')) return;
+    setPostageTheme(DEFAULT_POSTAGE_THEME);
+    setSavingPostageTheme(true);
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/postage-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_POSTAGE_THEME)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Signature / Postage Theme réinitialisé avec succès !');
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingPostageTheme(false);
+    }
+  };
+
+  const handleGuideIntroThemeChange = (element, field, value) => {
+    setGuideIntroTheme((prev) => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleGuideIntroThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingGuideIntroTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/guide-intro-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(guideIntroTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Guide Intro Theme enregistré avec succès !');
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingGuideIntroTheme(false);
+    }
+  };
+
+  const handleGuideIntroThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles de la section Comprendre avant de partir ?')) return;
+    setGuideIntroTheme(DEFAULT_GUIDE_INTRO_THEME);
+    setSavingGuideIntroTheme(true);
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/guide-intro-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_GUIDE_INTRO_THEME)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Guide Intro Theme réinitialisé avec succès !');
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingGuideIntroTheme(false);
+    }
+  };
+
+  const handleNavThemeChange = (element, field, value) => {
+    setNavTheme((prev) => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleNavThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingNavTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/nav-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(navTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Sommaire Theme enregistré avec succès !');
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingNavTheme(false);
+    }
+  };
+
+  const handleNavThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles du Sommaire ?')) return;
+    setNavTheme(DEFAULT_NAV_THEME);
+    setSavingNavTheme(true);
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/nav-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_NAV_THEME)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Sommaire Theme réinitialisé avec succès !');
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingNavTheme(false);
+    }
+  };
+
+  const handleArticlesThemeChange = (element, field, value) => {
+    setArticlesTheme((prev) => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleArticlesThemeSubmit = async (e) => {
+    e.preventDefault();
+    setSavingArticlesTheme(true);
+    setSaveSuccess(false);
+
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/articles-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(articlesTheme)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Articles Theme enregistré avec succès !');
+      } else {
+        alert(data.message || 'Erreur lors de l’enregistrement');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur réseau');
+    } finally {
+      setSavingArticlesTheme(false);
+    }
+  };
+
+  const handleArticlesThemeReset = async () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser les styles des Articles ?')) return;
+    setArticlesTheme(DEFAULT_ARTICLES_THEME);
+    setSavingArticlesTheme(true);
+    try {
+      const res = await fetch('/api/admin/cerfs-volants/articles-theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DEFAULT_ARTICLES_THEME)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Articles Theme réinitialisé avec succès !');
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSavingArticlesTheme(false);
+    }
+  };
+
+  const handleWhyThemeChange = (element, field, value) => {
+    setWhyTheme((prev) => ({
+      ...prev,
+      [element]: {
+        ...(prev[element] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const saveSection = async (endpoint, data, setSaving) => {
+    if (setSaving) setSaving(true);
+    setSaveSuccess(false);
+
+    try {
+      const apiPath = endpoint.replace('page_cerfs_volants_', '').replace(/_/g, '-');
+      const res = await fetch(`/api/admin/cerfs-volants/${apiPath}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      if (result.success) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert('Enregistré avec succès !');
+      } else {
+        alert(result.message || 'Erreur lors de l’enregistrement.');
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Erreur réseau.');
+    } finally {
+      if (setSaving) setSaving(false);
+    }
+  };
+
+  const resetSection = async (endpoint, defaultData, setData, setSaving) => {
+    if (!confirm('Voulez-vous vraiment réinitialiser cette section ?')) return;
+    if (setSaving) setSaving(true);
+
+    try {
+      const apiPath = endpoint.replace('page_cerfs_volants_', '').replace(/_/g, '-');
+      const res = await fetch(`/api/admin/cerfs-volants/${apiPath}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(defaultData)
+      });
+
+      const result = await res.json();
+      if (result.success) {
+        setData(defaultData);
+        alert('Réinitialisé avec succès !');
+      } else {
+        alert('Erreur lors de la réinitialisation.');
+      }
+    } catch (e) {
+      alert('Erreur réseau.');
+    } finally {
+      if (setSaving) setSaving(false);
+    }
+  };
+
+  const handleImageUpload = async (e, callback) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('image', file);
+    try {
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        const data = await res.json();
+        callback(data.url);
+      } else {
+        alert('Échec de téléchargement de l’image.');
+      }
+    } catch (err) {
+      alert('Erreur de téléchargement.');
+    }
+  };
+
+  if (loading) return <div className="p-8">Chargement en cours...</div>;
+
+  return (
+    <div className="p-8 h-full overflow-y-auto w-full">
+      {/* Header Breadcrumb & Actions */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-8 border-b border-gray-200 gap-4">
+        <div>
+          <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+            <Link href="/admin/inspirations" className="hover:text-blue-600 transition">Inspirations</Link>
+            <span>/</span>
+            <span className="text-gray-900 font-medium">Cerfs-Volants</span>
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900">Cerfs-Volants — Page Management</h1>
+          <p className="text-sm text-gray-500 mt-1">Gérez le contenu éditorial, les repères et les articles de la page /cerfs-volants.</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/cerfs-volants"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 border rounded-lg bg-white text-gray-700 hover:bg-gray-50 text-sm font-semibold transition shadow-sm"
+          >
+            <span>Voir le site</span>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </Link>
+          <Link
+            href="/admin/inspirations"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold rounded-lg transition shadow-sm"
+          >
+            ← Retour à Inspirations
+          </Link>
+        </div>
+      </div>
+
+      {saveSuccess && (
+        <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-sm flex items-center gap-2">
+          <span className="font-bold">✓</span> Les modifications ont été enregistrées avec succès et sont actives sur <code>/cerfs-volants</code> !
+        </div>
+      )}
+
+      {/* 1. Hero Section */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">1. Hero Section (Haut de page)</h3>
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_hero', heroData, setSavingHero); }} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Eyebrow</label>
+              <input
+                type="text"
+                value={heroData.eyebrow}
+                onChange={(e) => setHeroData({ ...heroData, eyebrow: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Title</label>
+              <input
+                type="text"
+                value={heroData.title}
+                onChange={(e) => setHeroData({ ...heroData, title: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm text-gray-700 mb-1">Description</label>
+              <textarea
+                value={heroData.desc}
+                onChange={(e) => setHeroData({ ...heroData, desc: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+                rows="2"
+              ></textarea>
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Breadcrumb Middle Link (Destinations)</label>
+              <input
+                type="text"
+                value={heroData.breadcrumbDestinations || ''}
+                onChange={(e) => setHeroData({ ...heroData, breadcrumbDestinations: e.target.value })}
+                placeholder="Destinations"
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Breadcrumb Sub-text (Page Actuelle)</label>
+              <input
+                type="text"
+                value={heroData.breadcrumbText}
+                onChange={(e) => setHeroData({ ...heroData, breadcrumbText: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Image Alt Text</label>
+              <input
+                type="text"
+                value={heroData.imageAlt}
+                onChange={(e) => setHeroData({ ...heroData, imageAlt: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Hero Image</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleImageUpload(e, (url) => setHeroData({ ...heroData, image: url }))}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+              {heroData.image && (
+                <div className="mt-2">
+                  <img src={heroData.image} alt={heroData.imageAlt || "Hero preview"} className="h-28 object-cover rounded shadow-sm" />
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="flex gap-4 pt-4 border-t">
+            <button type="submit" disabled={savingHero} className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm">
+              {savingHero ? 'Enregistrement...' : 'Enregistrer le Hero'}
+            </button>
+            <button
+              type="button"
+              disabled={savingHero}
+              onClick={() => resetSection('page_cerfs_volants_hero', DEFAULT_HERO, setHeroData, setSavingHero)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* Hero Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Hero Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Hero (couleurs, polices, tailles, espacements). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleHeroThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_HERO_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Hero Section Wrapper (Conteneur principal)',
+                  image: 'Hero Image (Image de fond / illustration)',
+                  breadcrumbs: 'Hero Breadcrumbs (Fil d’Ariane)',
+                  content: 'Hero Content Wrapper (Bloc textes)',
+                  eyebrow: 'Hero Eyebrow (Surtitre)',
+                  title: 'Hero Title (Titre)',
+                  desc: 'Hero Description (Sous-titre)'
+                }[element] || element}
+                value={{ ...DEFAULT_HERO_THEME[element], ...(heroTheme[element] || {}) }}
+                onChange={(field, value) => handleHeroThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingHeroTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingHeroTheme ? 'Enregistrement...' : 'Enregistrer Hero Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingHeroTheme}
+                onClick={handleHeroThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Hero Theme
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* 2. Notre Signature (Postage) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">2. Notre Signature (Voyager Autrement)</h3>
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_postage', postageData, setSavingPostage); }} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Eyebrow</label>
+              <input
+                type="text"
+                value={postageData.eyebrow}
+                onChange={(e) => setPostageData({ ...postageData, eyebrow: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Title</label>
+              <input
+                type="text"
+                value={postageData.title}
+                onChange={(e) => setPostageData({ ...postageData, title: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm text-gray-700 mb-1">Description</label>
+              <textarea
+                value={postageData.desc}
+                onChange={(e) => setPostageData({ ...postageData, desc: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+                rows="2"
+              ></textarea>
+            </div>
+          </div>
+          <div className="flex gap-4 pt-4 border-t">
+            <button type="submit" disabled={savingPostage} className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm">
+              {savingPostage ? 'Enregistrement...' : 'Enregistrer la Signature'}
+            </button>
+            <button
+              type="button"
+              disabled={savingPostage}
+              onClick={() => resetSection('page_cerfs_volants_postage', DEFAULT_POSTAGE, setPostageData, setSavingPostage)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* Signature Strip (Postage) Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Notre Signature Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles de la section Signature (fond beige/doré, typographie, espacements, tampon sceau). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handlePostageThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_POSTAGE_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Signature Section Wrapper (Bloc conteneur complet)',
+                  copy: 'Signature Content Copy (Bloc des textes)',
+                  eyebrow: 'Signature Eyebrow (Surtitre)',
+                  title: 'Signature Title (Titre)',
+                  desc: 'Signature Description (Texte descriptif)',
+                  seal: 'Signature Seal / Stamp (Sceau / Tampon Indeora)'
+                }[element] || element}
+                value={{ ...DEFAULT_POSTAGE_THEME[element], ...(postageTheme[element] || {}) }}
+                onChange={(field, value) => handlePostageThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingPostageTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingPostageTheme ? 'Enregistrement...' : 'Enregistrer Signature Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingPostageTheme}
+                onClick={handlePostageThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Signature Theme
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* 3. Guide Intro Section (Comprendre avant de partir & Repères) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8" id="admin-guide-intro">
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">3. Comprendre avant de partir (Guide Intro & Repères essentiels)</h3>
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_guide_intro', guideIntroData, setSavingGuideIntro); }} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Surtitre (Eyebrow)</label>
+              <input
+                type="text"
+                value={guideIntroData.eyebrow}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, eyebrow: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Titre (Title)</label>
+              <input
+                type="text"
+                value={guideIntroData.title}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, title: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm text-gray-700 mb-1">Description</label>
+            <textarea
+              value={guideIntroData.desc}
+              onChange={(e) => setGuideIntroData({ ...guideIntroData, desc: e.target.value })}
+              className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              rows="3"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div className="p-3 bg-gray-50 rounded-lg border">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Point 1 : Titre / Label</label>
+              <input
+                type="text"
+                value={guideIntroData.fact1_label}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, fact1_label: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm mb-2"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Point 1 : Valeur</label>
+              <input
+                type="text"
+                value={guideIntroData.fact1_value}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, fact1_value: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+              />
+            </div>
+
+            <div className="p-3 bg-gray-50 rounded-lg border">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Point 2 : Titre / Label</label>
+              <input
+                type="text"
+                value={guideIntroData.fact2_label}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, fact2_label: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm mb-2"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Point 2 : Valeur</label>
+              <input
+                type="text"
+                value={guideIntroData.fact2_value}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, fact2_value: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+              />
+            </div>
+
+            <div className="p-3 bg-gray-50 rounded-lg border">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Point 3 : Titre / Label</label>
+              <input
+                type="text"
+                value={guideIntroData.fact3_label}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, fact3_label: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm mb-2"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Point 3 : Valeur</label>
+              <input
+                type="text"
+                value={guideIntroData.fact3_value}
+                onChange={(e) => setGuideIntroData({ ...guideIntroData, fact3_value: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+              />
+            </div>
+          </div>
+
+          <div className="flex gap-4 pt-4 border-t">
+            <button
+              type="submit"
+              disabled={savingGuideIntro}
+              className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm"
+            >
+              {savingGuideIntro ? 'Enregistrement...' : 'Enregistrer Guide Intro'}
+            </button>
+            <button
+              type="button"
+              disabled={savingGuideIntro}
+              onClick={() => resetSection('page_cerfs_volants_guide_intro', DEFAULT_GUIDE_INTRO, setGuideIntroData, setSavingGuideIntro)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* Guide Intro Theme & Styling */}
+        <div className="mt-8 pt-6 border-t border-gray-100">
+          <div className="mb-4">
+            <h4 className="font-semibold text-gray-800">Comprendre avant de partir (Guide Intro & Repères essentiels) Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez les styles (couleurs, polices, espacements) de la section Comprendre avant de partir.</p>
+          </div>
+
+          <form onSubmit={handleGuideIntroThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_GUIDE_INTRO_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Guide Intro Section Wrapper (Bloc conteneur complet)',
+                  container: 'Guide Intro Container (Largeur maximale et centrage)',
+                  eyebrow: 'Guide Intro Eyebrow (Surtitre)',
+                  title: 'Guide Intro Title (Titre)',
+                  desc: 'Guide Intro Description (Texte descriptif)',
+                  factsContainer: 'Bandeau Sombre Repères / Facts Container (Fond sombre #2f3434, padding, etc.)',
+                  fact1Item: 'Point 1 : Conteneur / Box',
+                  fact1Label: 'Point 1 : Titre / Label',
+                  fact1Value: 'Point 1 : Valeur',
+                  fact2Item: 'Point 2 : Conteneur / Box',
+                  fact2Label: 'Point 2 : Titre / Label',
+                  fact2Value: 'Point 2 : Valeur',
+                  fact3Item: 'Point 3 : Conteneur / Box',
+                  fact3Label: 'Point 3 : Titre / Label (ex: À PRÉVOIR)',
+                  fact3Value: 'Point 3 : Valeur (ex: Dates à confirmer)'
+                }[element] || element}
+                value={{ ...DEFAULT_GUIDE_INTRO_THEME[element], ...(guideIntroTheme[element] || {}) }}
+                onChange={(field, value) => handleGuideIntroThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingGuideIntroTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingGuideIntroTheme ? 'Enregistrement...' : 'Enregistrer Guide Intro Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingGuideIntroTheme}
+                onClick={handleGuideIntroThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Guide Intro Theme
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* 4. Sommaire de lecture (Navigation Links) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8" id="admin-sommaire">
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">4. Sommaire de lecture (Liens d’ancrage)</h3>
+        <p className="text-sm text-gray-500 mb-4">Définissez les 10 liens du sommaire affichés sous l'introduction.</p>
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_nav', navData, setSavingNav); }} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {navData.map((item, idx) => (
+              <div key={idx} className="p-3 border rounded-lg bg-gray-50 flex flex-col gap-2">
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Lien #{idx + 1}</span>
+                <div>
+                  <label className="block text-xs text-gray-600 mb-1">Libellé (Label)</label>
+                  <input
+                    type="text"
+                    value={item.label}
+                    onChange={(e) => {
+                      const updated = [...navData];
+                      updated[idx].label = e.target.value;
+                      setNavData(updated);
+                    }}
+                    className="w-full px-3 py-2 border rounded-lg focus:outline-none text-sm bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-600 mb-1">Cible / URL (ex: #origines, #quand)</label>
+                  <input
+                    type="text"
+                    value={item.url}
+                    onChange={(e) => {
+                      const updated = [...navData];
+                      updated[idx].url = e.target.value;
+                      setNavData(updated);
+                    }}
+                    className="w-full px-3 py-2 border rounded-lg focus:outline-none text-sm bg-white"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-4 pt-4 border-t">
+            <button
+              type="submit"
+              disabled={savingNav}
+              className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm"
+            >
+              {savingNav ? 'Enregistrement...' : 'Enregistrer le Sommaire'}
+            </button>
+            <button
+              type="button"
+              disabled={savingNav}
+              onClick={() => resetSection('page_cerfs_volants_nav', DEFAULT_NAV, setNavData, setSavingNav)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* Sommaire Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Sommaire Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez l’apparence de la barre du sommaire et des liens (couleurs, espacements, typographie). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleNavThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_NAV_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  nav: 'Sommaire Bar Container (Conteneur barre nav)',
+                  label: 'Sommaire Label (ex: DANS CETTE PAGE)',
+                  link: 'Sommaire Links (Liens texte du sommaire)'
+                }[element] || element}
+                value={{ ...DEFAULT_NAV_THEME[element], ...(navTheme[element] || {}) }}
+                onChange={(field, value) => handleNavThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingNavTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingNavTheme ? 'Enregistrement...' : 'Enregistrer Sommaire Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingNavTheme}
+                onClick={handleNavThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Sommaire Theme
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* 5. Articles de destination (Origines, Quand, Traditions, etc.) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8" id="admin-articles">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="text-lg font-semibold text-gray-800">5. Articles & Récits d’Uttarayan (Contenu éditorial principal)</h3>
+            <p className="text-sm text-gray-500">Modifiez le contenu textuel et les images de chaque article affiché sur <code>/cerfs-volants</code>.</p>
+          </div>
+        </div>
+
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_articles', articlesData, setSavingArticles); }} className="space-y-6">
+          {/* Article 1: Origines */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #1 — Origines (#origines)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.origines?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, origines: { ...articlesData.origines, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.origines?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, origines: { ...articlesData.origines, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Paragraphe 1</label>
+                <textarea
+                  value={articlesData.origines?.desc1 || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, origines: { ...articlesData.origines, desc1: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Paragraphe 2</label>
+                <textarea
+                  value={articlesData.origines?.desc2 || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, origines: { ...articlesData.origines, desc2: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 2: Quand */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #2 — Quand la fête a-t-elle lieu ? (#quand)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.quand?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, quand: { ...articlesData.quand, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.quand?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, quand: { ...articlesData.quand, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description</label>
+                <textarea
+                  value={articlesData.quand?.desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, quand: { ...articlesData.quand, desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 3: Traditions */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #3 — Ce que l'on peut voir et comprendre (#traditions)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.traditions?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.traditions?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Image URL</label>
+                <input
+                  type="text"
+                  value={articlesData.traditions?.image || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, image: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Image Alt</label>
+                <input
+                  type="text"
+                  value={articlesData.traditions?.imageAlt || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, imageAlt: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Légende (Caption)</label>
+                <input
+                  type="text"
+                  value={articlesData.traditions?.captionText || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, captionText: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Auteur / Source</label>
+                <input
+                  type="text"
+                  value={articlesData.traditions?.authorName || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, authorName: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description</label>
+                <textarea
+                  value={articlesData.traditions?.desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 4: Importance */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #4 — Pourquoi cette fête compte (#importance)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.importance?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, importance: { ...articlesData.importance, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.importance?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, importance: { ...articlesData.importance, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description</label>
+                <textarea
+                  value={articlesData.importance?.desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, importance: { ...articlesData.importance, desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 5: Saveurs */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #5 — Les saveurs et les moments de partage (#saveurs)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.saveurs?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, saveurs: { ...articlesData.saveurs, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.saveurs?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, saveurs: { ...articlesData.saveurs, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description</label>
+                <textarea
+                  value={articlesData.saveurs?.desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, saveurs: { ...articlesData.saveurs, desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 6: Déroulement */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #6 — Du calendrier solaire au ciel des villes (#le-deroulement)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.deroulement?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre principal</label>
+                <input
+                  type="text"
+                  value={articlesData.deroulement?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 1 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.deroulement?.sub1_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, sub1_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 1 : Texte</label>
+                <textarea
+                  value={articlesData.deroulement?.sub1_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, sub1_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 2 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.deroulement?.sub2_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, sub2_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 2 : Texte</label>
+                <textarea
+                  value={articlesData.deroulement?.sub2_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, sub2_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 3 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.deroulement?.sub3_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, sub3_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 3 : Texte</label>
+                <textarea
+                  value={articlesData.deroulement?.sub3_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, deroulement: { ...articlesData.deroulement, sub3_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 7: Lieux */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #7 — Comment vivre la journée à Ahmedabad (#les-lieux)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.lieux?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, lieux: { ...articlesData.lieux, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre principal</label>
+                <input
+                  type="text"
+                  value={articlesData.lieux?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, lieux: { ...articlesData.lieux, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 1 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.lieux?.sub1_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, lieux: { ...articlesData.lieux, sub1_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 1 : Texte</label>
+                <textarea
+                  value={articlesData.lieux?.sub1_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, lieux: { ...articlesData.lieux, sub1_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 2 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.lieux?.sub2_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, lieux: { ...articlesData.lieux, sub2_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 2 : Texte</label>
+                <textarea
+                  value={articlesData.lieux?.sub2_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, lieux: { ...articlesData.lieux, sub2_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 8: Repères */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #8 — Saveurs et gestes à connaître (#reperes-pratiques)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.reperes?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, reperes: { ...articlesData.reperes, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre principal</label>
+                <input
+                  type="text"
+                  value={articlesData.reperes?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, reperes: { ...articlesData.reperes, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 1 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.reperes?.sub1_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, reperes: { ...articlesData.reperes, sub1_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 1 : Texte</label>
+                <textarea
+                  value={articlesData.reperes?.sub1_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, reperes: { ...articlesData.reperes, sub1_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 2 : Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.reperes?.sub2_title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, reperes: { ...articlesData.reperes, sub2_title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Sous-section 2 : Texte</label>
+                <textarea
+                  value={articlesData.reperes?.sub2_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, reperes: { ...articlesData.reperes, sub2_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 9: Visite */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #9 — Vivre la fête à votre rythme (#votre-visite)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.visite?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, visite: { ...articlesData.visite, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.visite?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, visite: { ...articlesData.visite, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Paragraphe 1</label>
+                <textarea
+                  value={articlesData.visite?.desc1 || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, visite: { ...articlesData.visite, desc1: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Paragraphe 2</label>
+                <textarea
+                  value={articlesData.visite?.desc2 || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, visite: { ...articlesData.visite, desc2: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 10: Sources */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #10 — Sources officielles (#sources-officielles)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Eyebrow</label>
+                <input
+                  type="text"
+                  value={articlesData.sources?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.sources?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description</label>
+                <textarea
+                  value={articlesData.sources?.desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Lien 1 : Libellé</label>
+                <input
+                  type="text"
+                  value={articlesData.sources?.link1_label || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, link1_label: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Lien 1 : URL</label>
+                <input
+                  type="text"
+                  value={articlesData.sources?.link1_url || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, link1_url: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Lien 2 : Libellé</label>
+                <input
+                  type="text"
+                  value={articlesData.sources?.link2_label || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, link2_label: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white mb-2"
+                />
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Lien 2 : URL</label>
+                <input
+                  type="text"
+                  value={articlesData.sources?.link2_url || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, sources: { ...articlesData.sources, link2_url: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 11: Un voyage, pas seulement un événement */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #11 — Un voyage, pas seulement un événement (#lecture-2)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre</label>
+                <input
+                  type="text"
+                  value={articlesData.split?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, split: { ...articlesData.split, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Paragraphe 1</label>
+                <textarea
+                  value={articlesData.split?.desc1 || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, split: { ...articlesData.split, desc1: e.target.value } })}
+                  rows="3"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Paragraphe 2</label>
+                <textarea
+                  value={articlesData.split?.desc2 || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, split: { ...articlesData.split, desc2: e.target.value } })}
+                  rows="3"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Article 12: Le Regard Indeora / Contexte */}
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-3">
+            <h4 className="font-semibold text-gray-800 text-sm border-b pb-2">Article #12 — Le Regard Indeora (Coulisses & Pour bien le vivre - #lecture-3)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Surtitre gauche (Eyebrow)</label>
+                <input
+                  type="text"
+                  value={articlesData.context?.eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Titre gauche</label>
+                <input
+                  type="text"
+                  value={articlesData.context?.title || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, title: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description gauche</label>
+                <textarea
+                  value={articlesData.context?.desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Surtitre encadré (Aside Eyebrow)</label>
+                <input
+                  type="text"
+                  value={articlesData.context?.aside_eyebrow || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, aside_eyebrow: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Texte du lien encadré</label>
+                <input
+                  type="text"
+                  value={articlesData.context?.aside_link_text || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, aside_link_text: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Description encadrée (Aside)</label>
+                <textarea
+                  value={articlesData.context?.aside_desc || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, aside_desc: e.target.value } })}
+                  rows="2"
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-gray-600 mb-1">URL du lien encadré</label>
+                <input
+                  type="text"
+                  value={articlesData.context?.aside_link_url || ''}
+                  onChange={(e) => setArticlesData({ ...articlesData, context: { ...articlesData.context, aside_link_url: e.target.value } })}
+                  className="w-full px-3 py-1.5 border rounded text-sm bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex gap-4 pt-4 border-t">
+            <button
+              type="submit"
+              disabled={savingArticles}
+              className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm"
+            >
+              {savingArticles ? 'Enregistrement...' : 'Enregistrer les Articles'}
+            </button>
+            <button
+              type="button"
+              disabled={savingArticles}
+              onClick={() => resetSection('page_cerfs_volants_articles', DEFAULT_ARTICLES, setArticlesData, setSavingArticles)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* Articles Theme & Styling */}
+        <div className="border-t pt-6 mt-8 space-y-6">
+          <div>
+            <h4 className="text-base font-bold text-gray-800">Articles Theme & Styling</h4>
+            <p className="text-sm text-gray-500 mt-0.5">Personnalisez le style de la section des articles (couleurs, polices, tailles, espacements). Laissez un champ vide pour utiliser le style par défaut.</p>
+          </div>
+
+          <form onSubmit={handleArticlesThemeSubmit} className="space-y-6">
+            {Object.keys(DEFAULT_ARTICLES_THEME).map((element) => (
+              <HeroThemeControls
+                key={element}
+                title={{
+                  section: 'Section Wrapper (Conteneur principal de la liste des articles)',
+                  container: 'Container (Largeur maximale et centrage)',
+                  article: 'Article Wrapper (Bloc d’un article individuel)',
+                  eyebrow: 'Article Eyebrow (Surtitre)',
+                  title: 'Article Title (Titre H2)',
+                  subtitle: 'Article Subtitle (Sous-titre H3 / hc-subtitle)',
+                  desc: 'Article Description / Paragraphe',
+                  divider: 'Divider Line (Ligne de séparation entre articles)',
+                  figure: 'Figure Wrapper (Conteneur image)',
+                  image: 'Article Image (Image intégrée)',
+                  caption: 'Image Caption (Légende sous image)',
+                  linksList: 'Official Links List (Liste des liens utiles)',
+                  link: 'Official Link Item (Lien individuel)'
+                }[element] || element}
+                value={{ ...DEFAULT_ARTICLES_THEME[element], ...(articlesTheme[element] || {}) }}
+                onChange={(field, value) => handleArticlesThemeChange(element, field, value)}
+              />
+            ))}
+
+            <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+              <button
+                type="submit"
+                disabled={savingArticlesTheme}
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm shadow-sm"
+              >
+                {savingArticlesTheme ? 'Enregistrement...' : 'Enregistrer Articles Theme'}
+              </button>
+              <button
+                type="button"
+                disabled={savingArticlesTheme}
+                onClick={handleArticlesThemeReset}
+                className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+              >
+                Réinitialiser Articles Theme
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* 6. Section Call To Action (Et si nous en parlions ?) */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8" id="admin-cta">
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">6. Section CTA : Et si nous en parlions ?</h3>
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_cta', ctaData, setSavingCta); }} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Eyebrow</label>
+              <input
+                type="text"
+                value={ctaData.eyebrow}
+                onChange={(e) => setCtaData({ ...ctaData, eyebrow: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Title</label>
+              <input
+                type="text"
+                value={ctaData.title}
+                onChange={(e) => setCtaData({ ...ctaData, title: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm text-gray-700 mb-1">Description</label>
+              <textarea
+                value={ctaData.desc}
+                onChange={(e) => setCtaData({ ...ctaData, desc: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+                rows="2"
+              ></textarea>
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Texte du Bouton</label>
+              <input
+                type="text"
+                value={ctaData.buttonText}
+                onChange={(e) => setCtaData({ ...ctaData, buttonText: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Lien du Bouton</label>
+              <input
+                type="text"
+                value={ctaData.buttonLink}
+                onChange={(e) => setCtaData({ ...ctaData, buttonLink: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+          </div>
+          <div className="flex gap-4 pt-4 border-t">
+            <button type="submit" disabled={savingCta} className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm">
+              {savingCta ? 'Enregistrement...' : 'Enregistrer le CTA'}
+            </button>
+            <button
+              type="button"
+              disabled={savingCta}
+              onClick={() => resetSection('page_cerfs_volants_cta', DEFAULT_CTA, setCtaData, setSavingCta)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* CTA Theme & Styling */}
+        <div className="mt-8 pt-6 border-t border-gray-200 space-y-6">
+          <h4 className="font-semibold text-gray-800 text-md">CTA Theme & Styling</h4>
+          {Object.keys(DEFAULT_CTA_THEME).map((element) => (
+            <HeroThemeControls
+              key={element}
+              title={{
+                section: 'CTA Section Wrapper (.page-cta)',
+                eyebrow: 'CTA Eyebrow Text (.eyebrow)',
+                title: 'CTA Title Text (h2)',
+                desc: 'CTA Description Paragraph (<p>)',
+                button: 'CTA Button Link (.button.gold)'
+              }[element] || element}
+              value={{ ...DEFAULT_CTA_THEME[element], ...(ctaTheme[element] || {}) }}
+              onChange={(field, value) => setCtaTheme(prev => ({ ...prev, [element]: { ...(prev[element] || {}), [field]: value } }))}
+            />
+          ))}
+          <div className="flex gap-4 pt-4 border-t">
+            <button
+              type="button"
+              disabled={savingCtaTheme}
+              onClick={() => saveSection('page_cerfs_volants_theme_cta', ctaTheme, setSavingCtaTheme)}
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              {savingCtaTheme ? 'Enregistrement...' : 'Enregistrer CTA Theme'}
+            </button>
+            <button
+              type="button"
+              disabled={savingCtaTheme}
+              onClick={() => resetSection('page_cerfs_volants_theme_cta', DEFAULT_CTA_THEME, setCtaTheme, setSavingCtaTheme)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser CTA Theme
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 7. Section Why Indeora */}
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8" id="admin-why">
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">7. Section Why : Pourquoi voyager avec Indeora ?</h3>
+        <form onSubmit={(e) => { e.preventDefault(); saveSection('page_cerfs_volants_why', whyData, setSavingWhy); }} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Surtitre (Eyebrow)</label>
+              <input
+                type="text"
+                value={whyData.eyebrow}
+                onChange={(e) => setWhyData({ ...whyData, eyebrow: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Titre Début</label>
+              <input
+                type="text"
+                value={whyData.title_start}
+                onChange={(e) => setWhyData({ ...whyData, title_start: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Titre Accent (Italique)</label>
+              <input
+                type="text"
+                value={whyData.title_em}
+                onChange={(e) => setWhyData({ ...whyData, title_em: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">Texte du Lien</label>
+              <input
+                type="text"
+                value={whyData.linkText}
+                onChange={(e) => setWhyData({ ...whyData, linkText: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">URL du Lien</label>
+              <input
+                type="text"
+                value={whyData.linkUrl}
+                onChange={(e) => setWhyData({ ...whyData, linkUrl: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t">
+            <div className="p-3 border rounded bg-gray-50">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 1 Titre</label>
+              <input
+                type="text"
+                value={whyData.box1_title}
+                onChange={(e) => setWhyData({ ...whyData, box1_title: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded mb-2 text-sm"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 1 Description</label>
+              <textarea
+                value={whyData.box1_desc}
+                onChange={(e) => setWhyData({ ...whyData, box1_desc: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+                rows="2"
+              ></textarea>
+            </div>
+            <div className="p-3 border rounded bg-gray-50">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 2 Titre</label>
+              <input
+                type="text"
+                value={whyData.box2_title}
+                onChange={(e) => setWhyData({ ...whyData, box2_title: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded mb-2 text-sm"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 2 Description</label>
+              <textarea
+                value={whyData.box2_desc}
+                onChange={(e) => setWhyData({ ...whyData, box2_desc: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+                rows="2"
+              ></textarea>
+            </div>
+            <div className="p-3 border rounded bg-gray-50">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 3 Titre</label>
+              <input
+                type="text"
+                value={whyData.box3_title}
+                onChange={(e) => setWhyData({ ...whyData, box3_title: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded mb-2 text-sm"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 3 Description</label>
+              <textarea
+                value={whyData.box3_desc}
+                onChange={(e) => setWhyData({ ...whyData, box3_desc: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+                rows="2"
+              ></textarea>
+            </div>
+            <div className="p-3 border rounded bg-gray-50">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 4 Titre</label>
+              <input
+                type="text"
+                value={whyData.box4_title}
+                onChange={(e) => setWhyData({ ...whyData, box4_title: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded mb-2 text-sm"
+              />
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Box 4 Description</label>
+              <textarea
+                value={whyData.box4_desc}
+                onChange={(e) => setWhyData({ ...whyData, box4_desc: e.target.value })}
+                className="w-full px-3 py-1.5 border rounded text-sm"
+                rows="2"
+              ></textarea>
+            </div>
+          </div>
+
+          <div className="flex gap-4 pt-4 border-t">
+            <button type="submit" disabled={savingWhy} className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm">
+              {savingWhy ? 'Enregistrement...' : 'Enregistrer la Section Why'}
+            </button>
+            <button
+              type="button"
+              disabled={savingWhy}
+              onClick={() => resetSection('page_cerfs_volants_why', DEFAULT_WHY, setWhyData, setSavingWhy)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+
+        {/* Why Theme & Styling */}
+        <div className="mt-8 pt-6 border-t border-gray-200 space-y-6">
+          <h4 className="font-semibold text-gray-800 text-md">Why Section Theme & Styling</h4>
+          {Object.keys(DEFAULT_WHY_THEME).map((element) => (
+            <HeroThemeControls
+              key={element}
+              title={{
+                section: 'Why Section Container (.why-indeora)',
+                heading: 'Why Heading Wrapper (.why-heading)',
+                eyebrow: 'Why Eyebrow Text (.eyebrow)',
+                title: 'Why Title Text (h2)',
+                titleEm: 'Why Title Emphasized Text (em)',
+                link: 'Why Link (.text-link)',
+                grid: 'Why Grid Container (.why-grid)',
+                article: 'Why Card Box (<article>)',
+                illustration: 'Why Card Illustration Icon (.why-illustration)',
+                boxTitle: 'Why Card Box Title (h3)',
+                boxDesc: 'Why Card Box Description (<p>)'
+              }[element] || element}
+              value={{ ...DEFAULT_WHY_THEME[element], ...(whyTheme[element] || {}) }}
+              onChange={(field, value) => handleWhyThemeChange(element, field, value)}
+            />
+          ))}
+          <div className="flex gap-4 pt-4 border-t">
+            <button
+              type="button"
+              disabled={savingWhyTheme}
+              onClick={() => saveSection('page_cerfs_volants_theme_why', whyTheme, setSavingWhyTheme)}
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 text-sm"
+            >
+              {savingWhyTheme ? 'Enregistrement...' : 'Enregistrer Why Theme'}
+            </button>
+            <button
+              type="button"
+              disabled={savingWhyTheme}
+              onClick={() => resetSection('page_cerfs_volants_theme_why', DEFAULT_WHY_THEME, setWhyTheme, setSavingWhyTheme)}
+              className="px-6 py-2.5 border rounded-lg hover:bg-gray-50 text-gray-700 font-semibold text-sm disabled:opacity-50"
+            >
+              Réinitialiser Why Theme
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default CerfsVolantsAdminPage;

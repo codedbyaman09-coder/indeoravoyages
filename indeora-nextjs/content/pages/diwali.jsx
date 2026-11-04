@@ -1,321 +1,764 @@
-export default function Page() {
+export default function Page({ pageSettings = {} }) {
+  const getStyleObj = (s) => {
+    if (!s) return undefined;
+    const style = {};
+    let hasProp = false;
+    Object.keys(s).forEach((key) => {
+      if (s[key] !== undefined && s[key] !== null && s[key] !== '') {
+        style[key] = s[key];
+        hasProp = true;
+      }
+    });
+    return hasProp ? style : undefined;
+  };
+
+  const hero = pageSettings['page_diwali_hero'] || {
+    breadcrumbHome: "Accueil",
+    breadcrumbDestinations: "Inspirations",
+    breadcrumbText: "Diwali, une Inde de lumière — voyage autour des festivals en Inde",
+    image: "/varanasi-opt-1600.webp",
+    imageAlt: "Diwali, une Inde de lumière",
+    eyebrow: "INSPIRATIONS · FÊTES ET CULTURES DE L’INDE",
+    title: "Diwali, une Inde de lumière",
+    desc: "La fête des lumières se déploie dans les maisons, les rues et les lieux de pratique. Ses traditions varient selon les régions."
+  };
+
+  const heroTheme = pageSettings['page_diwali_theme_hero'] || null;
+
+  const postage = pageSettings['page_diwali_postage'] || {
+    eyebrow: "VOYAGER AUTREMENT",
+    title: "L’Inde commence là où les itinéraires s’arrêtent.",
+    desc: "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."
+  };
+
+  const postageTheme = pageSettings['page_diwali_theme_postage'] || null;
+
+  const guideIntroTheme = pageSettings['page_diwali_theme_guide_intro'] || null;
+
+  const guideIntro = pageSettings['page_diwali_guide_intro'] || {
+    eyebrow: "COMPRENDRE AVANT DE PARTIR",
+    title: "Diwali / Deepavali : les repères essentiels",
+    desc: "Une fête se découvre dans ses récits, ses préparatifs et les gestes de ceux qui la vivent. Ce guide explique les traditions, distingue les régions et vous aide à choisir le bon lieu et le bon moment pour votre visite.",
+    fact1_label: "Période habituelle",
+    fact1_value: "Octobre–novembre",
+    fact2_label: "Où voyager",
+    fact2_value: "Plusieurs régions de l'Inde",
+    fact3_label: "À prévoir",
+    fact3_value: "Dates à confirmer pour votre année"
+  };
+
+  const navLinks = pageSettings['page_diwali_nav'] || [
+    { label: "Origines", url: "#origines" },
+    { label: "Quand", url: "#quand" },
+    { label: "Traditions", url: "#traditions" },
+    { label: "Importance", url: "#importance" },
+    { label: "Saveurs", url: "#saveurs" },
+    { label: "Le déroulement", url: "#le-deroulement" },
+    { label: "Les lieux", url: "#les-lieux" },
+    { label: "Repères pratiques", url: "#reperes-pratiques" },
+    { label: "Votre visite", url: "#votre-visite" },
+    { label: "Sources officielles", url: "#sources-officielles" }
+  ];
+
+  const navTheme = pageSettings['page_diwali_theme_nav'] || null;
+
+  const cta = pageSettings['page_diwali_cta'] || {
+    eyebrow: "LA SUITE S’ÉCRIT AVEC VOUS",
+    title: "Et si nous en parlions ?",
+    desc: "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent.",
+    buttonText: "Créons votre voyage",
+    buttonLink: "/creer-mon-voyage?envie=Diwali,%20une%20Inde%20de%20lumi%C3%A8re"
+  };
+
+  const why = pageSettings['page_diwali_why'] || {
+    eyebrow: "L’ATTENTION INDEORA",
+    title_start: "Pourquoi voyager ",
+    title_em: "avec Indeora ?",
+    linkText: "Rencontrer notre équipe →",
+    linkUrl: "/a-propos",
+    box1_title: "Experts locaux",
+    box1_desc: "Nos spécialistes du voyage connaissent l'Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.",
+    box2_title: "Voyages sur mesure",
+    box2_desc: "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme.",
+    box3_title: "Guides privés",
+    box3_desc: "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.",
+    box4_title: "Assistance voyage 24h/24 et 7j/7",
+    box4_desc: "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."
+  };
+
+  const ctaTheme = pageSettings['page_diwali_theme_cta'] || null;
+  const whyTheme = pageSettings['page_diwali_theme_why'] || null;
+
+  const articles = pageSettings['page_diwali_articles'] || {
+  "origines": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Le nom, les origines et les récits.",
+    "desc1": "Deepavali vient du sanskrit et désigne une « rangée de lampes ». Le mot Diwali en est la forme la plus courante dans le nord de l'Inde. La fête est connue comme celle des lumières, mais son calendrier, ses récits et ses formes rituelles changent d'un État à l'autre. Le nom renvoie donc à une diversité de pratiques, et pas à une fête uniforme.",
+    "desc2": "Dans une grande partie du Nord, Diwali est associée au retour du roi Rama à Ayodhya après quatorze années d'exil et sa victoire sur Ravana. Les habitants auraient illuminé la ville de petites lampes à huile pour guider ses pas. D'autres traditions mettent au premier plan la déesse Lakshmi, la victoire de Krishna sur le démon Narakasura ou des événements majeurs du jaïnisme et du sikhisme."
+  },
+  "quand": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Quand la fête a-t-elle lieu ?",
+    "desc": "La date change chaque année selon les calendriers lunaires indiens ; elle tombe généralement entre la mi-octobre et la mi-novembre. Les célébrations s'étendent sur plusieurs jours, dont Dhanteras, Naraka Chaturdashi, la soirée principale de Diwali, Govardhan Puja et Bhai Dooj. Chaque journée possède ses propres coutumes, et toutes les familles ne les suivent pas de la même manière."
+  },
+  "traditions": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Ce que l'on peut voir et comprendre.",
+    "image": "/festival-diwali-960.webp",
+    "imageAlt": "Lampes diya allumées pour Diwali.",
+    "captionText": "Lampes diya allumées pour Diwali.",
+    "authorName": "PilotChicago",
+    "authorLink": "#",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseLink": "#",
+    "captionNote": "WebP, sans recadrage.",
+    "desc": "Les diyas, lampes en terre cuite, les rangolis et les décorations accompagnent les préparatifs. Les marchés s'animent et des familles rendent hommage à Lakshmi. Les rues illuminées sont visibles publiquement ; une cérémonie dans une maison exige une invitation. Les feux d'artifice dépendent des usages et des règles locales : ils ne doivent pas être promis comme une prestation systématique."
+  },
+  "importance": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Pourquoi cette fête compte.",
+    "desc": "La fête relie l'espoir de prospérité à la gratitude et aux retrouvailles. Observer un potier préparer des lampes ou expliquer un rangoli permet de découvrir le travail derrière la lumière. Une fête intime peut être aussi forte qu'une grande illumination. Le voyage gagne à respecter le temps des familles, qui reçoivent leurs proches avant de recevoir des visiteurs."
+  },
+  "saveurs": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Les saveurs et les moments de partage.",
+    "desc": "Les mithais, douceurs offertes et échangées, occupent une place importante. Les recettes dépendent de la région et de la maison. Une dégustation choisie peut présenter quelques textures et ingrédients sans chercher à tout goûter. Signalez les allergies aux fruits à coque et aux produits laitiers ; un cadeau gourmand se choisit aussi selon les habitudes de la famille qui le reçoit."
+  },
+  "deroulement": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Une lumière, plusieurs récits",
+    "sub1_title": "Le sens de Deepavali",
+    "sub1_desc": "Deepavali évoque une rangée de lampes. Les diyas, petites lampes souvent en terre cuite, donnent à la fête son image la plus connue. La lumière n'est pas seulement une décoration : elle accompagne des gestes religieux et familiaux. Le nettoyage des maisons, les achats et les préparatifs comptent également. Pour comprendre la fête, il est utile de voir ce qui précède la soirée illuminée.",
+    "sub2_title": "Rama, Lakshmi et d'autres traditions",
+    "sub2_desc": "Dans une tradition importante du Nord, Diwali rappelle le retour de Rama à Ayodhya après son exil et la victoire sur Ravana. La vénération de Lakshmi, associée à la prospérité, tient aussi une place majeure. D'autres régions mettent en avant d'autres récits. Les traditions jaïnes et sikhes donnent à cette période des significations propres ; il serait inexact de raconter une seule histoire valable pour tous.",
+    "sub3_title": "Une saison de fête, pas seulement une nuit",
+    "sub3_desc": "Dhanteras, Naraka Chaturdashi, la soirée principale, Govardhan Puja et Bhai Dooj font partie de séquences suivies dans plusieurs régions. Leurs dates, leur ordre vécu et leur importance peuvent varier. La journée principale ne résume donc pas l'ensemble. Vérifiez le calendrier de votre lieu de séjour et les manifestations auxquelles il est possible d'assister, sans annoncer tous les rites dans un seul programme."
+  },
+  "lieux": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Ce que l'on découvre dans la vie locale",
+    "sub1_title": "Marchés et artisans",
+    "sub1_desc": "Les marchés de lampes, les tissus et les étals de douceurs montrent une autre face de la fête. Une rencontre avec un potier permet de comprendre l'objet avant de le voir allumé. Les rangoli, dessins réalisés au sol selon les usages locaux, accueillent et embellissent les entrées. Observez sans marcher dessus ; demandez l'accord avant d'entrer dans une maison pour photographier les préparatifs.",
+    "sub2_title": "La soirée dans une famille",
+    "sub2_desc": "Une invitation préparée peut permettre de partager un repas et de recevoir une explication des gestes, si les hôtes le souhaitent. Il n'est pas nécessaire de participer à un rite pour être accueilli. Demandez ce qui convient pour la tenue et les petits présents ; les coutumes de table et les attentes varient. La rencontre doit laisser les hôtes vivre leur fête, sans imposer une succession de photographies."
+  },
+  "reperes": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Choisir une expérience confortable",
+    "sub1_title": "Jaipur, une ville ou un village",
+    "sub1_desc": "Des rues commerçantes illuminées offrent un cadre différent d'une soirée dans un quartier résidentiel. La meilleure option dépend de votre intérêt : lumière urbaine, artisanat, partage familial ou recueillement. N'annoncez pas un accès à une cérémonie privée sans invitation confirmée. Une sortie courte au bon moment peut être complétée par une journée plus calme et des visites de la ville.",
+    "sub2_title": "Bruit, fumée et déplacements",
+    "sub2_desc": "Les pétards et la qualité de l'air peuvent gêner certaines personnes, et les règles locales évoluent. Prévoyez une possibilité de rentrer facilement et une soirée calme si vous êtes sensible au bruit ou à la fumée. Gardez de l'espace entre vous et les lampes, et ne laissez pas un enfant manipuler un feu. Les transports, commerces et monuments peuvent adopter des horaires particuliers pendant la fête."
+  },
+  "visite": {
+    "eyebrow": "DIWALI / DEEPAVALI",
+    "title": "Vivre la fête à votre rythme.",
+    "desc1": "À Jaipur, les marchés éclairés peuvent accompagner un séjour au Rajasthan ; Ayodhya ou Amritsar proposent d'autres lectures de la période. Choisissez un lieu et vérifiez les dates des manifestations officielles. Pour une expérience dans une maison, préparez l'invitation, les attentes et la durée avec vos hôtes. Une visite d'illuminations ne donne pas automatiquement accès à une puja familiale.",
+    "desc2": "Réservez les hébergements et transports à l'avance, en conservant de la souplesse pour les commerces fermés et les horaires modifiés. Préférez une promenade accompagnée à une soirée trop chargée. Bruit, fumée et affluence peuvent varier : choisissez votre cadre selon votre confort. Une soirée calme autour des lampes reste une façon complète de découvrir la fête."
+  },
+  "sources": {
+    "eyebrow": "POUR ALLER PLUS LOIN",
+    "title": "Sources officielles et informations utiles.",
+    "desc": "Consultez ces organismes pour approfondir les récits, découvrir les traditions et vérifier les dates ou le programme de votre année. Une ancienne édition ne confirme pas les manifestations de l'année suivante. Les liens s'ouvrent dans un nouvel onglet.",
+    "link1_label": "Incredible India · traditions de Diwali",
+    "link1_url": "#",
+    "link2_label": "Rajasthan Tourism · manifestations et repères",
+    "link2_url": "#"
+  },
+  "split": {
+    "title": "Un voyage, pas seulement un événement.",
+    "desc1": "Une fête peut devenir le fil conducteur de votre circuit en Inde. Nous l'inscrivons dans un parcours équilibré, avec des découvertes culturelles, des adresses choisies et des temps libres.",
+    "desc2": "Les périodes indiquées sont des repères saisonniers. Les fêtes liées aux calendriers lunaires changent de date chaque année. Avant toute réservation, nous confirmons les célébrations, leur accessibilité et les prestations possibles."
+  },
+  "context": {
+    "eyebrow": "LE REGARD INDEORA",
+    "title": "L’art de la lumière partagée.",
+    "desc": "Les diyas et les réunions familiales donnent à Diwali sa tonalité chaleureuse. Nous préparons les étapes pour vous laisser profiter des atmosphères sans subir les affluences.",
+    "aside_eyebrow": "POUR BIEN LE VIVRE",
+    "aside_desc": "Les invitations dans les maisons et les visites d’ateliers sont confirmées avec nos correspondants. Nous ne promettons pas d’accès sans accord préalable.",
+    "aside_link_text": "Imaginer mon voyage autour de cette fête",
+    "aside_link_url": "/creer-mon-voyage?envie=diwali"
+  }
+};
+
+  const articlesTheme = pageSettings['page_diwali_theme_articles'] || null;
+
   return (
     <>
-      <a className="skip-link" href="#main-content">Aller au contenu</a>
+      <a className="skip-link" href="#main-content">
+        Aller au contenu
+      </a>
+
       <main id="main-content">
-        <section className="page-hero">
-          <nav className="hero-breadcrumbs" aria-label="Fil d'Ariane">
-            <a href="/">Accueil</a>
+        <section
+          className="page-hero"
+          style={getStyleObj(heroTheme?.section)}
+        >
+          <nav
+            className="hero-breadcrumbs"
+            aria-label="Fil d’Ariane"
+            style={getStyleObj(heroTheme?.breadcrumbs)}
+          >
+            <a href="/">{hero.breadcrumbHome || 'Accueil'}</a>
             <span>/</span>
-            <span>Diwali, une Inde de lumière — voyage autour des festivals en Inde</span>
+            <span>
+              {hero.breadcrumbText || 'Diwali, une Inde de lumière — voyage autour des festivals en Inde'}
+            </span>
           </nav>
-          
-          <img 
-            src="/varanasi-opt-1600.webp" 
-            alt="Diwali, une Inde de lumière" 
-            width="1936" 
-            height="1288" 
-            decoding="async" 
-            fetchPriority="high" 
-            srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w" 
-            sizes="100vw" 
+
+          <img
+            src={hero.image || '/varanasi-opt-1600.webp'}
+            alt={hero.imageAlt || "Diwali, une Inde de lumière"}
+            width={4032}
+            height={2688}
+            decoding="async"
+            fetchPriority="high"
+            sizes="100vw"
+            style={getStyleObj(heroTheme?.image)}
           />
-          
-          <div>
-            <p className="eyebrow">INSPIRATIONS · FÊTES ET CULTURES DE L’INDE</p>
-            <h1>Diwali, une Inde de lumière</h1>
-            <p>La fête des lumières se déploie dans les maisons, les rues et les lieux de pratique. Ses traditions varient selon les régions.</p>
-          </div>
-        </section>
 
-        <section className="postage-strip" aria-label="Notre signature">
-          <div className="postage-copy">
-            <p className="eyebrow">VOYAGER AUTREMENT</p>
-            <h2>L&apos;Inde commence là où les itinéraires s&apos;arrêtent.</h2>
-            <p>Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine.</p>
-          </div>
-          <div className="postage-seal original-indeora-stamp" aria-hidden="true"></div>
-        </section>
+          <div
+            className="hero-page-copy"
+            style={getStyleObj(heroTheme?.content)}
+          >
+            <p
+              className="eyebrow"
+              style={getStyleObj(heroTheme?.eyebrow)}
+            >
+              {hero.eyebrow}
+            </p>
 
+            <h1 style={getStyleObj(heroTheme?.title)}>
+              {hero.title}
+            </h1>
 
-        <section className="festival-guide-intro">
-          <div className="fgi-header">
-            <p className="eyebrow">COMPRENDRE AVANT DE PARTIR</p>
-            <h2>Diwali / Deepavali : les repères essentiels</h2>
-            <p className="fgi-subtext">
-              Une fête se découvre dans ses récits, ses préparatifs et les gestes de ceux qui la vivent. Ce guide explique les traditions, distingue les régions et vous aide à choisir le bon lieu et le bon moment pour votre visite.
+            <p style={getStyleObj(heroTheme?.desc)}>
+              {hero.desc}
             </p>
           </div>
-          
-          <div className="fgi-facts">
-            <div className="fact-item">
-              <span className="fact-label">Période habituelle</span>
-              <strong className="fact-value">Octobre–novembre</strong>
-            </div>
-            <div className="fact-item">
-              <span className="fact-label">Régions à découvrir</span>
-              <strong className="fact-value">Plusieurs régions de l&apos;Inde</strong>
-            </div>
-            <div className="fact-item">
-              <span className="fact-label">Avant de réserver</span>
-              <strong className="fact-value">Vérifier la date, les accès et le programme de votre année avec l&apos;organisateur.</strong>
-            </div>
+        </section>
+
+        <section
+          className="postage-strip"
+          aria-label="Notre signature"
+          style={getStyleObj(postageTheme?.section)}
+        >
+          <div
+            className="postage-copy"
+            style={getStyleObj(postageTheme?.copy)}
+          >
+            <p
+              className="eyebrow"
+              style={getStyleObj(postageTheme?.eyebrow)}
+            >
+              {postage.eyebrow}
+            </p>
+            <h2 style={getStyleObj(postageTheme?.title)}>
+              {postage.title}
+            </h2>
+            <p style={getStyleObj(postageTheme?.desc)}>
+              {postage.desc}
+            </p>
           </div>
+          <div
+            className="postage-seal original-indeora-stamp"
+            aria-hidden="true"
+            style={getStyleObj(postageTheme?.seal)}
+          ></div>
+        </section>
 
-          <nav className="fgi-nav" aria-label="Sommaire de cette page">
-            <span className="nav-label">DANS CETTE PAGE</span>
-            <div className="nav-links">
-              <a href="#origines">Origines</a>
-              <a href="#quand">Quand</a>
-              <a href="#traditions">Traditions</a>
-              <a href="#importance">Importance</a>
-              <a href="#saveurs">Saveurs</a>
-              <a href="#le-deroulement">Le déroulement</a>
-              <a href="#les-lieux">Les lieux</a>
-              <a href="#reperes-pratiques">Repères pratiques</a>
-              <a href="#votre-visite">Votre visite</a>
-              <a href="#sources-officielles">Sources officielles</a>
-            </div>
-          </nav>
+        <section className="festival-guide-intro" style={getStyleObj(guideIntroTheme?.section)}>
+          <div className="fgi-container" style={getStyleObj(guideIntroTheme?.container)}>
+            <p className="eyebrow" style={getStyleObj(guideIntroTheme?.eyebrow)}>{guideIntro.eyebrow}</p>
+            <h2 style={getStyleObj(guideIntroTheme?.title)}>{guideIntro.title}</h2>
+            <p className="fgi-description" style={getStyleObj(guideIntroTheme?.desc)}>{guideIntro.desc}</p>
 
+            <hr className="fgi-divider" />
+
+            <nav
+              className="fgi-index"
+              aria-label="Sommaire de cette page"
+              style={getStyleObj(navTheme?.nav)}
+            >
+              <span
+                className="fgi-index-label"
+                style={getStyleObj(navTheme?.label)}
+              >
+                DANS CETTE PAGE
+              </span>
+              {navLinks.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.url}
+                  style={getStyleObj(navTheme?.link)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
           <style>{`
             .festival-guide-intro {
               background-color: #fff;
-              padding: 80px 5vw;
-              color: #242727;
+              padding: 80px 5vw 40px;
             }
-            .fgi-header {
+            .fgi-container {
               max-width: 900px;
-              margin: 0 auto 60px;
+              margin: 0 auto;
             }
-            .fgi-header .eyebrow {
-              color: #888;
+            .festival-guide-intro .eyebrow {
+              color: #767676;
               font-size: 13px;
               font-weight: 600;
               letter-spacing: 1.5px;
-              text-transform: uppercase;
               margin-bottom: 24px;
+              text-transform: uppercase;
             }
-            .fgi-header h2 {
+            .festival-guide-intro h2 {
               font-family: "Playfair Display", serif;
               font-size: 42px;
               font-weight: 400;
+              color: #242727;
               margin: 0 0 24px 0;
             }
-            .fgi-subtext {
+            .fgi-description {
               font-size: 16px;
               line-height: 1.8;
               color: #555d55;
-            }
-            .fgi-facts {
               max-width: 900px;
-              margin: 0 auto 60px;
-              display: flex;
-              gap: 40px;
-              justify-content: space-between;
+              margin-bottom: 48px;
             }
-            .fact-item {
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-              gap: 8px;
-            }
-            .fact-label {
-              font-size: 13px;
-              color: #888;
-            }
-            .fact-value {
-              font-size: 15px;
-              font-weight: 500;
-              color: #555d55;
-              line-height: 1.4;
-            }
-            .fgi-nav {
-              max-width: 900px;
-              margin: 0 auto;
+            .fgi-divider {
+              border: none;
               border-top: 1px solid #e3e3da;
-              border-bottom: 1px solid #e3e3da;
-              padding: 24px 0;
-              display: flex;
-              align-items: flex-start;
-              gap: 20px;
+              margin: 0 0 32px 0;
             }
-            .nav-label {
-              font-size: 13px;
-              font-weight: 600;
-              letter-spacing: 1.5px;
-              text-transform: uppercase;
-              color: #8c734b;
-              white-space: nowrap;
-              margin-top: 4px;
-            }
-            .nav-links {
+            .fgi-index {
               display: flex;
               flex-wrap: wrap;
-              gap: 12px 14px;
+              align-items: center;
+              gap: 20px 24px;
             }
-            .nav-links a {
-              font-size: 14.5px;
-              color: #242727;
+            .fgi-index-label {
+              font-size: 11px;
+              font-weight: 600;
+              letter-spacing: 1px;
+              color: #8c827a;
+              text-transform: uppercase;
+              margin-right: 8px;
+            }
+            .fgi-index a {
+              color: #3b3a36;
               text-decoration: none;
-              white-space: nowrap;
+              font-size: 14px;
+              border-bottom: 1px solid #d4cfc5;
+              padding-bottom: 2px;
             }
-            .nav-links a:hover {
-              color: #8c734b;
+            .fgi-index a:hover {
+              color: #242727;
+              border-bottom-color: #242727;
             }
-
             @media (max-width: 900px) {
-              .fgi-header h2 {
+              .festival-guide-intro {
+                padding: 60px 5vw 30px;
+              }
+              .festival-guide-intro h2 {
                 font-size: 34px;
-              }
-              .fgi-facts {
-                flex-direction: column;
-                gap: 24px;
-              }
-              .fgi-nav {
-                flex-direction: column;
-                gap: 16px;
               }
             }
           `}</style>
         </section>
 
-        <div className="journey-facts">
-          <div>
-            <span>PÉRIODE HABITUELLE</span>
-            <strong>Octobre–novembre</strong>
+        <div
+          className="journey-facts"
+          style={{
+            display: 'block',
+            width: '100%',
+            backgroundColor: '#303737',
+            padding: '26px 0',
+            ...(guideIntroTheme?.factsContainer ? {
+              ...(guideIntroTheme.factsContainer.backgroundColor ? { backgroundColor: guideIntroTheme.factsContainer.backgroundColor } : {}),
+              ...(guideIntroTheme.factsContainer.margin ? { margin: guideIntroTheme.factsContainer.margin } : {}),
+              ...(guideIntroTheme.factsContainer.padding ? { padding: guideIntroTheme.factsContainer.padding } : {}),
+              ...(guideIntroTheme.factsContainer.border ? { border: guideIntroTheme.factsContainer.border } : {}),
+              ...(guideIntroTheme.factsContainer.borderRadius ? { borderRadius: guideIntroTheme.factsContainer.borderRadius } : {}),
+              ...(guideIntroTheme.factsContainer.width ? { width: guideIntroTheme.factsContainer.width } : {}),
+              ...(guideIntroTheme.factsContainer.gap ? { gap: guideIntroTheme.factsContainer.gap } : {})
+            } : {})
+          }}
+        >
+          <div
+            className="jf-container"
+            style={{
+              width: '86%',
+              maxWidth: 'none',
+              margin: '0 auto',
+              padding: 0,
+              border: 'none',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+              gap: 0
+            }}
+          >
+            <div
+              className="jf-item jf-item-1"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: (guideIntroTheme?.fact1Label?.textAlign === 'right' || guideIntroTheme?.fact1Value?.textAlign === 'right' || guideIntroTheme?.fact1Item?.alignItems === 'flex-end') ? 'flex-end' : (guideIntroTheme?.fact1Label?.textAlign === 'center' || guideIntroTheme?.fact1Value?.textAlign === 'center' || guideIntroTheme?.fact1Item?.alignItems === 'center') ? 'center' : 'flex-start',
+                minWidth: 0,
+                gap: '16px',
+                border: 'none',
+                padding: 0,
+                ...getStyleObj(guideIntroTheme?.factItem),
+                ...getStyleObj(guideIntroTheme?.fact1Item)
+              }}
+            >
+              <span
+                style={{
+                  color: '#ddb77e',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '1px',
+                  lineHeight: '1.3',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  ...(guideIntroTheme?.fact1Label || guideIntroTheme?.factLabel ? {
+                    ...getStyleObj(guideIntroTheme?.factLabel),
+                    ...getStyleObj(guideIntroTheme?.fact1Label)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact1_label || "PÉRIODE HABITUELLE"}
+              </span>
+              <strong
+                style={{
+                  color: '#ffffff',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '16px',
+                  fontWeight: 400,
+                  lineHeight: '1.4',
+                  whiteSpace: 'nowrap',
+                  marginTop: 0,
+                  display: 'block',
+                  ...(guideIntroTheme?.fact1Value || guideIntroTheme?.factValue ? {
+                    ...getStyleObj(guideIntroTheme?.factValue),
+                    ...getStyleObj(guideIntroTheme?.fact1Value)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact1_value || "Octobre–novembre"}
+              </strong>
+            </div>
+
+            <div
+              className="jf-item jf-item-2"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: (guideIntroTheme?.fact2Label?.textAlign === 'right' || guideIntroTheme?.fact2Value?.textAlign === 'right' || guideIntroTheme?.fact2Item?.alignItems === 'flex-end') ? 'flex-end' : (guideIntroTheme?.fact2Label?.textAlign === 'center' || guideIntroTheme?.fact2Value?.textAlign === 'center' || guideIntroTheme?.fact2Item?.alignItems === 'center') ? 'center' : 'flex-start',
+                minWidth: 0,
+                gap: '16px',
+                border: 'none',
+                padding: 0,
+                ...getStyleObj(guideIntroTheme?.factItem),
+                ...getStyleObj(guideIntroTheme?.fact2Item)
+              }}
+            >
+              <span
+                style={{
+                  color: '#ddb77e',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '1px',
+                  lineHeight: '1.3',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  ...(guideIntroTheme?.fact2Label || guideIntroTheme?.factLabel ? {
+                    ...getStyleObj(guideIntroTheme?.factLabel),
+                    ...getStyleObj(guideIntroTheme?.fact2Label)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact2_label || "OÙ VOYAGER"}
+              </span>
+              <strong
+                style={{
+                  color: '#ffffff',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '16px',
+                  fontWeight: 400,
+                  lineHeight: '1.4',
+                  whiteSpace: 'nowrap',
+                  marginTop: 0,
+                  display: 'block',
+                  ...(guideIntroTheme?.fact2Value || guideIntroTheme?.factValue ? {
+                    ...getStyleObj(guideIntroTheme?.factValue),
+                    ...getStyleObj(guideIntroTheme?.fact2Value)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact2_value || "Plusieurs régions de l'Inde"}
+              </strong>
+            </div>
+
+            <div
+              className="jf-item jf-item-3"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: (guideIntroTheme?.fact3Label?.textAlign === 'right' || guideIntroTheme?.fact3Value?.textAlign === 'right' || guideIntroTheme?.fact3Item?.alignItems === 'flex-end') ? 'flex-end' : (guideIntroTheme?.fact3Label?.textAlign === 'center' || guideIntroTheme?.fact3Value?.textAlign === 'center' || guideIntroTheme?.fact3Item?.alignItems === 'center') ? 'center' : 'flex-start',
+                minWidth: 0,
+                gap: '16px',
+                border: 'none',
+                padding: 0,
+                ...getStyleObj(guideIntroTheme?.factItem),
+                ...getStyleObj(guideIntroTheme?.fact3Item)
+              }}
+            >
+              <span
+                style={{
+                  color: '#ddb77e',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '1px',
+                  lineHeight: '1.3',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  ...(guideIntroTheme?.fact3Label || guideIntroTheme?.factLabel ? {
+                    ...getStyleObj(guideIntroTheme?.factLabel),
+                    ...getStyleObj(guideIntroTheme?.fact3Label)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact3_label || "À PRÉVOIR"}
+              </span>
+              <strong
+                style={{
+                  color: '#ffffff',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '16px',
+                  fontWeight: 400,
+                  lineHeight: '1.4',
+                  whiteSpace: 'nowrap',
+                  marginTop: 0,
+                  display: 'block',
+                  ...(guideIntroTheme?.fact3Value || guideIntroTheme?.factValue ? {
+                    ...getStyleObj(guideIntroTheme?.factValue),
+                    ...getStyleObj(guideIntroTheme?.fact3Value)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact3_value || "Dates à confirmer pour votre année"}
+              </strong>
+            </div>
           </div>
-          <div>
-            <span>OÙ VOYAGER</span>
-            <strong>Plusieurs régions de l&apos;Inde</strong>
-          </div>
-          <div>
-            <span>À PRÉVOIR</span>
-            <strong>Dates à confirmer pour votre année</strong>
-          </div>
+          <style>{`
+  .journey-facts {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background-color: #303737;
+    padding: 26px 0;
+    border: none !important;
+    margin: 0 !important;
+  }
+  .journey-facts .jf-container {
+    width: 86% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .journey-facts .jf-item {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    gap: 16px !important;
+  }
+  .journey-facts .jf-item-1 {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .journey-facts .jf-item-2 {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .journey-facts .jf-item-3 {
+    align-items: flex-end !important;
+    text-align: right !important;
+  }
+  .journey-facts .jf-item span {
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    color: #ddb77e;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    display: block !important;
+  }
+  .journey-facts .jf-item strong {
+    font-size: 16px !important;
+    color: #ffffff;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  @media (max-width: 768px) {
+    .journey-facts .jf-container {
+      width: 90% !important;
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+    .journey-facts .jf-item-1,
+    .journey-facts .jf-item-2,
+    .journey-facts .jf-item-3 {
+      align-items: flex-start !important;
+      text-align: left !important;
+    }
+    .journey-facts .jf-item span,
+    .journey-facts .jf-item strong {
+      white-space: normal !important;
+    }
+  }
+`}</style>
         </div>
 
-        <div className="cv-content-sections">
-          <div className="hc-container">
-            <article id="origines" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Le nom, les origines et les récits.</h2>
-              <p>Deepavali signifie « rangée de lampes » ; Diwali est une forme courante de ce nom. La fête exprime la lumière face à l&apos;obscurité et le renouveau. Dans le Nord, un récit central est le retour de Rama, Sita et Lakshmana à Ayodhya après l&apos;exil et la victoire sur Ravana. Des lampes éclairent symboliquement leur accueil. Ce récit appartient au Ramayana et à la tradition religieuse.</p>
-              <p>D&apos;autres traditions associent la période à Lakshmi, déesse de la prospérité, ou à la victoire de Krishna sur Narakasura. Les Jaïns commémorent le nirvana de Mahavira ; les Sikhs célèbrent Bandi Chhor Divas en mémoire de Guru Hargobind. La période rassemble donc plusieurs significations : parler d&apos;une seule histoire valable dans toutes les familles serait réducteur.</p>
+        <div className="cv-content-sections" style={getStyleObj(articlesTheme?.section)}>
+          <div className="hc-container" style={getStyleObj(articlesTheme?.container)}>
+            <article id="origines" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.origines?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.origines?.title || "Le nom, les origines et les récits."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.origines?.desc1}</p>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.origines?.desc2}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="quand" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Quand la fête a-t-elle lieu ?</h2>
-              <p>Diwali suit le calendrier lunaire, généralement en octobre ou novembre, autour de la nouvelle lune de Kartik. Les pratiques s&apos;étendent souvent sur plusieurs jours, mais leur ordre et leurs noms varient selon les régions. À Varanasi, Dev Deepavali est une autre célébration, environ quinze jours plus tard, à la pleine lune : les deux dates ne sont pas interchangeables.</p>
+            <article id="quand" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.quand?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.quand?.title || "Quand la fête a-t-elle lieu ?"}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.quand?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="traditions" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Ce que l&apos;on peut voir et comprendre.</h2>
-              
-              <figure className="hc-figure">
-                <img 
-                  src="/festival-diwali-960.webp" 
-                  alt="Lampes diya allumées pour Diwali." 
-                  width="960" 
-                  height="640" 
-                  decoding="async" 
-                  loading="lazy"
+            <article id="traditions" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.traditions?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.traditions?.title || "Ce que l'on peut voir et comprendre."}</h2>
+              <figure className="hc-figure" style={getStyleObj(articlesTheme?.figure)}>
+                <img
+                  src={articles.traditions?.image || "/festival-diwali-960.webp"}
+                  alt={articles.traditions?.imageAlt || "Lampes diya allumées pour Diwali."}
+                  style={getStyleObj(articlesTheme?.image)}
                 />
-                <figcaption>Lampes diya allumées pour Diwali. <u>PilotChicago</u> · <u>CC BY-SA 4.0</u> · WebP, sans recadrage.</figcaption>
+                <figcaption style={getStyleObj(articlesTheme?.caption)}>
+                  {articles.traditions?.captionText || "Lampes diya allumées pour Diwali."}{' '}
+                  <a href={articles.traditions?.authorLink || "#"} target="_blank" rel="noopener noreferrer">{articles.traditions?.authorName || "PilotChicago"}</a> ·{' '}
+                  <a href={articles.traditions?.licenseLink || "#"} target="_blank" rel="noopener noreferrer">{articles.traditions?.licenseName || "CC BY-SA 4.0"}</a> · {articles.traditions?.captionNote || "WebP, sans recadrage."}
+                </figcaption>
               </figure>
-
-              <p>Les diyas, lampes en terre cuite, les rangolis et les décorations accompagnent les préparatifs. Les marchés s&apos;animent et des familles rendent hommage à Lakshmi. Les rues illuminées sont visibles publiquement ; une cérémonie dans une maison exige une invitation. Les feux d&apos;artifice dépendent des usages et des règles locales : ils ne doivent pas être promis comme une prestation systématique.</p>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.traditions?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="importance" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Pourquoi cette fête compte.</h2>
-              <p>La fête relie l&apos;espoir de prospérité à la gratitude et aux retrouvailles. Observer un potier préparer des lampes ou expliquer un rangoli permet de découvrir le travail derrière la lumière. Une fête intime peut être aussi forte qu&apos;une grande illumination. Le voyage gagne à respecter le temps des familles, qui reçoivent leurs proches avant de recevoir des visiteurs.</p>
+            <article id="importance" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.importance?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.importance?.title || "Pourquoi cette fête compte."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.importance?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="saveurs" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Les saveurs et les moments de partage.</h2>
-              <p>Les mithais, douceurs offertes et échangées, occupent une place importante. Les recettes dépendent de la région et de la maison. Une dégustation choisie peut présenter quelques textures et ingrédients sans chercher à tout goûter. Signalez les allergies aux fruits à coque et aux produits laitiers ; un cadeau gourmand se choisit aussi selon les habitudes de la famille qui le reçoit.</p>
+            <article id="saveurs" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.saveurs?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.saveurs?.title || "Les saveurs et les moments de partage."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.saveurs?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="le-deroulement" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Une lumière, plusieurs récits</h2>
+            <article id="le-deroulement" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.deroulement?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.deroulement?.title || "Une lumière, plusieurs récits"}</h2>
               
-              <h3>Le sens de Deepavali</h3>
-              <p>Deepavali évoque une rangée de lampes. Les diyas, petites lampes souvent en terre cuite, donnent à la fête son image la plus connue. La lumière n&apos;est pas seulement une décoration : elle accompagne des gestes religieux et familiaux. Le nettoyage des maisons, les achats et les préparatifs comptent également. Pour comprendre la fête, il est utile de voir ce qui précède la soirée illuminée.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.deroulement?.sub1_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.deroulement?.sub1_desc}</p>
 
-              <h3>Rama, Lakshmi et d&apos;autres traditions</h3>
-              <p>Dans une tradition importante du Nord, Diwali rappelle le retour de Rama à Ayodhya après son exil et la victoire sur Ravana. La vénération de Lakshmi, associée à la prospérité, tient aussi une place majeure. D&apos;autres régions mettent en avant d&apos;autres récits. Les traditions jaïnes et sikhes donnent à cette période des significations propres ; il serait inexact de raconter une seule histoire valable pour tous.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.deroulement?.sub2_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.deroulement?.sub2_desc}</p>
 
-              <h3>Une saison de fête, pas seulement une nuit</h3>
-              <p>Dhanteras, Naraka Chaturdashi, la soirée principale, Govardhan Puja et Bhai Dooj font partie de séquences suivies dans plusieurs régions. Leurs dates, leur ordre vécu et leur importance peuvent varier. La journée principale ne résume donc pas l&apos;ensemble. Vérifiez le calendrier de votre lieu de séjour et les manifestations auxquelles il est possible d&apos;assister, sans annoncer tous les rites dans un seul programme.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.deroulement?.sub3_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.deroulement?.sub3_desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="les-lieux" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Ce que l&apos;on découvre dans la vie locale</h2>
+            <article id="les-lieux" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.lieux?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.lieux?.title || "Ce que l'on découvre dans la vie locale"}</h2>
               
-              <h3>Marchés et artisans</h3>
-              <p>Les marchés de lampes, les tissus et les étals de douceurs montrent une autre face de la fête. Une rencontre avec un potier permet de comprendre l&apos;objet avant de le voir allumé. Les rangoli, dessins réalisés au sol selon les usages locaux, accueillent et embellissent les entrées. Observez sans marcher dessus ; demandez l&apos;accord avant d&apos;entrer dans une maison pour photographier les préparatifs.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.lieux?.sub1_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.lieux?.sub1_desc}</p>
 
-              <h3>La soirée dans une famille</h3>
-              <p>Une invitation préparée peut permettre de partager un repas et de recevoir une explication des gestes, si les hôtes le souhaitent. Il n&apos;est pas nécessaire de participer à un rite pour être accueilli. Demandez ce qui convient pour la tenue et les petits présents ; les coutumes de table et les attentes varient. La rencontre doit laisser les hôtes vivre leur fête, sans imposer une succession de photographies.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.lieux?.sub2_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.lieux?.sub2_desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="reperes-pratiques" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Choisir une expérience confortable</h2>
+            <article id="reperes-pratiques" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.reperes?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.reperes?.title || "Choisir une expérience confortable"}</h2>
               
-              <h3>Jaipur, une ville ou un village</h3>
-              <p>Des rues commerçantes illuminées offrent un cadre différent d&apos;une soirée dans un quartier résidentiel. La meilleure option dépend de votre intérêt : lumière urbaine, artisanat, partage familial ou recueillement. N&apos;annoncez pas un accès à une cérémonie privée sans invitation confirmée. Une sortie courte au bon moment peut être complétée par une journée plus calme et des visites de la ville.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.reperes?.sub1_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.reperes?.sub1_desc}</p>
 
-              <h3>Bruit, fumée et déplacements</h3>
-              <p>Les pétards et la qualité de l&apos;air peuvent gêner certaines personnes, et les règles locales évoluent. Prévoyez une possibilité de rentrer facilement et une soirée calme si vous êtes sensible au bruit ou à la fumée. Gardez de l&apos;espace entre vous et les lampes, et ne laissez pas un enfant manipuler un feu. Les transports, commerces et monuments peuvent adopter des horaires particuliers pendant la fête.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.reperes?.sub2_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.reperes?.sub2_desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="votre-visite" className="hc-article">
-              <p className="eyebrow">DIWALI / DEEPAVALI</p>
-              <h2>Vivre la fête à votre rythme.</h2>
-              <p>À Jaipur, les marchés éclairés peuvent accompagner un séjour au Rajasthan ; Ayodhya ou Amritsar proposent d&apos;autres lectures de la période. Choisissez un lieu et vérifiez les dates des manifestations officielles. Pour une expérience dans une maison, préparez l&apos;invitation, les attentes et la durée avec vos hôtes. Une visite d&apos;illuminations ne donne pas automatiquement accès à une puja familiale.</p>
-              <p>Réservez les hébergements et transports à l&apos;avance, en conservant de la souplesse pour les commerces fermés et les horaires modifiés. Préférez une promenade accompagnée à une soirée trop chargée. Bruit, fumée et affluence peuvent varier : choisissez votre cadre selon votre confort. Une soirée calme autour des lampes reste une façon complète de découvrir la fête.</p>
+            <article id="votre-visite" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.visite?.eyebrow || "DIWALI / DEEPAVALI"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.visite?.title || "Vivre la fête à votre rythme."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.visite?.desc1}</p>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.visite?.desc2}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="sources-officielles" className="hc-article">
-              <p className="eyebrow">POUR ALLER PLUS LOIN</p>
-              <h2>Sources officielles et informations utiles.</h2>
-              <p>Consultez ces organismes pour approfondir les récits, découvrir les traditions et vérifier les dates ou le programme de votre année. Une ancienne édition ne confirme pas les manifestations de l&apos;année suivante. Les liens s&apos;ouvrent dans un nouvel onglet.</p>
+            <article id="sources-officielles" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.sources?.eyebrow || "POUR ALLER PLUS LOIN"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.sources?.title || "Sources officielles et informations utiles."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.sources?.desc}</p>
               
-              <ul className="hc-sources-list">
-                <li>
-                  <a href="#" target="_blank" rel="noopener noreferrer">Incredible India · Diwali et ses traditions</a>
-                </li>
-                <li>
-                  <a href="#" target="_blank" rel="noopener noreferrer">Gouvernement indien · récits et significations de Deepavali</a>
-                </li>
+              <ul className="hc-sources-list" style={getStyleObj(articlesTheme?.linksList)}>
+                <li><a href={articles.sources?.link1_url || "#"} target="_blank" rel="noopener noreferrer" style={getStyleObj(articlesTheme?.link)}>{articles.sources?.link1_label || "Incredible India · traditions de Diwali"}</a></li>
+                <li><a href={articles.sources?.link2_url || "#"} target="_blank" rel="noopener noreferrer" style={getStyleObj(articlesTheme?.link)}>{articles.sources?.link2_label || "Rajasthan Tourism · manifestations et repères"}</a></li>
               </ul>
             </article>
+
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
           </div>
           <style>{`
             .cv-content-sections {
@@ -345,11 +788,10 @@ export default function Page() {
               margin: 0 0 32px 0;
             }
             .hc-article h3 {
-              font-family: "Inter", sans-serif;
-              font-size: 18px;
-              font-weight: 600;
+              font-size: 16px;
               color: #242727;
-              margin: 40px 0 16px 0;
+              margin: 32px 0 16px 0;
+              font-weight: 500;
             }
             .hc-article p {
               font-size: 16px;
@@ -357,8 +799,28 @@ export default function Page() {
               color: #555d55;
               margin-bottom: 24px;
             }
-            .hc-article p:last-child {
-              margin-bottom: 0;
+            .hc-sources-list {
+              list-style: none;
+              padding: 0;
+              margin: 40px 0 0 0;
+            }
+            .hc-sources-list li {
+              border-bottom: 1px solid #e3e3da;
+            }
+            .hc-sources-list li a {
+              display: block;
+              padding: 24px 0;
+              font-size: 16px;
+              color: #8c734b;
+              text-decoration: none;
+            }
+            .hc-sources-list li a:hover {
+              color: #242727;
+            }
+            .hc-divider {
+              border: none;
+              border-top: 1px solid #e3e3da;
+              margin: 60px 0;
             }
             .hc-figure {
               margin: 40px 0;
@@ -369,37 +831,14 @@ export default function Page() {
               display: block;
             }
             .hc-figure figcaption {
-              margin-top: 12px;
               font-size: 13px;
-              color: #727970;
+              color: #767676;
+              margin-top: 12px;
+              line-height: 1.5;
             }
-            .hc-figure figcaption u {
-              text-decoration-color: #d4d4d4;
-              text-underline-offset: 3px;
-            }
-            .hc-divider {
-              border: none;
-              border-top: 1px solid #e3e3da;
-              margin: 60px 0;
-            }
-            .hc-sources-list {
-              list-style: none;
-              padding: 0;
-              margin: 40px 0 0 0;
-            }
-            .hc-sources-list li {
-              border-bottom: 1px solid #e3e3da;
-            }
-            .hc-sources-list a {
-              display: block;
-              padding: 24px 0;
-              color: #555d55;
-              font-size: 16px;
-              text-decoration: none;
-              transition: color 0.2s;
-            }
-            .hc-sources-list a:hover {
-              color: #80612f;
+            .hc-figure figcaption a {
+              text-decoration: underline;
+              color: inherit;
             }
             @media (max-width: 900px) {
               .hc-article h2 {
@@ -408,13 +847,13 @@ export default function Page() {
             }
           `}</style>
         </div>
-
+        
         <section className="voyage-section">
           <div className="vs-container">
-            <h2 className="vs-heading">Un voyage, pas seulement un événement.</h2>
+            <h2 className="vs-heading">{articles.split?.title || "Un voyage, pas seulement un événement."}</h2>
             <div className="vs-content">
-              <p>Une fête peut devenir le fil conducteur de votre circuit en Inde. Nous l&apos;inscrivons dans un parcours équilibré, avec des découvertes culturelles, des adresses choisies et des temps libres.</p>
-              <p>Les périodes indiquées sont des repères saisonniers. Les fêtes liées aux calendriers lunaires changent de date chaque année. Avant toute réservation, nous confirmons les célébrations, leur accessibilité et les prestations possibles.</p>
+              <p>{articles.split?.desc1}</p>
+              <p>{articles.split?.desc2}</p>
             </div>
           </div>
           <style>{`
@@ -453,82 +892,83 @@ export default function Page() {
             .vs-content p:last-child {
               margin-bottom: 0;
             }
+            @media (max-width: 1100px) {
+              .vs-heading {
+                white-space: normal;
+                margin-left: 0;
+              }
+            }
             @media (max-width: 900px) {
               .vs-container {
                 flex-direction: column;
-                gap: 40px;
-              }
-              .vs-heading {
-                max-width: 100%;
-                font-size: 34px;
+                gap: 32px;
               }
             }
           `}</style>
         </section>
-
+        
         <section className="section">
-          <a className="text-link" href="/inspirations#novembre">
+          <a className="text-link" href="/inspirations#octobre">
             Retrouver les inspirations de la saison
           </a>
         </section>
 
-        <section className="festival-context">
+        <section className="festival-context" id="lecture-3">
           <div>
-            <p className="eyebrow">LE REGARD INDEORA</p>
-            <h2>Une fête, plusieurs traditions.</h2>
-            <p>Diwali ne se vit pas de la même façon dans toutes les régions. Le choix de l&apos;étape dépend de l&apos;atmosphère que vous recherchez et du reste de votre itinéraire.</p>
+            <p className="eyebrow">{articles.context?.eyebrow || "LE REGARD INDEORA"}</p>
+            <h2>{articles.context?.title || "L’art de la lumière partagée."}</h2>
+            <p>{articles.context?.desc || "Les diyas et les réunions familiales donnent à Diwali sa tonalité chaleureuse. Nous préparons les étapes pour vous laisser profiter des atmosphères sans subir les affluences."}</p>
           </div>
           <aside>
-            <p className="eyebrow">POUR BIEN LE VIVRE</p>
-            <p>Nous vérifions les ouvertures, les trajets et les activités disponibles. Le bruit et l&apos;affluence peuvent être importants ; indiquez-nous vos préférences pour adapter la découverte.</p>
-            <a className="text-link" href="/creer-mon-voyage?envie=diwali">
-              Imaginer mon voyage autour de cette fête
+            <p className="eyebrow">{articles.context?.aside_eyebrow || "POUR BIEN LE VIVRE"}</p>
+            <p>{articles.context?.aside_desc || "Les invitations dans les maisons et les visites d’ateliers sont confirmées avec nos correspondants. Nous ne promettons pas d’accès sans accord préalable."}</p>
+            <a className="text-link" href={articles.context?.aside_link_url || "/creer-mon-voyage?envie=diwali"}>
+              {articles.context?.aside_link_text || "Imaginer mon voyage autour de cette fête"}
             </a>
           </aside>
         </section>
 
-        <section className="page-cta section">
-          <p className="eyebrow">LA SUITE S’ÉCRIT AVEC VOUS</p>
-          <h2>Et si nous en parlions ?</h2>
-          <p>
-            Un premier échange en français pour imaginer les étapes, les rencontres et le rythme
-            qui vous ressemblent.
-          </p>
-          <a className="button gold" href="/creer-mon-voyage?envie=Diwali,%20une%20Inde%20de%20lumi%C3%A8re">
-            Créons votre voyage
+        <section className="page-cta section" style={getStyleObj(ctaTheme?.section)}>
+          <p className="eyebrow" style={getStyleObj(ctaTheme?.eyebrow)}>{cta.eyebrow}</p>
+          <h2 style={getStyleObj(ctaTheme?.title)}>{cta.title}</h2>
+          <p style={getStyleObj(ctaTheme?.desc)}>{cta.desc}</p>
+          <a className="button gold" href={cta.buttonLink || "/creer-mon-voyage?envie=Diwali,%20une%20Inde%20de%20lumi%C3%A8re"} style={getStyleObj(ctaTheme?.button)}>
+            {cta.buttonText || "Créons votre voyage"}
           </a>
         </section>
 
-        <section className="why-indeora section" aria-label="Pourquoi voyager avec Indeora">
-          <div className="why-heading">
+        <section className="why-indeora section" aria-label="Pourquoi voyager avec Indeora" style={getStyleObj(whyTheme?.section)}>
+          <div className="why-heading" style={getStyleObj(whyTheme?.heading)}>
             <div>
-              <p className="eyebrow">L’ATTENTION INDEORA</p>
-              <h2>Pourquoi voyager <em>avec Indeora ?</em></h2>
+              <p className="eyebrow" style={getStyleObj(whyTheme?.eyebrow)}>{why.eyebrow}</p>
+              <h2 style={getStyleObj(whyTheme?.title)}>
+                {why.title_start} <em style={getStyleObj(whyTheme?.titleEm)}>{why.title_em}</em>
+              </h2>
             </div>
-            <a className="text-link" href="/a-propos">
-              Rencontrer notre équipe →
+            <a className="text-link" href={why.linkUrl || "/a-propos"} style={getStyleObj(whyTheme?.link)}>
+              {why.linkText || "Rencontrer notre équipe →"}
             </a>
           </div>
-          <div className="why-grid">
-            <article>
-              <span className="why-illustration why-illustration-1" aria-hidden="true"></span>
-              <h3>Experts locaux</h3>
-              <p>Nos spécialistes du voyage connaissent l&apos;Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.</p>
+          <div className="why-grid" style={getStyleObj(whyTheme?.grid)}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-1" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box1_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box1_desc}</p>
             </article>
-            <article>
-              <span className="why-illustration why-illustration-2" aria-hidden="true"></span>
-              <h3>Voyages sur mesure</h3>
-              <p>Chaque itinéraire est conçu autour de vos centres d&apos;intérêt, de votre style de voyage et de votre rythme.</p>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-2" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box2_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box2_desc}</p>
             </article>
-            <article>
-              <span className="why-illustration why-illustration-3" aria-hidden="true"></span>
-              <h3>Guides privés</h3>
-              <p>Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.</p>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-3" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box3_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box3_desc}</p>
             </article>
-            <article>
-              <span className="why-illustration why-illustration-4" aria-hidden="true"></span>
-              <h3>Assistance voyage 24h/24 et 7j/7</h3>
-              <p>Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci.</p>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-4" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box4_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box4_desc}</p>
             </article>
           </div>
         </section>

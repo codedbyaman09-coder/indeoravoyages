@@ -1,325 +1,764 @@
-export default function Page() {
+export default function Page({ pageSettings = {} }) {
+  const getStyleObj = (s) => {
+    if (!s) return undefined;
+    const style = {};
+    let hasProp = false;
+    Object.keys(s).forEach((key) => {
+      if (s[key] !== undefined && s[key] !== null && s[key] !== '') {
+        style[key] = s[key];
+        hasProp = true;
+      }
+    });
+    return hasProp ? style : undefined;
+  };
+
+  const hero = pageSettings['page_pushkar_hero'] || {
+    breadcrumbHome: "Accueil",
+    breadcrumbDestinations: "Inspirations",
+    breadcrumbText: "Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde",
+    image: "/indeora-history-original-opt-1200.webp",
+    imageAlt: "Un chamelier au bord de l’eau au coucher du soleil, photographie du site Indeora",
+    eyebrow: "INSPIRATIONS · FÊTES ET CULTURES DE L’INDE",
+    title: "Pushkar, le Rajasthan se rassemble",
+    desc: "La foire et le pèlerinage de Pushkar réunissent plusieurs facettes du Rajasthan. Le voyage demande de distinguer les manifestations et les temps religieux."
+  };
+
+  const heroTheme = pageSettings['page_pushkar_theme_hero'] || null;
+
+  const postage = pageSettings['page_pushkar_postage'] || {
+    eyebrow: "VOYAGER AUTREMENT",
+    title: "L’Inde commence là où les itinéraires s’arrêtent.",
+    desc: "Des voyages sur mesure, loin des circuits standardisés, pour découvrir une Inde authentique, vivante et profondément humaine."
+  };
+
+  const postageTheme = pageSettings['page_pushkar_theme_postage'] || null;
+
+  const guideIntroTheme = pageSettings['page_pushkar_theme_guide_intro'] || null;
+
+  const guideIntro = pageSettings['page_pushkar_guide_intro'] || {
+    eyebrow: "COMPRENDRE AVANT DE PARTIR",
+    title: "La foire de Pushkar : les repères essentiels",
+    desc: "Une fête se découvre dans ses récits, ses préparatifs et les gestes de ceux qui la vivent. Ce guide explique les traditions, distingue les régions et vous aide à choisir le bon lieu et le bon moment pour votre visite.",
+    fact1_label: "Période habituelle",
+    fact1_value: "Octobre–novembre",
+    fact2_label: "Où voyager",
+    fact2_value: "Pushkar, Rajasthan",
+    fact3_label: "À prévoir",
+    fact3_value: "Dates à confirmer pour votre année"
+  };
+
+  const navLinks = pageSettings['page_pushkar_nav'] || [
+    { label: "Origines", url: "#origines" },
+    { label: "Quand", url: "#quand" },
+    { label: "Traditions", url: "#traditions" },
+    { label: "Importance", url: "#importance" },
+    { label: "Saveurs", url: "#saveurs" },
+    { label: "Le déroulement", url: "#le-deroulement" },
+    { label: "Les lieux", url: "#les-lieux" },
+    { label: "Repères pratiques", url: "#reperes-pratiques" },
+    { label: "Votre visite", url: "#votre-visite" },
+    { label: "Sources officielles", url: "#sources-officielles" }
+  ];
+
+  const navTheme = pageSettings['page_pushkar_theme_nav'] || null;
+
+  const cta = pageSettings['page_pushkar_cta'] || {
+    eyebrow: "LA SUITE S’ÉCRIT AVEC VOUS",
+    title: "Et si nous en parlions ?",
+    desc: "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent.",
+    buttonText: "Créons votre voyage",
+    buttonLink: "/creer-mon-voyage?envie=Pushkar,%20une%20Inde%20de%20lumi%C3%A8re"
+  };
+
+  const why = pageSettings['page_pushkar_why'] || {
+    eyebrow: "L’ATTENTION INDEORA",
+    title_start: "Pourquoi voyager ",
+    title_em: "avec Indeora ?",
+    linkText: "Rencontrer notre équipe →",
+    linkUrl: "/a-propos",
+    box1_title: "Experts locaux",
+    box1_desc: "Nos spécialistes du voyage connaissent l'Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques.",
+    box2_title: "Voyages sur mesure",
+    box2_desc: "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme.",
+    box3_title: "Guides privés",
+    box3_desc: "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones.",
+    box4_title: "Assistance voyage 24h/24 et 7j/7",
+    box4_desc: "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."
+  };
+
+  const ctaTheme = pageSettings['page_pushkar_theme_cta'] || null;
+  const whyTheme = pageSettings['page_pushkar_theme_why'] || null;
+
+  const articles = pageSettings['page_pushkar_articles'] || {
+  "origines": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Le nom, les origines et les récits.",
+    "desc1": "Deepavali vient du sanskrit et désigne une « rangée de lampes ». Le mot Pushkar en est la forme la plus courante dans le nord de l'Inde. La fête est connue comme celle des lumières, mais son calendrier, ses récits et ses formes rituelles changent d'un État à l'autre. Le nom renvoie donc à une diversité de pratiques, et pas à une fête uniforme.",
+    "desc2": "Dans une grande partie du Nord, Pushkar est associée au retour du roi Rama à Ayodhya après quatorze années d'exil et sa victoire sur Ravana. Les habitants auraient illuminé la ville de petites lampes à huile pour guider ses pas. D'autres traditions mettent au premier plan la déesse Lakshmi, la victoire de Krishna sur le démon Narakasura ou des événements majeurs du jaïnisme et du sikhisme."
+  },
+  "quand": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Quand la fête a-t-elle lieu ?",
+    "desc": "La date change chaque année selon les calendriers lunaires indiens ; elle tombe généralement entre la mi-octobre et la mi-novembre. Les célébrations s'étendent sur plusieurs jours, dont Dhanteras, Naraka Chaturdashi, la soirée principale de Pushkar, Govardhan Puja et Bhai Dooj. Chaque journée possède ses propres coutumes, et toutes les familles ne les suivent pas de la même manière."
+  },
+  "traditions": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Ce que l'on peut voir et comprendre.",
+    "image": "/festival-pushkar-960.webp",
+    "imageAlt": "Lampes diya allumées pour Pushkar.",
+    "captionText": "Lampes diya allumées pour Pushkar.",
+    "authorName": "PilotChicago",
+    "authorLink": "#",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseLink": "#",
+    "captionNote": "WebP, sans recadrage.",
+    "desc": "Les diyas, lampes en terre cuite, les rangolis et les décorations accompagnent les préparatifs. Les marchés s'animent et des familles rendent hommage à Lakshmi. Les rues illuminées sont visibles publiquement ; une cérémonie dans une maison exige une invitation. Les feux d'artifice dépendent des usages et des règles locales : ils ne doivent pas être promis comme une prestation systématique."
+  },
+  "importance": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Pourquoi cette fête compte.",
+    "desc": "La fête relie l'espoir de prospérité à la gratitude et aux retrouvailles. Observer un potier préparer des lampes ou expliquer un rangoli permet de découvrir le travail derrière la lumière. Une fête intime peut être aussi forte qu'une grande illumination. Le voyage gagne à respecter le temps des familles, qui reçoivent leurs proches avant de recevoir des visiteurs."
+  },
+  "saveurs": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Les saveurs et les moments de partage.",
+    "desc": "Les mithais, douceurs offertes et échangées, occupent une place importante. Les recettes dépendent de la région et de la maison. Une dégustation choisie peut présenter quelques textures et ingrédients sans chercher à tout goûter. Signalez les allergies aux fruits à coque et aux produits laitiers ; un cadeau gourmand se choisit aussi selon les habitudes de la famille qui le reçoit."
+  },
+  "deroulement": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Une lumière, plusieurs récits",
+    "sub1_title": "Le sens de Deepavali",
+    "sub1_desc": "Deepavali évoque une rangée de lampes. Les diyas, petites lampes souvent en terre cuite, donnent à la fête son image la plus connue. La lumière n'est pas seulement une décoration : elle accompagne des gestes religieux et familiaux. Le nettoyage des maisons, les achats et les préparatifs comptent également. Pour comprendre la fête, il est utile de voir ce qui précède la soirée illuminée.",
+    "sub2_title": "Rama, Lakshmi et d'autres traditions",
+    "sub2_desc": "Dans une tradition importante du Nord, Pushkar rappelle le retour de Rama à Ayodhya après son exil et la victoire sur Ravana. La vénération de Lakshmi, associée à la prospérité, tient aussi une place majeure. D'autres régions mettent en avant d'autres récits. Les traditions jaïnes et sikhes donnent à cette période des significations propres ; il serait inexact de raconter une seule histoire valable pour tous.",
+    "sub3_title": "Une saison de fête, pas seulement une nuit",
+    "sub3_desc": "Dhanteras, Naraka Chaturdashi, la soirée principale, Govardhan Puja et Bhai Dooj font partie de séquences suivies dans plusieurs régions. Leurs dates, leur ordre vécu et leur importance peuvent varier. La journée principale ne résume donc pas l'ensemble. Vérifiez le calendrier de votre lieu de séjour et les manifestations auxquelles il est possible d'assister, sans annoncer tous les rites dans un seul programme."
+  },
+  "lieux": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Ce que l'on découvre dans la vie locale",
+    "sub1_title": "Marchés et artisans",
+    "sub1_desc": "Les marchés de lampes, les tissus et les étals de douceurs montrent une autre face de la fête. Une rencontre avec un potier permet de comprendre l'objet avant de le voir allumé. Les rangoli, dessins réalisés au sol selon les usages locaux, accueillent et embellissent les entrées. Observez sans marcher dessus ; demandez l'accord avant d'entrer dans une maison pour photographier les préparatifs.",
+    "sub2_title": "La soirée dans une famille",
+    "sub2_desc": "Une invitation préparée peut permettre de partager un repas et de recevoir une explication des gestes, si les hôtes le souhaitent. Il n'est pas nécessaire de participer à un rite pour être accueilli. Demandez ce qui convient pour la tenue et les petits présents ; les coutumes de table et les attentes varient. La rencontre doit laisser les hôtes vivre leur fête, sans imposer une succession de photographies."
+  },
+  "reperes": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Choisir une expérience confortable",
+    "sub1_title": "Jaipur, une ville ou un village",
+    "sub1_desc": "Des rues commerçantes illuminées offrent un cadre différent d'une soirée dans un quartier résidentiel. La meilleure option dépend de votre intérêt : lumière urbaine, artisanat, partage familial ou recueillement. N'annoncez pas un accès à une cérémonie privée sans invitation confirmée. Une sortie courte au bon moment peut être complétée par une journée plus calme et des visites de la ville.",
+    "sub2_title": "Bruit, fumée et déplacements",
+    "sub2_desc": "Les pétards et la qualité de l'air peuvent gêner certaines personnes, et les règles locales évoluent. Prévoyez une possibilité de rentrer facilement et une soirée calme si vous êtes sensible au bruit ou à la fumée. Gardez de l'espace entre vous et les lampes, et ne laissez pas un enfant manipuler un feu. Les transports, commerces et monuments peuvent adopter des horaires particuliers pendant la fête."
+  },
+  "visite": {
+    "eyebrow": "LA FOIRE DE PUSHKAR",
+    "title": "Vivre la fête à votre rythme.",
+    "desc1": "À Jaipur, les marchés éclairés peuvent accompagner un séjour au Rajasthan ; Ayodhya ou Amritsar proposent d'autres lectures de la période. Choisissez un lieu et vérifiez les dates des manifestations officielles. Pour une expérience dans une maison, préparez l'invitation, les attentes et la durée avec vos hôtes. Une visite d'illuminations ne donne pas automatiquement accès à une puja familiale.",
+    "desc2": "Réservez les hébergements et transports à l'avance, en conservant de la souplesse pour les commerces fermés et les horaires modifiés. Préférez une promenade accompagnée à une soirée trop chargée. Bruit, fumée et affluence peuvent varier : choisissez votre cadre selon votre confort. Une soirée calme autour des lampes reste une façon complète de découvrir la fête."
+  },
+  "sources": {
+    "eyebrow": "POUR ALLER PLUS LOIN",
+    "title": "Sources officielles et informations utiles.",
+    "desc": "Consultez ces organismes pour approfondir les récits, découvrir les traditions et vérifier les dates ou le programme de votre année. Une ancienne édition ne confirme pas les manifestations de l'année suivante. Les liens s'ouvrent dans un nouvel onglet.",
+    "link1_label": "Incredible India · traditions de Pushkar",
+    "link1_url": "#",
+    "link2_label": "Rajasthan Tourism · manifestations et repères",
+    "link2_url": "#"
+  },
+  "split": {
+    "title": "Un voyage, pas seulement un événement.",
+    "desc1": "Une fête peut devenir le fil conducteur de votre circuit en Inde. Nous l'inscrivons dans un parcours équilibré, avec des découvertes culturelles, des adresses choisies et des temps libres.",
+    "desc2": "Les périodes indiquées sont des repères saisonniers. Les fêtes liées aux calendriers lunaires changent de date chaque année. Avant toute réservation, nous confirmons les célébrations, leur accessibilité et les prestations possibles."
+  },
+  "context": {
+    "eyebrow": "LE REGARD INDEORA",
+    "title": "L’art de la lumière partagée.",
+    "desc": "Les diyas et les réunions familiales donnent à Pushkar sa tonalité chaleureuse. Nous préparons les étapes pour vous laisser profiter des atmosphères sans subir les affluences.",
+    "aside_eyebrow": "POUR BIEN LE VIVRE",
+    "aside_desc": "Les invitations dans les maisons et les visites d’ateliers sont confirmées avec nos correspondants. Nous ne promettons pas d’accès sans accord préalable.",
+    "aside_link_text": "Imaginer mon voyage autour de cette fête",
+    "aside_link_url": "/creer-mon-voyage?envie=pushkar"
+  }
+};
+
+  const articlesTheme = pageSettings['page_pushkar_theme_articles'] || null;
+
   return (
     <>
-      <a className={"skip-link"} href={"#main-content"}>
-        {"Aller au contenu"}
+      <a className="skip-link" href="#main-content">
+        Aller au contenu
       </a>
-      <main id={"main-content"}>
-        <section className={"page-hero"}>
-          <nav className={"hero-breadcrumbs"} aria-label={"Fil d’Ariane"}>
-            <a href={"/"}>{"Accueil"}</a>
-            <span>{"/"}</span>
+
+      <main id="main-content">
+        <section
+          className="page-hero"
+          style={getStyleObj(heroTheme?.section)}
+        >
+          <nav
+            className="hero-breadcrumbs"
+            aria-label="Fil d’Ariane"
+            style={getStyleObj(heroTheme?.breadcrumbs)}
+          >
+            <a href="/">{hero.breadcrumbHome || 'Accueil'}</a>
+            <span>/</span>
             <span>
-              {
-                "Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde"
-              }
+              {hero.breadcrumbText || 'Pushkar, le Rajasthan se rassemble — voyage autour des festivals en Inde'}
             </span>
           </nav>
+
           <img
-            src={"/indeora-history-original-opt-1200.webp"}
-            alt={
-              "Un chamelier au bord de l’eau au coucher du soleil, photographie du site Indeora"
-            }
-            decoding={"async"}
-            fetchPriority={"high"}
-            width={"1200"}
-            height={"900"}
-            srcSet={
-              "/indeora-history-original-opt-480.webp 480w, /indeora-history-original-opt-960.webp 960w, /indeora-history-original-opt-1200.webp 1200w"
-            }
-            sizes={"100vw"}
+            src={hero.image || '/indeora-history-original-opt-1200.webp'}
+            alt={hero.imageAlt || "Pushkar, le Rajasthan se rassemble"}
+            width={4032}
+            height={2688}
+            decoding="async"
+            fetchPriority="high"
+            sizes="100vw"
+            style={getStyleObj(heroTheme?.image)}
           />
-          <div className={"hero-page-copy"}>
-            <p className={"eyebrow"}>
-              {"INSPIRATIONS · FÊTES ET CULTURES DE L’INDE"}
+
+          <div
+            className="hero-page-copy"
+            style={getStyleObj(heroTheme?.content)}
+          >
+            <p
+              className="eyebrow"
+              style={getStyleObj(heroTheme?.eyebrow)}
+            >
+              {hero.eyebrow}
             </p>
-            <h1>{"Pushkar, le Rajasthan se rassemble"}</h1>
-            <p>
-              {
-                "La foire et le pèlerinage de Pushkar réunissent plusieurs facettes du Rajasthan. Le voyage demande de distinguer les manifestations et les temps religieux."
-              }
+
+            <h1 style={getStyleObj(heroTheme?.title)}>
+              {hero.title}
+            </h1>
+
+            <p style={getStyleObj(heroTheme?.desc)}>
+              {hero.desc}
             </p>
           </div>
-          <figcaption className={"page-hero-caption"}>
-            {"ILLUSTRATION · PAYSAGES DE L’INDE"}
-          </figcaption>
         </section>
 
-        <section className="festival-guide-intro">
-          <div className="fgi-header">
-            <p className="eyebrow">COMPRENDRE AVANT DE PARTIR</p>
-            <h2>La foire de Pushkar : les repères essentiels</h2>
-            <p className="fgi-subtext">
-              Une fête se découvre dans ses récits, ses préparatifs et les gestes de ceux qui la vivent. Ce guide explique les traditions, distingue les régions et vous aide à choisir le bon lieu et le bon moment pour votre visite.
+        <section
+          className="postage-strip"
+          aria-label="Notre signature"
+          style={getStyleObj(postageTheme?.section)}
+        >
+          <div
+            className="postage-copy"
+            style={getStyleObj(postageTheme?.copy)}
+          >
+            <p
+              className="eyebrow"
+              style={getStyleObj(postageTheme?.eyebrow)}
+            >
+              {postage.eyebrow}
+            </p>
+            <h2 style={getStyleObj(postageTheme?.title)}>
+              {postage.title}
+            </h2>
+            <p style={getStyleObj(postageTheme?.desc)}>
+              {postage.desc}
             </p>
           </div>
-          
-          <div className="fgi-facts">
-            <div className="fact-item">
-              <span className="fact-label">Période habituelle</span>
-              <strong className="fact-value">Octobre–novembre - période de Kartik Purnima</strong>
-            </div>
-            <div className="fact-item">
-              <span className="fact-label">Régions à découvrir</span>
-              <strong className="fact-value">Pushkar, près d&apos;Ajmer au Rajasthan</strong>
-            </div>
-            <div className="fact-item">
-              <span className="fact-label">Avant de réserver</span>
-              <strong className="fact-value">Vérifier la date, les accès et le programme de votre année avec l&apos;organisateur.</strong>
-            </div>
-          </div>
+          <div
+            className="postage-seal original-indeora-stamp"
+            aria-hidden="true"
+            style={getStyleObj(postageTheme?.seal)}
+          ></div>
+        </section>
 
-          <div className="fgi-nav">
-            <span className="nav-label">DANS CETTE PAGE</span>
-            <nav className="nav-links">
-              <a href="#origines">Origines</a>
-              <a href="#quand">Quand</a>
-              <a href="#traditions">Traditions</a>
-              <a href="#importance">Importance</a>
-              <a href="#saveurs">Saveurs</a>
-              <a href="#le-deroulement">Le déroulement</a>
-              <a href="#les-lieux">Les lieux</a>
-              <a href="#reperes-pratiques">Repères pratiques</a>
-              <a href="#votre-visite">Votre visite</a>
-              <a href="#sources-officielles">Sources officielles</a>
+        <section className="festival-guide-intro" style={getStyleObj(guideIntroTheme?.section)}>
+          <div className="fgi-container" style={getStyleObj(guideIntroTheme?.container)}>
+            <p className="eyebrow" style={getStyleObj(guideIntroTheme?.eyebrow)}>{guideIntro.eyebrow}</p>
+            <h2 style={getStyleObj(guideIntroTheme?.title)}>{guideIntro.title}</h2>
+            <p className="fgi-description" style={getStyleObj(guideIntroTheme?.desc)}>{guideIntro.desc}</p>
+
+            <hr className="fgi-divider" />
+
+            <nav
+              className="fgi-index"
+              aria-label="Sommaire de cette page"
+              style={getStyleObj(navTheme?.nav)}
+            >
+              <span
+                className="fgi-index-label"
+                style={getStyleObj(navTheme?.label)}
+              >
+                DANS CETTE PAGE
+              </span>
+              {navLinks.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.url}
+                  style={getStyleObj(navTheme?.link)}
+                >
+                  {item.label}
+                </a>
+              ))}
             </nav>
           </div>
-
           <style>{`
             .festival-guide-intro {
               background-color: #fff;
-              padding: 80px 5vw;
-              color: #242727;
+              padding: 80px 5vw 40px;
             }
-            .fgi-header {
+            .fgi-container {
               max-width: 900px;
-              margin: 0 auto 60px;
+              margin: 0 auto;
             }
-            .fgi-header .eyebrow {
-              color: #888;
+            .festival-guide-intro .eyebrow {
+              color: #767676;
               font-size: 13px;
               font-weight: 600;
               letter-spacing: 1.5px;
-              text-transform: uppercase;
               margin-bottom: 24px;
+              text-transform: uppercase;
             }
-            .fgi-header h2 {
+            .festival-guide-intro h2 {
               font-family: "Playfair Display", serif;
               font-size: 42px;
               font-weight: 400;
+              color: #242727;
               margin: 0 0 24px 0;
             }
-            .fgi-subtext {
+            .fgi-description {
               font-size: 16px;
               line-height: 1.8;
               color: #555d55;
-            }
-            .fgi-facts {
               max-width: 900px;
-              margin: 0 auto 60px;
-              display: flex;
-              gap: 40px;
-              justify-content: space-between;
+              margin-bottom: 48px;
             }
-            .fact-item {
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-              gap: 8px;
-            }
-            .fact-label {
-              font-size: 13px;
-              color: #888;
-            }
-            .fact-value {
-              font-size: 15px;
-              font-weight: 500;
-              color: #555d55;
-              line-height: 1.4;
-            }
-            .fgi-nav {
-              max-width: 900px;
-              margin: 0 auto;
+            .fgi-divider {
+              border: none;
               border-top: 1px solid #e3e3da;
-              padding-top: 32px;
-              display: flex;
-              gap: 24px;
-              align-items: flex-start;
+              margin: 0 0 32px 0;
             }
-            .nav-label {
-              font-size: 13px;
-              color: #888;
-              font-weight: 600;
-              letter-spacing: 1px;
-              white-space: nowrap;
-              padding-top: 2px;
-            }
-            .nav-links {
+            .fgi-index {
               display: flex;
               flex-wrap: wrap;
-              gap: 16px 24px;
+              align-items: center;
+              gap: 20px 24px;
             }
-            .nav-links a {
-              color: #555d55;
-              text-decoration: underline;
-              text-underline-offset: 4px;
-              text-decoration-color: #d4d4d4;
-              font-size: 15px;
-              transition: text-decoration-color 0.2s;
+            .fgi-index-label {
+              font-size: 11px;
+              font-weight: 600;
+              letter-spacing: 1px;
+              color: #8c827a;
+              text-transform: uppercase;
+              margin-right: 8px;
             }
-            .nav-links a:hover {
-              text-decoration-color: #555d55;
+            .fgi-index a {
+              color: #3b3a36;
+              text-decoration: none;
+              font-size: 14px;
+              border-bottom: 1px solid #d4cfc5;
+              padding-bottom: 2px;
             }
-
+            .fgi-index a:hover {
+              color: #242727;
+              border-bottom-color: #242727;
+            }
             @media (max-width: 900px) {
-              .fgi-header h2 {
+              .festival-guide-intro {
+                padding: 60px 5vw 30px;
+              }
+              .festival-guide-intro h2 {
                 font-size: 34px;
-              }
-              .fgi-facts {
-                flex-direction: column;
-                gap: 24px;
-              }
-              .fgi-nav {
-                flex-direction: column;
-                gap: 16px;
               }
             }
           `}</style>
         </section>
 
-        <div className="journey-facts">
-          <div>
-            <span>PÉRIODE HABITUELLE</span>
-            <strong>Automne</strong>
+        <div
+          className="journey-facts"
+          style={{
+            display: 'block',
+            width: '100%',
+            backgroundColor: '#303737',
+            padding: '26px 0',
+            ...(guideIntroTheme?.factsContainer ? {
+              ...(guideIntroTheme.factsContainer.backgroundColor ? { backgroundColor: guideIntroTheme.factsContainer.backgroundColor } : {}),
+              ...(guideIntroTheme.factsContainer.margin ? { margin: guideIntroTheme.factsContainer.margin } : {}),
+              ...(guideIntroTheme.factsContainer.padding ? { padding: guideIntroTheme.factsContainer.padding } : {}),
+              ...(guideIntroTheme.factsContainer.border ? { border: guideIntroTheme.factsContainer.border } : {}),
+              ...(guideIntroTheme.factsContainer.borderRadius ? { borderRadius: guideIntroTheme.factsContainer.borderRadius } : {}),
+              ...(guideIntroTheme.factsContainer.width ? { width: guideIntroTheme.factsContainer.width } : {}),
+              ...(guideIntroTheme.factsContainer.gap ? { gap: guideIntroTheme.factsContainer.gap } : {})
+            } : {})
+          }}
+        >
+          <div
+            className="jf-container"
+            style={{
+              width: '86%',
+              maxWidth: 'none',
+              margin: '0 auto',
+              padding: 0,
+              border: 'none',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+              gap: 0
+            }}
+          >
+            <div
+              className="jf-item jf-item-1"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: (guideIntroTheme?.fact1Label?.textAlign === 'right' || guideIntroTheme?.fact1Value?.textAlign === 'right' || guideIntroTheme?.fact1Item?.alignItems === 'flex-end') ? 'flex-end' : (guideIntroTheme?.fact1Label?.textAlign === 'center' || guideIntroTheme?.fact1Value?.textAlign === 'center' || guideIntroTheme?.fact1Item?.alignItems === 'center') ? 'center' : 'flex-start',
+                minWidth: 0,
+                gap: '16px',
+                border: 'none',
+                padding: 0,
+                ...getStyleObj(guideIntroTheme?.factItem),
+                ...getStyleObj(guideIntroTheme?.fact1Item)
+              }}
+            >
+              <span
+                style={{
+                  color: '#ddb77e',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '1px',
+                  lineHeight: '1.3',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  ...(guideIntroTheme?.fact1Label || guideIntroTheme?.factLabel ? {
+                    ...getStyleObj(guideIntroTheme?.factLabel),
+                    ...getStyleObj(guideIntroTheme?.fact1Label)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact1_label || "PÉRIODE HABITUELLE"}
+              </span>
+              <strong
+                style={{
+                  color: '#ffffff',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '16px',
+                  fontWeight: 400,
+                  lineHeight: '1.4',
+                  whiteSpace: 'nowrap',
+                  marginTop: 0,
+                  display: 'block',
+                  ...(guideIntroTheme?.fact1Value || guideIntroTheme?.factValue ? {
+                    ...getStyleObj(guideIntroTheme?.factValue),
+                    ...getStyleObj(guideIntroTheme?.fact1Value)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact1_value || "Octobre–novembre"}
+              </strong>
+            </div>
+
+            <div
+              className="jf-item jf-item-2"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: (guideIntroTheme?.fact2Label?.textAlign === 'right' || guideIntroTheme?.fact2Value?.textAlign === 'right' || guideIntroTheme?.fact2Item?.alignItems === 'flex-end') ? 'flex-end' : (guideIntroTheme?.fact2Label?.textAlign === 'center' || guideIntroTheme?.fact2Value?.textAlign === 'center' || guideIntroTheme?.fact2Item?.alignItems === 'center') ? 'center' : 'flex-start',
+                minWidth: 0,
+                gap: '16px',
+                border: 'none',
+                padding: 0,
+                ...getStyleObj(guideIntroTheme?.factItem),
+                ...getStyleObj(guideIntroTheme?.fact2Item)
+              }}
+            >
+              <span
+                style={{
+                  color: '#ddb77e',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '1px',
+                  lineHeight: '1.3',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  ...(guideIntroTheme?.fact2Label || guideIntroTheme?.factLabel ? {
+                    ...getStyleObj(guideIntroTheme?.factLabel),
+                    ...getStyleObj(guideIntroTheme?.fact2Label)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact2_label || "OÙ VOYAGER"}
+              </span>
+              <strong
+                style={{
+                  color: '#ffffff',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '16px',
+                  fontWeight: 400,
+                  lineHeight: '1.4',
+                  whiteSpace: 'nowrap',
+                  marginTop: 0,
+                  display: 'block',
+                  ...(guideIntroTheme?.fact2Value || guideIntroTheme?.factValue ? {
+                    ...getStyleObj(guideIntroTheme?.factValue),
+                    ...getStyleObj(guideIntroTheme?.fact2Value)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact2_value || "Pushkar, Rajasthan"}
+              </strong>
+            </div>
+
+            <div
+              className="jf-item jf-item-3"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: (guideIntroTheme?.fact3Label?.textAlign === 'right' || guideIntroTheme?.fact3Value?.textAlign === 'right' || guideIntroTheme?.fact3Item?.alignItems === 'flex-end') ? 'flex-end' : (guideIntroTheme?.fact3Label?.textAlign === 'center' || guideIntroTheme?.fact3Value?.textAlign === 'center' || guideIntroTheme?.fact3Item?.alignItems === 'center') ? 'center' : 'flex-start',
+                minWidth: 0,
+                gap: '16px',
+                border: 'none',
+                padding: 0,
+                ...getStyleObj(guideIntroTheme?.factItem),
+                ...getStyleObj(guideIntroTheme?.fact3Item)
+              }}
+            >
+              <span
+                style={{
+                  color: '#ddb77e',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '1px',
+                  lineHeight: '1.3',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  ...(guideIntroTheme?.fact3Label || guideIntroTheme?.factLabel ? {
+                    ...getStyleObj(guideIntroTheme?.factLabel),
+                    ...getStyleObj(guideIntroTheme?.fact3Label)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact3_label || "À PRÉVOIR"}
+              </span>
+              <strong
+                style={{
+                  color: '#ffffff',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '16px',
+                  fontWeight: 400,
+                  lineHeight: '1.4',
+                  whiteSpace: 'nowrap',
+                  marginTop: 0,
+                  display: 'block',
+                  ...(guideIntroTheme?.fact3Value || guideIntroTheme?.factValue ? {
+                    ...getStyleObj(guideIntroTheme?.factValue),
+                    ...getStyleObj(guideIntroTheme?.fact3Value)
+                  } : {})
+                }}
+              >
+                {guideIntro.fact3_value || "Dates à confirmer pour votre année"}
+              </strong>
+            </div>
           </div>
-          <div>
-            <span>OÙ VOYAGER</span>
-            <strong>Pushkar & Rajasthan</strong>
-          </div>
-          <div>
-            <span>À PRÉVOIR</span>
-            <strong>Dates à confirmer pour votre année</strong>
-          </div>
+          <style>{`
+  .journey-facts {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background-color: #303737;
+    padding: 26px 0;
+    border: none !important;
+    margin: 0 !important;
+  }
+  .journey-facts .jf-container {
+    width: 86% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .journey-facts .jf-item {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    gap: 16px !important;
+  }
+  .journey-facts .jf-item-1 {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .journey-facts .jf-item-2 {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .journey-facts .jf-item-3 {
+    align-items: flex-end !important;
+    text-align: right !important;
+  }
+  .journey-facts .jf-item span {
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    color: #ddb77e;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    display: block !important;
+  }
+  .journey-facts .jf-item strong {
+    font-size: 16px !important;
+    color: #ffffff;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  @media (max-width: 768px) {
+    .journey-facts .jf-container {
+      width: 90% !important;
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+    .journey-facts .jf-item-1,
+    .journey-facts .jf-item-2,
+    .journey-facts .jf-item-3 {
+      align-items: flex-start !important;
+      text-align: left !important;
+    }
+    .journey-facts .jf-item span,
+    .journey-facts .jf-item strong {
+      white-space: normal !important;
+    }
+  }
+`}</style>
         </div>
-        <div className="cv-content-sections">
-          <div className="hc-container">
-            <article id="origines" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Le nom, les origines et les récits.</h2>
-              <p>Pushkar est traditionnellement associé au lotus. Selon une légende hindoue, Brahma laisse tomber une fleur dont la chute donne naissance au lac sacré. Cette histoire explique le lien entre la ville, son nom et le pèlerinage. Le temple de Brahma est l&apos;un de ses repères majeurs ; le récit doit être présenté comme une tradition religieuse, et non comme une origine géologique du lac.</p>
-              <p>La foire, ou mela, associe le commerce des animaux et un rassemblement religieux autour de Kartik Purnima, la pleine lune de Kartik. Les échanges de bétail répondent à une vie économique rurale ; les pèlerins viennent pour le lac et les lieux de culte. Les manifestations culturelles organisées ajoutent une troisième dimension. Ces temps se croisent, mais leur rythme n&apos;est pas identique.</p>
+
+        <div className="cv-content-sections" style={getStyleObj(articlesTheme?.section)}>
+          <div className="hc-container" style={getStyleObj(articlesTheme?.container)}>
+            <article id="origines" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.origines?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.origines?.title || "Le nom, les origines et les récits."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.origines?.desc1}</p>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.origines?.desc2}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="quand" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Quand la fête a-t-elle lieu ?</h2>
-              <p>La période tombe généralement en octobre ou novembre. Le commerce des animaux peut être actif avant le sommet du pèlerinage ; les spectacles suivent un programme distinct. Si vous souhaitez voir les animaux, il faut choisir vos dates pour cela, et pas seulement arriver le jour de la pleine lune. Vérifiez le calendrier officiel de la foire pour votre année.</p>
+            <article id="quand" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.quand?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.quand?.title || "Quand la fête a-t-elle lieu ?"}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.quand?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="traditions" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Ce que l&apos;on peut voir et comprendre.</h2>
-              <figure className="hc-figure">
+            <article id="traditions" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.traditions?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.traditions?.title || "Ce que l'on peut voir et comprendre."}</h2>
+              <figure className="hc-figure" style={getStyleObj(articlesTheme?.figure)}>
                 <img
-                  src="/festival-pushkar-960.webp"
-                  alt="Dromadaire paré pour la foire de Pushkar"
-                  width="960"
-                  height="640"
-                  loading="lazy"
+                  src={articles.traditions?.image || "/festival-pushkar-960.webp"}
+                  alt={articles.traditions?.imageAlt || "Lampes diya allumées pour Pushkar."}
+                  style={getStyleObj(articlesTheme?.image)}
                 />
-                <figcaption>
-                  Dromadaire paré pour la foire de Pushkar, au Rajasthan. <u>anurag agnihotri</u> · <u>CC BY 2.0</u> · WebP, sans recadrage.
+                <figcaption style={getStyleObj(articlesTheme?.caption)}>
+                  {articles.traditions?.captionText || "Lampes diya allumées pour Pushkar."}{' '}
+                  <a href={articles.traditions?.authorLink || "#"} target="_blank" rel="noopener noreferrer">{articles.traditions?.authorName || "PilotChicago"}</a> ·{' '}
+                  <a href={articles.traditions?.licenseLink || "#"} target="_blank" rel="noopener noreferrer">{articles.traditions?.licenseName || "CC BY-SA 4.0"}</a> · {articles.traditions?.captionNote || "WebP, sans recadrage."}
                 </figcaption>
               </figure>
-              <p>Selon les jours, on découvre des négociations, des animaux ornés, des marchés, des musiques et des concours annoncés au programme. Autour du lac, les ghats accueillent les pratiques religieuses et les pèlerins. La foire n&apos;est pas une représentation permanente : certains terrains changent rapidement d&apos;activité. Un guide aide à distinguer les lieux de commerce, les scènes culturelles et les espaces de recueillement.</p>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.traditions?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="importance" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Pourquoi cette fête compte.</h2>
-              <p>Pushkar montre comment une petite ville relie un pèlerinage, des échanges ruraux et l&apos;accueil de visiteurs. Son intérêt est dans ces voisinages, pas seulement dans le nombre de dromadaires. Comprendre un marché ou écouter l&apos;explication d&apos;un ghat rend le parcours plus précis. Les pèlerins et les vendeurs ont leur propre raison d&apos;être là ; ils ne sont pas des figurants.</p>
+            <article id="importance" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.importance?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.importance?.title || "Pourquoi cette fête compte."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.importance?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="saveurs" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Les saveurs et les moments de partage.</h2>
-              <p>La découverte culinaire se fait dans le respect du caractère sacré de la ville et de ses usages végétariens. Aucun menu unique ne définit la foire. Choisissez une adresse calme pour goûter des préparations locales et demandez la composition des plats. Une pause hors des terrains de rassemblement permet aussi de retrouver un peu de fraîcheur et de repos.</p>
+            <article id="saveurs" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.saveurs?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.saveurs?.title || "Les saveurs et les moments de partage."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.saveurs?.desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="le-deroulement" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Le lac sacré et la rencontre des éleveurs</h2>
+            <article id="le-deroulement" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.deroulement?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.deroulement?.title || "Une lumière, plusieurs récits"}</h2>
               
-              <h3>Le récit de Brahma</h3>
-              <p>Une tradition religieuse associe la naissance du lac à un lotus lié à Brahma. Le nom de Pushkar est souvent rapproché de ce motif. Ce récit appartient à la géographie sacrée du lieu ; il ne remplace pas une histoire documentée de la ville. Le temple de Brahma et les ghats donnent au pèlerinage une place centrale, même lorsque la foire attire l&apos;attention des visiteurs.</p>
-              
-              <h3>Kartik Purnima et le pèlerinage</h3>
-              <p>La pleine lune de Kartik est un moment important du rassemblement. Les fidèles viennent pour les pratiques religieuses autour du lac, tandis que d&apos;autres activités se déroulent sur les espaces de foire. Le calendrier du commerce animal et celui des manifestations publiques ne se superposent pas toujours. Arriver au dernier jour peut permettre de voir le pèlerinage sans retrouver la même activité des éleveurs.</p>
-              
-              <h3>Une économie rurale derrière la fête</h3>
-              <p>Le rassemblement des éleveurs permet d&apos;approcher la place du bétail, des déplacements et des échanges dans la vie régionale. Les conditions du commerce et le nombre d&apos;animaux évoluent d&apos;une édition à l&apos;autre. Évitez les promesses fondées sur des photographies anciennes. Le programme touristique offre une lecture différente de celle des personnes venues travailler : garder cette distinction rend la visite plus juste.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.deroulement?.sub1_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.deroulement?.sub1_desc}</p>
+
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.deroulement?.sub2_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.deroulement?.sub2_desc}</p>
+
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.deroulement?.sub3_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.deroulement?.sub3_desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="les-lieux" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Deux espaces, deux façons de regarder</h2>
+            <article id="les-lieux" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.lieux?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.lieux?.title || "Ce que l'on découvre dans la vie locale"}</h2>
               
-              <h3>Autour du lac</h3>
-              <p>Les ghats sont des lieux de pratique, pas des gradins pour une photographie panoramique. Respectez les règles concernant les chaussures, les prises de vue et les cérémonies. Un guide peut expliquer les gestes à distance sans vous entraîner dans un rite non souhaité. Demandez clairement ce qui est proposé et ce qui est payant avant d&apos;accepter un service religieux.</p>
-              
-              <h3>Sur le terrain de foire</h3>
-              <p>Les animations, spectacles et concours éventuels suivent le programme officiel. Choisissez les moments qui vous intéressent et gardez un point de rendez-vous facile à retrouver. La poussière, les sols irréguliers et le soleil peuvent fatiguer ; un parcours court et une pause valent mieux qu&apos;une présence continue. Photographiez les personnes avec leur accord et évitez de gêner les échanges commerciaux.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.lieux?.sub1_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.lieux?.sub1_desc}</p>
+
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.lieux?.sub2_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.lieux?.sub2_desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="reperes-pratiques" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Passer plusieurs jours à Pushkar</h2>
+            <article id="reperes-pratiques" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.reperes?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.reperes?.title || "Choisir une expérience confortable"}</h2>
               
-              <h3>La ville en dehors du grand rassemblement</h3>
-              <p>Une promenade dans les rues, les boutiques et les environs montre une ville qui existe toute l&apos;année. Les cafés et les hébergements n&apos;offrent pas tous la même atmosphère ; choisissez selon votre besoin de calme. Une excursion vers Ajmer peut compléter la compréhension de la région, mais elle ne doit pas supprimer le temps nécessaire à la foire et au lac.</p>
-              
-              <h3>Quelle période et quelles saveurs ?</h3>
-              <p>Pour les animaux, le pèlerinage ou les concerts, les jours les plus adaptés peuvent être différents : partez de votre centre d&apos;intérêt puis vérifiez l&apos;édition. La cuisine de Pushkar est largement végétarienne et les règles locales doivent être respectées. Goûtez dans un établissement soigneusement choisi, gardez de l&apos;eau à disposition et prévoyez une couche pour les matinées fraîches de l&apos;automne. Réservez l&apos;hébergement assez tôt pour choisir sa situation.</p>
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.reperes?.sub1_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.reperes?.sub1_desc}</p>
+
+              <h3 style={getStyleObj(articlesTheme?.subtitle)}>{articles.reperes?.sub2_title}</h3>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.reperes?.sub2_desc}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="votre-visite" className="hc-article">
-              <p className="eyebrow">LA FOIRE DE PUSHKAR</p>
-              <h2>Vivre la fête à votre rythme.</h2>
-              <p>Consacrez un temps aux terrains de la foire et un autre à la ville, plutôt que de passer sans transition d&apos;un marché d&apos;animaux à un rite au bord du lac. Pushkar peut s&apos;inscrire entre Jaipur et d&apos;autres étapes du Rajasthan. Les hébergements se remplissent pendant la foire : le confort et la distance à pied deviennent des critères aussi importants que la vue.</p>
-              <p>Demandez avant les portraits, gardez vos distances avec les animaux et suivez les règles de photographie et de chaussures sur les ghats. Ne photographiez pas les bains rituels sans autorisation. Toute cérémonie ou offrande payante doit être expliquée et acceptée clairement à l&apos;avance. Prévoir une visite accompagnée et des pauses aide à apprécier l&apos;ambiance sans rester toute la journée dans la foule.</p>
+            <article id="votre-visite" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.visite?.eyebrow || "LA FOIRE DE PUSHKAR"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.visite?.title || "Vivre la fête à votre rythme."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.visite?.desc1}</p>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.visite?.desc2}</p>
             </article>
 
-            <hr className="hc-divider" />
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
 
-            <article id="sources-officielles" className="hc-article">
-              <p className="eyebrow">POUR ALLER PLUS LOIN</p>
-              <h2>Sources officielles et informations utiles.</h2>
-              <p>Consultez ces organismes pour approfondir les récits, découvrir les traditions et vérifier les dates ou le programme de votre année. Une ancienne édition ne confirme pas les manifestations de l&apos;année suivante. Les liens s&apos;ouvrent dans un nouvel onglet.</p>
-              <ul className="hc-sources-list">
-                <li>
-                  <a href="#" target="_blank" rel="noopener noreferrer">Rajasthan Tourism · la foire de Pushkar</a>
-                </li>
-                <li>
-                  <a href="#" target="_blank" rel="noopener noreferrer">Rajasthan Tourism · histoire et lieux de Pushkar</a>
-                </li>
+            <article id="sources-officielles" className="hc-article" style={getStyleObj(articlesTheme?.article)}>
+              <p className="eyebrow" style={getStyleObj(articlesTheme?.eyebrow)}>{articles.sources?.eyebrow || "POUR ALLER PLUS LOIN"}</p>
+              <h2 style={getStyleObj(articlesTheme?.title)}>{articles.sources?.title || "Sources officielles et informations utiles."}</h2>
+              <p style={getStyleObj(articlesTheme?.desc)}>{articles.sources?.desc}</p>
+              
+              <ul className="hc-sources-list" style={getStyleObj(articlesTheme?.linksList)}>
+                <li><a href={articles.sources?.link1_url || "#"} target="_blank" rel="noopener noreferrer" style={getStyleObj(articlesTheme?.link)}>{articles.sources?.link1_label || "Incredible India · traditions de Pushkar"}</a></li>
+                <li><a href={articles.sources?.link2_url || "#"} target="_blank" rel="noopener noreferrer" style={getStyleObj(articlesTheme?.link)}>{articles.sources?.link2_label || "Rajasthan Tourism · manifestations et repères"}</a></li>
               </ul>
             </article>
+
+            <hr className="hc-divider" style={getStyleObj(articlesTheme?.divider)} />
           </div>
           <style>{`
             .cv-content-sections {
@@ -329,6 +768,9 @@ export default function Page() {
             .hc-container {
               max-width: 900px;
               margin: 0 auto;
+            }
+            .hc-article {
+              margin-bottom: 60px;
             }
             .hc-article .eyebrow {
               color: #c6a86d;
@@ -346,11 +788,10 @@ export default function Page() {
               margin: 0 0 32px 0;
             }
             .hc-article h3 {
-              font-family: "Inter", sans-serif;
-              font-size: 18px;
-              font-weight: 600;
+              font-size: 16px;
               color: #242727;
-              margin: 40px 0 16px 0;
+              margin: 32px 0 16px 0;
+              font-weight: 500;
             }
             .hc-article p {
               font-size: 16px;
@@ -358,8 +799,28 @@ export default function Page() {
               color: #555d55;
               margin-bottom: 24px;
             }
-            .hc-article p:last-child {
-              margin-bottom: 0;
+            .hc-sources-list {
+              list-style: none;
+              padding: 0;
+              margin: 40px 0 0 0;
+            }
+            .hc-sources-list li {
+              border-bottom: 1px solid #e3e3da;
+            }
+            .hc-sources-list li a {
+              display: block;
+              padding: 24px 0;
+              font-size: 16px;
+              color: #8c734b;
+              text-decoration: none;
+            }
+            .hc-sources-list li a:hover {
+              color: #242727;
+            }
+            .hc-divider {
+              border: none;
+              border-top: 1px solid #e3e3da;
+              margin: 60px 0;
             }
             .hc-figure {
               margin: 40px 0;
@@ -370,37 +831,14 @@ export default function Page() {
               display: block;
             }
             .hc-figure figcaption {
-              margin-top: 12px;
               font-size: 13px;
-              color: #727970;
+              color: #767676;
+              margin-top: 12px;
+              line-height: 1.5;
             }
-            .hc-figure figcaption u {
-              text-decoration-color: #d4d4d4;
-              text-underline-offset: 3px;
-            }
-            .hc-divider {
-              border: none;
-              border-top: 1px solid #e3e3da;
-              margin: 60px 0;
-            }
-            .hc-sources-list {
-              list-style: none;
-              padding: 0;
-              margin: 40px 0 0 0;
-            }
-            .hc-sources-list li {
-              border-bottom: 1px solid #e3e3da;
-            }
-            .hc-sources-list a {
-              display: block;
-              padding: 24px 0;
-              color: #555d55;
-              font-size: 16px;
-              text-decoration: none;
-              transition: color 0.2s;
-            }
-            .hc-sources-list a:hover {
-              color: #80612f;
+            .hc-figure figcaption a {
+              text-decoration: underline;
+              color: inherit;
             }
             @media (max-width: 900px) {
               .hc-article h2 {
@@ -409,13 +847,13 @@ export default function Page() {
             }
           `}</style>
         </div>
-
+        
         <section className="voyage-section">
           <div className="vs-container">
-            <h2 className="vs-heading">Un voyage, pas seulement un événement.</h2>
+            <h2 className="vs-heading">{articles.split?.title || "Un voyage, pas seulement un événement."}</h2>
             <div className="vs-content">
-              <p>Une fête peut devenir le fil conducteur de votre circuit en Inde. Nous l&apos;inscrivons dans un parcours équilibré, avec des découvertes culturelles, des adresses choisies et des temps libres.</p>
-              <p>Les périodes indiquées sont des repères saisonniers. Les fêtes liées aux calendriers lunaires changent de date chaque année. Avant toute réservation, nous confirmons les célébrations, leur accessibilité et les prestations possibles.</p>
+              <p>{articles.split?.desc1}</p>
+              <p>{articles.split?.desc2}</p>
             </div>
           </div>
           <style>{`
@@ -454,126 +892,83 @@ export default function Page() {
             .vs-content p:last-child {
               margin-bottom: 0;
             }
+            @media (max-width: 1100px) {
+              .vs-heading {
+                white-space: normal;
+                margin-left: 0;
+              }
+            }
             @media (max-width: 900px) {
               .vs-container {
                 flex-direction: column;
-                gap: 40px;
-              }
-              .vs-heading {
-                max-width: 100%;
-                font-size: 34px;
+                gap: 32px;
               }
             }
           `}</style>
         </section>
-        <section className={"section"}>
-          <a className={"text-link"} href={"/inspirations#octobre"}>
-            {"Retrouver les inspirations de la saison"}
+        
+        <section className="section">
+          <a className="text-link" href="/inspirations#octobre">
+            Retrouver les inspirations de la saison
           </a>
         </section>
-        <section className={"festival-context"} id={"lecture-3"}>
+
+        <section className="festival-context" id="lecture-3">
           <div>
-            <p className={"eyebrow"}>{"LE REGARD INDEORA"}</p>
-            <h2>{"Le rassemblement et le pèlerinage."}</h2>
-            <p>
-              {
-                "Pushkar associe une foire à des temps religieux et à la vie d’une petite ville. Les différents événements demandent de choisir les dates avec précision."
-              }
-            </p>
+            <p className="eyebrow">{articles.context?.eyebrow || "LE REGARD INDEORA"}</p>
+            <h2>{articles.context?.title || "L’art de la lumière partagée."}</h2>
+            <p>{articles.context?.desc || "Les diyas et les réunions familiales donnent à Pushkar sa tonalité chaleureuse. Nous préparons les étapes pour vous laisser profiter des atmosphères sans subir les affluences."}</p>
           </div>
           <aside>
-            <p className={"eyebrow"}>{"POUR BIEN LE VIVRE"}</p>
-            <p>
-              {
-                "Le calendrier officiel et l’affluence influencent le séjour. Nous anticipons les hébergements et conservons un rythme adapté autour des visites."
-              }
-            </p>
-            <a className={"text-link"} href={"/creer-mon-voyage?envie=pushkar"}>
-              {"Imaginer mon voyage autour de cette fête"}
+            <p className="eyebrow">{articles.context?.aside_eyebrow || "POUR BIEN LE VIVRE"}</p>
+            <p>{articles.context?.aside_desc || "Les invitations dans les maisons et les visites d’ateliers sont confirmées avec nos correspondants. Nous ne promettons pas d’accès sans accord préalable."}</p>
+            <a className="text-link" href={articles.context?.aside_link_url || "/creer-mon-voyage?envie=pushkar"}>
+              {articles.context?.aside_link_text || "Imaginer mon voyage autour de cette fête"}
             </a>
           </aside>
         </section>
-        <section className={"page-cta section"}>
-          <p className={"eyebrow"}>{"LA SUITE S’ÉCRIT AVEC VOUS"}</p>
-          <h2>{"Et si nous en parlions ?"}</h2>
-          <p>
-            {
-              "Un premier échange en français pour imaginer les étapes, les rencontres et le rythme qui vous ressemblent."
-            }
-          </p>
-          <a
-            className={"button gold"}
-            href={
-              "/creer-mon-voyage?envie=Pushkar,%20le%20Rajasthan%20se%20rassemble"
-            }
-          >
-            {"Créons votre voyage"}
+
+        <section className="page-cta section" style={getStyleObj(ctaTheme?.section)}>
+          <p className="eyebrow" style={getStyleObj(ctaTheme?.eyebrow)}>{cta.eyebrow}</p>
+          <h2 style={getStyleObj(ctaTheme?.title)}>{cta.title}</h2>
+          <p style={getStyleObj(ctaTheme?.desc)}>{cta.desc}</p>
+          <a className="button gold" href={cta.buttonLink || "/creer-mon-voyage?envie=Pushkar,%20une%20Inde%20de%20lumi%C3%A8re"} style={getStyleObj(ctaTheme?.button)}>
+            {cta.buttonText || "Créons votre voyage"}
           </a>
         </section>
-        <section
-          className={"why-indeora section"}
-          aria-label={"Pourquoi voyager avec Indeora"}
-        >
-          <div className={"why-heading"}>
+
+        <section className="why-indeora section" aria-label="Pourquoi voyager avec Indeora" style={getStyleObj(whyTheme?.section)}>
+          <div className="why-heading" style={getStyleObj(whyTheme?.heading)}>
             <div>
-              <p className={"eyebrow"}>{"L’ATTENTION INDEORA"}</p>
-              <h2>
-                {"Pourquoi voyager "}
-                <em>{"avec Indeora ?"}</em>
+              <p className="eyebrow" style={getStyleObj(whyTheme?.eyebrow)}>{why.eyebrow}</p>
+              <h2 style={getStyleObj(whyTheme?.title)}>
+                {why.title_start} <em style={getStyleObj(whyTheme?.titleEm)}>{why.title_em}</em>
               </h2>
             </div>
-            <a className={"text-link"} href={"/a-propos"}>
-              {"Rencontrer notre équipe →"}
+            <a className="text-link" href={why.linkUrl || "/a-propos"} style={getStyleObj(whyTheme?.link)}>
+              {why.linkText || "Rencontrer notre équipe →"}
             </a>
           </div>
-          <div className={"why-grid"}>
-            <article>
-              <span
-                className={"why-illustration why-illustration-1"}
-                aria-hidden={"true"}
-              ></span>
-              <h3>{"Experts locaux"}</h3>
-              <p>
-                {
-                  "Nos spécialistes du voyage connaissent l’Inde sur le bout des doigts et conçoivent des itinéraires fondés sur des expériences authentiques."
-                }
-              </p>
+          <div className="why-grid" style={getStyleObj(whyTheme?.grid)}>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-1" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box1_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box1_desc}</p>
             </article>
-            <article>
-              <span
-                className={"why-illustration why-illustration-2"}
-                aria-hidden={"true"}
-              ></span>
-              <h3>{"Voyages sur mesure"}</h3>
-              <p>
-                {
-                  "Chaque itinéraire est conçu autour de vos centres d’intérêt, de votre style de voyage et de votre rythme."
-                }
-              </p>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-2" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box2_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box2_desc}</p>
             </article>
-            <article>
-              <span
-                className={"why-illustration why-illustration-3"}
-                aria-hidden={"true"}
-              ></span>
-              <h3>{"Guides privés"}</h3>
-              <p>
-                {
-                  "Profitez de visites enrichissantes avec des guides expérimentés, anglophones et francophones."
-                }
-              </p>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-3" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box3_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box3_desc}</p>
             </article>
-            <article>
-              <span
-                className={"why-illustration why-illustration-4"}
-                aria-hidden={"true"}
-              ></span>
-              <h3>{"Assistance voyage 24h/24 et 7j/7"}</h3>
-              <p>
-                {
-                  "Notre équipe est disponible à tout moment durant votre voyage pour vous garantir une expérience fluide et sans souci."
-                }
-              </p>
+            <article style={getStyleObj(whyTheme?.article)}>
+              <span className="why-illustration why-illustration-4" aria-hidden="true" style={getStyleObj(whyTheme?.illustration)}></span>
+              <h3 style={getStyleObj(whyTheme?.boxTitle)}>{why.box4_title}</h3>
+              <p style={getStyleObj(whyTheme?.boxDesc)}>{why.box4_desc}</p>
             </article>
           </div>
         </section>

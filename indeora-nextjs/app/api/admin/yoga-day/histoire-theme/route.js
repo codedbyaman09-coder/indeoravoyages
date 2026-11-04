@@ -1,0 +1,9 @@
+import { YogaDayAdminController } from '../../../../../backend/controllers/yogaDayController.js';
+
+export async function GET() {
+  return await YogaDayAdminController.getHistoireTheme();
+}
+
+export async function POST(request) {
+  return await YogaDayAdminController.updateHistoireTheme(request);
+}
