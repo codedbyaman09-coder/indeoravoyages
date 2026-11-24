@@ -18,7 +18,7 @@ npm run build
 npm start
 ```
 # seeder file run 
-```bash
+```bash 
 node indeora-nextjs/seeder.mjs
 ```
 

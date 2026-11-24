@@ -976,6 +976,15 @@ export default function Page({ heroData, heroTheme, stateTheme, navigationTheme,
   const themeSaveurs = getTheme('saveurs');
   const themeFetes = getTheme('fetes');
 
+  const storyImgCustomStyle: any = {};
+  if (guideData?.storyImageWidth) {
+    storyImgCustomStyle.width = `${guideData.storyImageWidth} !important`;
+  }
+  if (guideData?.storyImageHeight) {
+    storyImgCustomStyle.height = `${guideData.storyImageHeight} !important`;
+    storyImgCustomStyle.aspectRatio = 'auto !important';
+  }
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -1398,6 +1407,7 @@ export default function Page({ heroData, heroTheme, stateTheme, navigationTheme,
                 loading="lazy"
                 decoding="async"
                 sizes="(max-width: 800px) 86vw, 43vw"
+                style={Object.keys(storyImgCustomStyle).length > 0 ? storyImgCustomStyle : undefined}
               />
               <figcaption>
                 {guideData?.storyImageCaption || "Les ghats de Varanasi"}

@@ -1,5 +1,5 @@
 import Content, { metadata as contentMetadata } from "../../content/pages/(destinations)/destinations/page";
-import SitePage from '../../components/SitePage.jsx';
+// import SitePage from '../../components/SitePage.jsx';
 import db from '../../backend/config/database.js';
 import {
   DEFAULT_HERO,
@@ -75,7 +75,13 @@ export default async function Page() {
         }
 
         const chaptersSetting = settings.find((s: any) => s.setting_key === 'destinations_chapters');
-        if (chaptersSetting) chaptersData = JSON.parse(chaptersSetting.setting_value);
+        if (chaptersSetting) {
+            try {
+                chaptersData = JSON.parse(chaptersSetting.setting_value);
+            } catch (e) {
+                console.error('Error parsing destinations_chapters setting:', e);
+            }
+        }
         
         const ctaSetting = settings.find((s: any) => s.setting_key === 'destinations_cta');
         if (ctaSetting) {
@@ -111,8 +117,6 @@ export default async function Page() {
     }
 
     return (
-        <SitePage pageKey="destinations">
-            <Content heroData={heroData} bannerData={bannerData} navData={navData} navThemeData={navThemeData} mapData={mapData} chaptersData={chaptersData} ctaData={ctaData} whyData={whyData} themeData={themeData} />
-        </SitePage>
+        <Content heroData={heroData} bannerData={bannerData} navData={navData} navThemeData={navThemeData} mapData={mapData} chaptersData={chaptersData} ctaData={ctaData} whyData={whyData} themeData={themeData} />
     );
 }

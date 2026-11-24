@@ -34,7 +34,948 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+
+const generateHeroCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-cover, body .state-guide-cover, .state-guide-page .state-guide-cover, .state-guide-cover",
+    "Background Image": "body .state-guide-cover > img, .state-guide-cover > img, .state-guide-cover img",
+    "Hero Content": "body .state-guide-cover-caption, .state-guide-cover-caption",
+    "Eyebrow": "body .state-guide-cover-caption > .eyebrow, body .state-guide-cover-caption .eyebrow, .state-guide-cover-caption > .eyebrow, .state-guide-cover-caption .eyebrow",
+    "Description": "body .state-guide-cover-caption > p:not(.eyebrow), body .state-guide-cover-caption p:not(.eyebrow), .state-guide-cover-caption > p:not(.eyebrow), .state-guide-cover-caption p:not(.eyebrow)",
+    "Title": "body .state-guide-cover-caption h1, .state-guide-cover-caption h1",
+    "Button": "body .state-guide-cover-caption a, .state-guide-cover-caption a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        const afterSelectors = selector.split(',').map(s => `${s.trim()}::after`).join(', ');
+        css += `${afterSelectors} { background: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'backgroundColor' && groupName === 'Section') {
+        baseStyles += `background: ${value} !important;\nbackground-color: ${value} !important;\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStateCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-opening, body .state-guide-opening, .state-guide-page .state-guide-opening, .state-guide-opening",
+    "Breadcrumb": "body .state-guide-lead > a:first-child, body .state-guide-lead a.text-link:first-child, .state-guide-lead > a:first-child, .state-guide-lead a.text-link:first-child",
+    "Eyebrow": "body .state-guide-lead > .eyebrow, body .state-guide-lead .eyebrow, .state-guide-lead > .eyebrow, .state-guide-lead .eyebrow",
+    "State Title": "body .state-guide-page .state-guide-lead h1, body .state-guide-lead h1, .state-guide-page .state-guide-lead h1, .state-guide-lead h1",
+    "Tagline": "body .state-guide-lead .state-guide-tagline, body .state-guide-tagline, .state-guide-lead .state-guide-tagline, .state-guide-tagline",
+    "Description": "body .state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline), .state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline)",
+    "Explore Link": "body .state-guide-lead a.button, body .state-guide-lead a.text-link:last-child, body .state-guide-lead > a:last-child, .state-guide-lead a.button, .state-guide-lead a.text-link:last-child, .state-guide-lead > a:last-child",
+    "Map Image": "body .state-guide-locator svg, body .state-guide-locator img, .state-guide-locator svg, .state-guide-locator img"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateNavigationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-index-photo, body .state-guide-index-photo, body.state-guide-page .state-guide-index, body .state-guide-index, .state-guide-index-photo, .state-guide-index",
+    "Nav Item 1": "body .state-guide-index-inner > a:nth-child(1), .state-guide-index-inner > a:nth-child(1)",
+    "Nav Item 2": "body .state-guide-index-inner > a:nth-child(2), .state-guide-index-inner > a:nth-child(2)",
+    "Nav Item 3": "body .state-guide-index-inner > a:nth-child(3), .state-guide-index-inner > a:nth-child(3)",
+    "Nav Item 4": "body .state-guide-index-inner > a:nth-child(4), .state-guide-index-inner > a:nth-child(4)",
+    "Nav Item 5": "body .state-guide-index-inner > a:nth-child(5), .state-guide-index-inner > a:nth-child(5)",
+    "Nav Item 6": "body .state-guide-index-inner > a:nth-child(6), .state-guide-index-inner > a:nth-child(6)"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        css += `.state-guide-index-photo::before, .state-guide-index::before { background: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'gap' || key === 'justifyContent' || key === 'flexWrap' || key === 'display')) {
+        css += `.state-guide-index-inner { ${camelToKebab(key)}: ${value} !important; }\n`;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `.state-guide-index-inner { gap: ${value} !important; }\n`;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStoryCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #histoire.state-guide-history, body .state-guide-history, .state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
+    "Eyebrow": "body .state-guide-story-heading .eyebrow, .state-guide-story-heading .eyebrow",
+    "Title": "body .state-guide-story-heading h2, .state-guide-story-heading h2",
+    "Paragraph 1": "body .state-guide-story-copy > p:nth-child(1), .state-guide-story-copy > p:nth-child(1)",
+    "Paragraph 2": "body .state-guide-story-copy > p:nth-child(2), .state-guide-story-copy > p:nth-child(2)",
+    "Image": "body .state-guide-story-photo img, .state-guide-story-photo img",
+    "Image Caption": "body .state-guide-story-photo figcaption, .state-guide-story-photo figcaption"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generatePlacesCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #decouvrir.state-guide-section, body #decouvrir, .state-guide-page #decouvrir.state-guide-section, #decouvrir.state-guide-section, #decouvrir",
+    "Section Eyebrow": "body #decouvrir > .eyebrow, body #decouvrir .eyebrow, #decouvrir > .eyebrow, #decouvrir .eyebrow",
+    "Section Title": "body #decouvrir > h2, body #decouvrir h2, #decouvrir > h2, #decouvrir h2",
+    "Place 1 Card": "body .state-guide-stops-expanded article:nth-child(1), .state-guide-stops-expanded article:nth-child(1), .state-guide-stops article:nth-child(1)",
+    "Place 1 Number": "body .state-guide-stops-expanded article:nth-child(1) .state-stop-number, .state-guide-stops-expanded article:nth-child(1) .state-stop-number",
+    "Place 1 Title": "body .state-guide-stops-expanded article:nth-child(1) h3, .state-guide-stops-expanded article:nth-child(1) h3",
+    "Place 1 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(1) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(1) > p:not(.state-guide-visit-note)",
+    "Place 1 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(1) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(1) .state-guide-visit-note",
+    "Place 1 Link": "body .state-guide-stops-expanded article:nth-child(1) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(1) .state-guide-official-link",
+    "Place 2 Card": "body .state-guide-stops-expanded article:nth-child(2), .state-guide-stops-expanded article:nth-child(2), .state-guide-stops article:nth-child(2)",
+    "Place 2 Number": "body .state-guide-stops-expanded article:nth-child(2) .state-stop-number, .state-guide-stops-expanded article:nth-child(2) .state-stop-number",
+    "Place 2 Title": "body .state-guide-stops-expanded article:nth-child(2) h3, .state-guide-stops-expanded article:nth-child(2) h3",
+    "Place 2 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(2) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(2) > p:not(.state-guide-visit-note)",
+    "Place 2 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(2) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(2) .state-guide-visit-note",
+    "Place 2 Link": "body .state-guide-stops-expanded article:nth-child(2) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(2) .state-guide-official-link",
+    "Place 3 Card": "body .state-guide-stops-expanded article:nth-child(3), .state-guide-stops-expanded article:nth-child(3), .state-guide-stops article:nth-child(3)",
+    "Place 3 Number": "body .state-guide-stops-expanded article:nth-child(3) .state-stop-number, .state-guide-stops-expanded article:nth-child(3) .state-stop-number",
+    "Place 3 Title": "body .state-guide-stops-expanded article:nth-child(3) h3, .state-guide-stops-expanded article:nth-child(3) h3",
+    "Place 3 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(3) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(3) > p:not(.state-guide-visit-note)",
+    "Place 3 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(3) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(3) .state-guide-visit-note",
+    "Place 3 Link": "body .state-guide-stops-expanded article:nth-child(3) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(3) .state-guide-official-link",
+    "Place 4 Card": "body .state-guide-stops-expanded article:nth-child(4), .state-guide-stops-expanded article:nth-child(4), .state-guide-stops article:nth-child(4)",
+    "Place 4 Number": "body .state-guide-stops-expanded article:nth-child(4) .state-stop-number, .state-guide-stops-expanded article:nth-child(4) .state-stop-number",
+    "Place 4 Title": "body .state-guide-stops-expanded article:nth-child(4) h3, .state-guide-stops-expanded article:nth-child(4) h3",
+    "Place 4 Paragraph 1": "body .state-guide-stops-expanded article:nth-child(4) > p:not(.state-guide-visit-note), .state-guide-stops-expanded article:nth-child(4) > p:not(.state-guide-visit-note)",
+    "Place 4 Paragraph 2": "body .state-guide-stops-expanded article:nth-child(4) .state-guide-visit-note, .state-guide-stops-expanded article:nth-child(4) .state-guide-visit-note",
+    "Place 4 Link": "body .state-guide-stops-expanded article:nth-child(4) .state-guide-official-link, .state-guide-stops-expanded article:nth-child(4) .state-guide-official-link"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "600px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-stops-expanded, body .state-guide-stops, .state-guide-stops-expanded, .state-guide-stops { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `body .state-guide-stops-expanded, body .state-guide-stops, .state-guide-stops-expanded, .state-guide-stops { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateThemesCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-theme, body .state-guide-theme, .state-guide-page .state-guide-theme, .state-guide-theme",
+    "Culture Section": "body.state-guide-page #culture.state-guide-theme, body #culture, .state-guide-page #culture, #culture.state-guide-theme, #culture",
+    "Culture Eyebrow": "body #culture .eyebrow, #culture .eyebrow",
+    "Culture Title": "body #culture h2, #culture h2",
+    "Culture Paragraph 1": "body #culture > div:last-child > p:nth-of-type(1), #culture > div:last-child > p:nth-of-type(1), #culture p:nth-of-type(1)",
+    "Culture Paragraph 2": "body #culture > div:last-child > p:nth-of-type(2), #culture > div:last-child > p:nth-of-type(2), #culture p:nth-of-type(2)",
+    "Culture Link": "body #culture a.text-link, #culture a.text-link, #culture a",
+    "Saveurs Section": "body.state-guide-page #saveurs.state-guide-theme, body #saveurs, .state-guide-page #saveurs, #saveurs.state-guide-theme, #saveurs",
+    "Saveurs Eyebrow": "body #saveurs .eyebrow, #saveurs .eyebrow",
+    "Saveurs Title": "body #saveurs h2, #saveurs h2",
+    "Saveurs Paragraph 1": "body #saveurs > div:last-child > p:nth-of-type(1), #saveurs > div:last-child > p:nth-of-type(1), #saveurs p:nth-of-type(1)",
+    "Saveurs Paragraph 2": "body #saveurs > div:last-child > p:nth-of-type(2), #saveurs > div:last-child > p:nth-of-type(2), #saveurs p:nth-of-type(2)",
+    "Saveurs Link": "body #saveurs a.text-link, #saveurs a.text-link, #saveurs a",
+    "Fêtes Section": "body.state-guide-page #fetes.state-guide-theme, body #fetes, .state-guide-page #fetes, #fetes.state-guide-theme, #fetes",
+    "Fetes Section": "body.state-guide-page #fetes.state-guide-theme, body #fetes, .state-guide-page #fetes, #fetes.state-guide-theme, #fetes",
+    "Fêtes Eyebrow": "body #fetes .eyebrow, #fetes .eyebrow",
+    "Fetes Eyebrow": "body #fetes .eyebrow, #fetes .eyebrow",
+    "Fêtes Title": "body #fetes h2, #fetes h2",
+    "Fetes Title": "body #fetes h2, #fetes h2",
+    "Fêtes Paragraph 1": "body #fetes > div:last-child > p:nth-of-type(1), #fetes > div:last-child > p:nth-of-type(1), #fetes p:nth-of-type(1)",
+    "Fetes Paragraph 1": "body #fetes > div:last-child > p:nth-of-type(1), #fetes > div:last-child > p:nth-of-type(1), #fetes p:nth-of-type(1)",
+    "Fêtes Paragraph 2": "body #fetes > div:last-child > p:nth-of-type(2), #fetes > div:last-child > p:nth-of-type(2), #fetes p:nth-of-type(2)",
+    "Fetes Paragraph 2": "body #fetes > div:last-child > p:nth-of-type(2), #fetes > div:last-child > p:nth-of-type(2), #fetes p:nth-of-type(2)",
+    "Fêtes Link": "body #fetes a.text-link, #fetes a.text-link, #fetes a",
+    "Fetes Link": "body #fetes a.text-link, #fetes a.text-link, #fetes a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'columns' || key === 'gridTemplateColumns') {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generatePreparationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #preparer.state-guide-section, body #preparer, .state-guide-page #preparer.state-guide-section, #preparer.state-guide-section, #preparer",
+    "Section Eyebrow": "body #preparer > .eyebrow, body #preparer .eyebrow, #preparer > .eyebrow, #preparer .eyebrow",
+    "Section Title": "body #preparer > h2, body #preparer h2, #preparer > h2, #preparer h2",
+    "Article 1 Card": "body #preparer .state-guide-planning article:nth-child(1), #preparer .state-guide-planning article:nth-child(1)",
+    "Article 1 Title": "body #preparer .state-guide-planning article:nth-child(1) h3, #preparer .state-guide-planning article:nth-child(1) h3",
+    "Article 1 Desc 1": "body #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(1), #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(1), #preparer article:nth-child(1) p:nth-of-type(1)",
+    "Article 1 Desc 2": "body #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(2), #preparer .state-guide-planning article:nth-child(1) > p:nth-of-type(2), #preparer article:nth-child(1) p:nth-of-type(2)",
+    "Article 1 Link": "body #preparer .state-guide-planning article:nth-child(1) a.text-link, #preparer .state-guide-planning article:nth-child(1) a.text-link, #preparer article:nth-child(1) a",
+    "Article 2 Card": "body #preparer .state-guide-planning article:nth-child(2), #preparer .state-guide-planning article:nth-child(2)",
+    "Article 2 Title": "body #preparer .state-guide-planning article:nth-child(2) h3, #preparer .state-guide-planning article:nth-child(2) h3",
+    "Article 2 Desc 1": "body #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(1), #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(1), #preparer article:nth-child(2) p:nth-of-type(1)",
+    "Article 2 Desc 2": "body #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(2), #preparer .state-guide-planning article:nth-child(2) > p:nth-of-type(2), #preparer article:nth-child(2) p:nth-of-type(2)",
+    "Article 2 Link": "body #preparer .state-guide-planning article:nth-child(2) a.text-link, #preparer .state-guide-planning article:nth-child(2) a.text-link, #preparer article:nth-child(2) a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body #preparer .state-guide-planning, .state-guide-page #preparer .state-guide-planning, #preparer .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateQuestionsCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-questions, body .state-guide-questions, .state-guide-page .state-guide-questions, .state-guide-questions.state-guide-section, .state-guide-questions",
+    "Section Eyebrow": "body .state-guide-questions > .eyebrow, body .state-guide-questions .eyebrow, .state-guide-questions > .eyebrow, .state-guide-questions .eyebrow",
+    "Section Title": "body .state-guide-questions > h2, body .state-guide-questions h2, .state-guide-questions > h2, .state-guide-questions h2",
+    "Question 1 Card": "body .state-guide-questions .state-guide-planning article:nth-child(1), .state-guide-questions .state-guide-planning article:nth-child(1), .state-guide-questions article:nth-child(1)",
+    "Question 1 Title": "body .state-guide-questions .state-guide-planning article:nth-child(1) h3, .state-guide-questions .state-guide-planning article:nth-child(1) h3, .state-guide-questions article:nth-child(1) h3",
+    "Question 1 Description": "body .state-guide-questions .state-guide-planning article:nth-child(1) p, .state-guide-questions .state-guide-planning article:nth-child(1) p, .state-guide-questions article:nth-child(1) p",
+    "Question 2 Card": "body .state-guide-questions .state-guide-planning article:nth-child(2), .state-guide-questions .state-guide-planning article:nth-child(2), .state-guide-questions article:nth-child(2)",
+    "Question 2 Title": "body .state-guide-questions .state-guide-planning article:nth-child(2) h3, .state-guide-questions .state-guide-planning article:nth-child(2) h3, .state-guide-questions article:nth-child(2) h3",
+    "Question 2 Description": "body .state-guide-questions .state-guide-planning article:nth-child(2) p, .state-guide-questions .state-guide-planning article:nth-child(2) p, .state-guide-questions article:nth-child(2) p"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body .state-guide-questions .state-guide-planning, .state-guide-page .state-guide-questions .state-guide-planning, .state-guide-questions .state-guide-planning { gap: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateMoreCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .state-guide-more, body .state-guide-more, .state-guide-page .state-guide-more, .state-guide-more",
+    "Section Eyebrow": "body .state-guide-more > .eyebrow, body .state-guide-more .eyebrow, .state-guide-more > .eyebrow, .state-guide-more .eyebrow",
+    "Section Title": "body .state-guide-more > h2, body .state-guide-more h2, .state-guide-more > h2, .state-guide-more h2",
+    "Top Links": "body .state-guide-more > div, body .state-guide-more div, .state-guide-more > div, .state-guide-more div",
+    "Link 1": "body .state-guide-more > div > a:nth-child(1), .state-guide-more > div > a:nth-child(1)",
+    "Link 2": "body .state-guide-more > div > a:nth-child(2), .state-guide-more > div > a:nth-child(2)",
+    "Link 3": "body .state-guide-more > div > a:nth-child(3), .state-guide-more > div > a:nth-child(3)",
+    "Description (References)": "body .state-guide-more .state-guide-reference, .state-guide-more .state-guide-reference",
+    "Sources Links": "body .state-guide-more .state-guide-sources, .state-guide-more .state-guide-sources",
+    "Source 1": "body .state-guide-more .state-guide-sources > li:nth-child(1) a, .state-guide-more .state-guide-sources > li:nth-child(1) a",
+    "Source 2": "body .state-guide-more .state-guide-sources > li:nth-child(2) a, .state-guide-more .state-guide-sources > li:nth-child(2) a",
+    "Source 3": "body .state-guide-more .state-guide-sources > li:nth-child(3) a, .state-guide-more .state-guide-sources > li:nth-child(3) a",
+    "Source 4": "body .state-guide-more .state-guide-sources > li:nth-child(4) a, .state-guide-more .state-guide-sources > li:nth-child(4) a",
+    "Source 5": "body .state-guide-more .state-guide-sources > li:nth-child(5) a, .state-guide-more .state-guide-sources > li:nth-child(5) a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (key === 'columns' || key === 'gridTemplateColumns') {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (key === 'gap') {
+        baseStyles += `gap: ${value} !important;\n`;
+        continue;
+      }
+      if (key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      if (key === 'mobileGap') {
+        mobileGroupCss += `gap: ${value} !important;\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateCtaCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .page-cta.section, body .page-cta, .state-guide-page .page-cta.section, .state-guide-page .page-cta, .page-cta.section, .page-cta",
+    "Section Eyebrow": "body .page-cta > .eyebrow, body .page-cta .eyebrow, .state-guide-page .page-cta > .eyebrow, .page-cta > .eyebrow, .page-cta .eyebrow",
+    "Section Title": "body .page-cta > h2, body .page-cta h2, .state-guide-page .page-cta > h2, .page-cta > h2, .page-cta h2",
+    "Description": "body .page-cta > p:not(.eyebrow), body .page-cta p:not(.eyebrow), .state-guide-page .page-cta > p:not(.eyebrow), .page-cta > p:not(.eyebrow), .page-cta p:not(.eyebrow)",
+    "Button": "body .page-cta > a.button, body .page-cta a.button, .state-guide-page .page-cta > a.button, .page-cta > a.button, .page-cta a.button"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'hoverBoxShadow') {
+        css += `body .page-cta > a.button:hover, body .page-cta a.button:hover, .state-guide-page .page-cta > a.button:hover, .page-cta a.button:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateWhyCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page .why-indeora.section, body.state-guide-page .why-indeora, body .why-indeora, .state-guide-page .why-indeora.section, .state-guide-page .why-indeora, .why-indeora.section, .why-indeora",
+    "Section Eyebrow": "body.state-guide-page .why-heading .eyebrow, body .why-heading .eyebrow, .state-guide-page .why-heading .eyebrow, .why-heading .eyebrow",
+    "Title Start": "body.state-guide-page .why-heading h2, body .why-heading h2, .state-guide-page .why-heading h2, .why-heading h2",
+    "Title Italic": "body.state-guide-page .why-heading h2 em, body .why-heading h2 em, .state-guide-page .why-heading h2 em, .why-heading h2 em",
+    "Top Link": "body.state-guide-page .why-heading a.text-link, body.state-guide-page .why-heading a, body .why-heading a, .state-guide-page .why-heading a.text-link, .state-guide-page .why-heading a, .why-heading a",
+    "Box 1 Card": "body.state-guide-page .why-grid article:nth-child(1), body .why-grid article:nth-child(1), .state-guide-page .why-grid article:nth-child(1), .why-grid article:nth-child(1)",
+    "Box 1 Icon/Image": "body.state-guide-page .why-grid article:nth-child(1) .why-illustration, body.state-guide-page .why-grid article:nth-child(1) img, body .why-grid article:nth-child(1) .why-illustration, body .why-grid article:nth-child(1) img, .state-guide-page .why-grid article:nth-child(1) .why-illustration, .why-grid article:nth-child(1) .why-illustration",
+    "Box 1 Title": "body.state-guide-page .why-grid article:nth-child(1) h3, body .why-grid article:nth-child(1) h3, .state-guide-page .why-grid article:nth-child(1) h3, .why-grid article:nth-child(1) h3",
+    "Box 1 Description": "body.state-guide-page .why-grid article:nth-child(1) p, body .why-grid article:nth-child(1) p, .state-guide-page .why-grid article:nth-child(1) p, .why-grid article:nth-child(1) p",
+    "Box 2 Card": "body.state-guide-page .why-grid article:nth-child(2), body .why-grid article:nth-child(2), .state-guide-page .why-grid article:nth-child(2), .why-grid article:nth-child(2)",
+    "Box 2 Icon/Image": "body.state-guide-page .why-grid article:nth-child(2) .why-illustration, body.state-guide-page .why-grid article:nth-child(2) img, body .why-grid article:nth-child(2) .why-illustration, body .why-grid article:nth-child(2) img, .state-guide-page .why-grid article:nth-child(2) .why-illustration, .why-grid article:nth-child(2) .why-illustration",
+    "Box 2 Title": "body.state-guide-page .why-grid article:nth-child(2) h3, body .why-grid article:nth-child(2) h3, .state-guide-page .why-grid article:nth-child(2) h3, .why-grid article:nth-child(2) h3",
+    "Box 2 Description": "body.state-guide-page .why-grid article:nth-child(2) p, body .why-grid article:nth-child(2) p, .state-guide-page .why-grid article:nth-child(2) p, .why-grid article:nth-child(2) p",
+    "Box 3 Card": "body.state-guide-page .why-grid article:nth-child(3), body .why-grid article:nth-child(3), .state-guide-page .why-grid article:nth-child(3), .why-grid article:nth-child(3)",
+    "Box 3 Icon/Image": "body.state-guide-page .why-grid article:nth-child(3) .why-illustration, body.state-guide-page .why-grid article:nth-child(3) img, body .why-grid article:nth-child(3) .why-illustration, body .why-grid article:nth-child(3) img, .state-guide-page .why-grid article:nth-child(3) .why-illustration, .why-grid article:nth-child(3) .why-illustration",
+    "Box 3 Title": "body.state-guide-page .why-grid article:nth-child(3) h3, body .why-grid article:nth-child(3) h3, .state-guide-page .why-grid article:nth-child(3) h3, .why-grid article:nth-child(3) h3",
+    "Box 3 Description": "body.state-guide-page .why-grid article:nth-child(3) p, body .why-grid article:nth-child(3) p, .state-guide-page .why-grid article:nth-child(3) p, .why-grid article:nth-child(3) p",
+    "Box 4 Card": "body.state-guide-page .why-grid article:nth-child(4), body .why-grid article:nth-child(4), .state-guide-page .why-grid article:nth-child(4), .why-grid article:nth-child(4)",
+    "Box 4 Icon/Image": "body.state-guide-page .why-grid article:nth-child(4) .why-illustration, body.state-guide-page .why-grid article:nth-child(4) img, body .why-grid article:nth-child(4) .why-illustration, body .why-grid article:nth-child(4) img, .state-guide-page .why-grid article:nth-child(4) .why-illustration, .why-grid article:nth-child(4) .why-illustration",
+    "Box 4 Title": "body.state-guide-page .why-grid article:nth-child(4) h3, body .why-grid article:nth-child(4) h3, .state-guide-page .why-grid article:nth-child(4) h3, .why-grid article:nth-child(4) h3",
+    "Box 4 Description": "body.state-guide-page .why-grid article:nth-child(4) p, body .why-grid article:nth-child(4) p, .state-guide-page .why-grid article:nth-child(4) p, .why-grid article:nth-child(4) p"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "700px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `body .state-guide-page .why-grid, .why-grid { grid-template-columns: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'gap') {
+        css += `body .state-guide-page .why-grid, .why-grid { gap: ${value} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `body .state-guide-page .why-grid, .why-grid { grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `body .state-guide-page .why-grid, .why-grid { gap: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBoxShadow') {
+        css += `${selector}:hover { box-shadow: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+export default function Page({ heroData, heroTheme, guideData, stateTheme, navigationTheme, storyTheme, placesTheme, placesData, themesTheme, themesData, preparationTheme, prepData, questionsTheme, questionData, moreTheme, moreData, ctaTheme, ctaData, whyTheme, whyData }: { heroData?: any, heroTheme?: any, guideData?: any, stateTheme?: any, navigationTheme?: any, storyTheme?: any, placesTheme?: any, placesData?: any[], themesTheme?: any, themesData?: any[], preparationTheme?: any, prepData?: any, questionsTheme?: any, questionData?: any, moreTheme?: any, moreData?: any, ctaTheme?: any, ctaData?: any, whyTheme?: any, whyData?: any } = {}) {
+  const heroImage = heroData?.bgImage || "/state-hero-assam-1600.webp";
+  const heroEyebrow = heroData?.eyebrow || "Assam";
+  const heroCaption = (heroData?.caption !== undefined && heroData?.caption !== '') ? heroData?.caption : "Un rhinocéros dans le parc de Kaziranga";
+  const heroCreditLabel = heroData?.creditLabel || "Crédit photo";
+
+  const title = guideData?.title || "Assam";
+  const tagline = guideData?.tagline || "Le Brahmapoutre, le thé et les îles vivantes.";
+  const description = guideData?.description || "L’Assam s’organise autour du Brahmapoutre : ses villes, ses cultures de thé, ses îles et ses réserves naturelles. Un parcours peut réunir patrimoine vivant et nature sans multiplier les longues traversées.";
+  const breadcrumb = guideData?.breadcrumb || "Toutes les destinations";
+  const eyebrow = guideData?.eyebrow || "État de l’Inde";
+  const exploreLink = guideData?.exploreLink || "Explorer cette destination";
+
+  const storyImgCustomStyle: any = {};
+  if (guideData?.storyImageWidth) {
+    storyImgCustomStyle.width = `${guideData.storyImageWidth} !important`;
+  }
+  if (guideData?.storyImageHeight) {
+    storyImgCustomStyle.height = `${guideData.storyImageHeight} !important`;
+    storyImgCustomStyle.aspectRatio = 'auto !important';
+  }
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -42,6 +983,17 @@ export default function Page() {
       <link rel="stylesheet" href="/indeora-chat.css" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-assam.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-assam.html\", \"name\": \"Assam — Guide de voyage | Indeora Voyages\", \"description\": \"Le Brahmapoutre, le thé et les îles vivantes. Lieux à découvrir, culture, saveurs et repères pour préparer votre voyage avec Indeora.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Assam\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-assam.html\"}]}]}" }} />
       <PageBehaviour {...behaviour} />
+      {heroTheme && <style dangerouslySetInnerHTML={{ __html: generateHeroCss(heroTheme) }} />}
+      {stateTheme && <style dangerouslySetInnerHTML={{ __html: generateStateCss(stateTheme) }} />}
+      {navigationTheme && <style dangerouslySetInnerHTML={{ __html: generateNavigationCss(navigationTheme) }} />}
+      {storyTheme && <style dangerouslySetInnerHTML={{ __html: generateStoryCss(storyTheme) }} />}
+      {placesTheme && <style dangerouslySetInnerHTML={{ __html: generatePlacesCss(placesTheme) }} />}
+      {themesTheme && <style dangerouslySetInnerHTML={{ __html: generateThemesCss(themesTheme) }} />}
+      {preparationTheme && <style dangerouslySetInnerHTML={{ __html: generatePreparationCss(preparationTheme) }} />}
+      {questionsTheme && <style dangerouslySetInnerHTML={{ __html: generateQuestionsCss(questionsTheme) }} />}
+      {moreTheme && <style dangerouslySetInnerHTML={{ __html: generateMoreCss(moreTheme) }} />}
+      {ctaTheme && <style dangerouslySetInnerHTML={{ __html: generateCtaCss(ctaTheme) }} />}
+      {whyTheme && <style dangerouslySetInnerHTML={{ __html: generateWhyCss(whyTheme) }} />}
       <a className="skip-link" href="#main-content">
         {"Aller au contenu"}
       </a>
@@ -138,28 +1090,28 @@ export default function Page() {
         </div>
       </header>
       <main id="main-content">
-        <section className="state-guide-cover" aria-label="Un rhinocéros dans le parc de Kaziranga">
+        <section className="state-guide-cover" aria-label={heroCaption}>
           <img
-            src="/state-hero-assam-1600.webp"
+            src={heroImage}
             width="1600"
             height="1143"
-            alt="Un rhinocéros dans le parc de Kaziranga · Assam"
+            alt={`${heroCaption} · ${heroEyebrow}`}
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            srcSet="/state-hero-assam-800.webp 800w, /state-hero-assam-1600.webp 1600w"
+            srcSet={heroData?.bgImage ? undefined : "/state-hero-assam-800.webp 800w, /state-hero-assam-1600.webp 1600w"}
             sizes="100vw"
           />
           <div className="state-guide-cover-caption">
             <p className="eyebrow">
-              {"Assam"}
+              {heroEyebrow}
             </p>
             <p>
-              {"Un rhinocéros dans le parc de Kaziranga"}
+              {heroCaption}
             </p>
             <details className="state-guide-photo-credit">
               <summary>
-                {"Crédit photo"}
+                {heroCreditLabel}
               </summary>
               <p>
                 <a
@@ -181,25 +1133,28 @@ export default function Page() {
         <section className="state-guide-opening">
           <div className="state-guide-lead">
             <a className="text-link" href="/destinations">
-              {"Toutes les destinations"}
+              {breadcrumb}
             </a>
             <p className="eyebrow">
-              {"État de l’Inde"}
+              {eyebrow}
             </p>
             <h1>
-              {"Assam"}
+              {title}
             </h1>
             <p className="state-guide-tagline">
-              {"Le Brahmapoutre, le thé et les îles vivantes."}
+              {tagline}
             </p>
             <p>
-              {"L’Assam s’organise autour du Brahmapoutre : ses villes, ses cultures de thé, ses îles et ses réserves naturelles. Un parcours peut réunir patrimoine vivant et nature sans multiplier les longues traversées."}
+              {description}
             </p>
             <a className="text-link" href="#decouvrir">
-              {"Explorer cette destination"}
+              {exploreLink}
             </a>
           </div>
           <figure className="state-guide-locator">
+            {guideData?.mapImage ? (
+              <img src={guideData.mapImage} alt={`${title} map`} style={{ width: '100%', height: 'auto', marginBottom: '1rem' }} />
+            ) : (
             <svg
               viewBox="0 0 800 860"
               xmlns="http://www.w3.org/2000/svg"
@@ -381,18 +1336,19 @@ export default function Page() {
               >
               </path>
             </svg>
+            )}
             <figcaption>
-              {"Assam · un repère sur la carte"}
+              {`${title} · un repère sur la carte`}
             </figcaption>
           </figure>
         </section>
         <nav className="state-guide-index state-guide-index-photo" aria-label="Dans ce guide">
           <img
-            src="/state-hero-assam-1600.webp"
+            src={guideData?.navImage || "/state-hero-assam-1600.webp"}
             alt=""
             aria-hidden="true"
             loading="lazy"
-            srcSet="/state-hero-assam-800.webp 800w, /state-hero-assam-1600.webp 1600w"
+            srcSet={guideData?.navImage ? undefined : "/state-hero-assam-800.webp 800w, /state-hero-assam-1600.webp 1600w"}
             sizes="100vw"
           />
           <div className="state-guide-index-inner">
@@ -419,34 +1375,35 @@ export default function Page() {
         <section className="state-guide-section state-guide-history" id="histoire">
           <div className="state-guide-story-heading">
             <p className="eyebrow">
-              {"COMPRENDRE LE TERRITOIRE"}
+              {guideData?.storyEyebrow || "COMPRENDRE LE TERRITOIRE"}
             </p>
             <h2>
-              {"Une histoire, plusieurs regards."}
+              {guideData?.storyTitle || "Une histoire, plusieurs regards."}
             </h2>
           </div>
           <div className="state-guide-story-grid">
             <div className="state-guide-story-copy">
               <p>
-                {"Le Brahmapoutre relie les villes, les terres agricoles et les paysages de l’Assam. À Sivasagar, les monuments des souverains Ahom rappellent une histoire propre à la région ; à Guwahati, les lieux de culte donnent un autre éclairage sur la vie du fleuve."}
+                {guideData?.storyDesc1 || guideData?.storyP1 || "Le Brahmapoutre relie les villes, les terres agricoles et les paysages de l’Assam. À Sivasagar, les monuments des souverains Ahom rappellent une histoire propre à la région ; à Guwahati, les lieux de culte donnent un autre éclairage sur la vie du fleuve."}
               </p>
               <p>
-                {"Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
+                {guideData?.storyDesc2 || guideData?.storyP2 || "Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
               </p>
             </div>
             <figure className="state-guide-story-photo">
               <img
-                src="/state-editorial-assam-960.webp"
+                src={guideData?.storyImage || "/state-editorial-assam-960.webp"}
+                style={Object.keys(storyImgCustomStyle).length > 0 ? storyImgCustomStyle : undefined}
                 width="1600"
                 height="1060"
-                alt="Rang Ghar, à Sivasagar"
+                alt={guideData?.storyImageCaption || guideData?.storyCaption || "Rang Ghar, à Sivasagar"}
                 loading="lazy"
                 decoding="async"
-                srcSet="/state-editorial-assam-480.webp 480w, /state-editorial-assam-960.webp 960w"
+                srcSet={guideData?.storyImage ? undefined : "/state-editorial-assam-480.webp 480w, /state-editorial-assam-960.webp 960w"}
                 sizes="(max-width: 800px) 86vw, 43vw"
               />
               <figcaption>
-                {"Rang Ghar, à Sivasagar"}
+                {guideData?.storyImageCaption || guideData?.storyCaption || "Rang Ghar, à Sivasagar"}
               </figcaption>
               <details className="state-guide-photo-credit">
                 <summary>

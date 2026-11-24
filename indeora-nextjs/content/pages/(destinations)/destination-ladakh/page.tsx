@@ -34,7 +34,283 @@ const behaviour = {
   ]
 };
 
-export default function Page() {
+const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+
+const generateHeroCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-cover, .state-guide-cover",
+    "Background Image": ".state-guide-cover > img, .state-guide-cover img",
+    "Hero Content": ".state-guide-cover-caption",
+    "Eyebrow": ".state-guide-cover-caption > .eyebrow, .state-guide-cover-caption .eyebrow",
+    "Description": ".state-guide-cover-caption > p:not(.eyebrow), .state-guide-cover-caption p:not(.eyebrow)",
+    "Title": ".state-guide-cover-caption h1",
+    "Button": ".state-guide-cover-caption a"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        css += `${selector}::after { background: ${value} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStateCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-opening, .state-guide-opening",
+    "Breadcrumb": ".state-guide-lead > a:first-child, .state-guide-lead a.text-link:first-child",
+    "Eyebrow": ".state-guide-lead > .eyebrow, .state-guide-lead .eyebrow",
+    "State Title": ".state-guide-page .state-guide-lead h1, .state-guide-lead h1",
+    "Tagline": ".state-guide-lead .state-guide-tagline, .state-guide-tagline",
+    "Description": ".state-guide-lead > p:not(.eyebrow):not(.state-guide-tagline)",
+    "Explore Link": ".state-guide-lead a.button, .state-guide-lead a.text-link:last-child, .state-guide-lead > a:last-child",
+    "Map Image": ".state-guide-locator svg, .state-guide-locator img"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns')) {
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        baseStyles += `grid-template-columns: ${gridVal} !important;\n`;
+        continue;
+      }
+      if (groupName === 'Section' && key === 'mobileColumns') {
+        mobileGroupCss += `grid-template-columns: repeat(${value}, minmax(0, 1fr)) !important;\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateNavigationCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": ".state-guide-page .state-guide-index-photo, .state-guide-page .state-guide-index, .state-guide-index",
+    "Nav Item 1": "body .state-guide-index-inner > a:nth-child(1), .state-guide-index-inner > a:nth-child(1)",
+    "Nav Item 2": "body .state-guide-index-inner > a:nth-child(2), .state-guide-index-inner > a:nth-child(2)",
+    "Nav Item 3": "body .state-guide-index-inner > a:nth-child(3), .state-guide-index-inner > a:nth-child(3)",
+    "Nav Item 4": "body .state-guide-index-inner > a:nth-child(4), .state-guide-index-inner > a:nth-child(4)",
+    "Nav Item 5": "body .state-guide-index-inner > a:nth-child(5), .state-guide-index-inner > a:nth-child(5)",
+    "Nav Item 6": "body .state-guide-index-inner > a:nth-child(6), .state-guide-index-inner > a:nth-child(6)"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+      
+      if (key === 'overlayBackground') {
+        css += `.state-guide-index-photo::before, .state-guide-index::before { background: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'gap' || key === 'justifyContent' || key === 'flexWrap' || key === 'display')) {
+        css += `.state-guide-index-inner { ${camelToKebab(key)}: ${value} !important; }\n`;
+      }
+      if (groupName === 'Section' && key === 'mobileGap') {
+        mobileGroupCss += `.state-guide-index-inner { gap: ${value} !important; }\n`;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+const generateStoryCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #histoire.state-guide-history, body .state-guide-history, .state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
+    "Eyebrow": "body .state-guide-story-heading .eyebrow, .state-guide-story-heading .eyebrow",
+    "Title": "body .state-guide-story-heading h2, .state-guide-story-heading h2",
+    "Paragraph 1": "body .state-guide-story-copy > p:nth-child(1), .state-guide-story-copy > p:nth-child(1)",
+    "Paragraph 2": "body .state-guide-story-copy > p:nth-child(2), .state-guide-story-copy > p:nth-child(2)",
+    "Image": "body .state-guide-story-photo img, .state-guide-story-photo img",
+    "Image Caption": "body .state-guide-story-photo figcaption, .state-guide-story-photo figcaption"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+export default function Page({ heroData, heroTheme, stateTheme, navigationTheme, storyTheme, placesTheme, themesTheme, preparationTheme, questionsTheme, moreTheme, ctaTheme, whyTheme, guideData, placesData, themesData, prepData, questionData, moreData, ctaData, whyData }: { heroData?: any, heroTheme?: any, stateTheme?: any, navigationTheme?: any, storyTheme?: any, placesTheme?: any, themesTheme?: any, preparationTheme?: any, questionsTheme?: any, moreTheme?: any, ctaTheme?: any, whyTheme?: any, guideData?: any, placesData?: any[], themesData?: any[], prepData?: any, questionData?: any, moreData?: any, ctaData?: any, whyData?: any } = {}) {
+  const heroImage = heroData?.bgImage || "/state-hero-ladakh-1600.webp";
+  const heroEyebrow = heroData?.eyebrow || "LADAKH";
+  const heroCaption = heroData?.caption !== undefined && heroData?.caption !== null && heroData?.caption !== "" ? heroData.caption : "Le monastère de Thiksey";
+  const heroCreditLabel = heroData?.creditLabel || "Crédit photo";
+  const isCustomHero = heroImage && !heroImage.includes("state-hero-ladakh");
+
+  const title = guideData?.title || "Ladakh";
+  const tagline = guideData?.tagline || "Monastères, hauts plateaux et villages himalayens.";
+  const description = guideData?.description || "Le Ladakh est un territoire de haute altitude où le rythme compte autant que les étapes. Leh, les monastères et les villages peuvent former un voyage complet ; les grandes excursions ne doivent pas être ajoutées automatiquement.";
+  const breadcrumb = guideData?.breadcrumb || "Toutes les destinations";
+  const eyebrow = guideData?.eyebrow || "Territoire de l’Union";
+  const exploreLink = guideData?.exploreLink || "Explorer cette destination";
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -42,6 +318,10 @@ export default function Page() {
       <link rel="stylesheet" href="/indeora-chat.css" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-ladakh.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-ladakh.html\", \"name\": \"Ladakh — Guide de voyage | Indeora Voyages\", \"description\": \"Monastères, hauts plateaux et villages himalayens. Lieux à découvrir, culture, saveurs et repères pour préparer votre voyage avec Indeora.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Ladakh\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destination-ladakh.html\"}]}]}" }} />
       <PageBehaviour {...behaviour} />
+      {heroTheme && <style dangerouslySetInnerHTML={{ __html: generateHeroCss(heroTheme) }} />}
+      {stateTheme && <style dangerouslySetInnerHTML={{ __html: generateStateCss(stateTheme) }} />}
+      {navigationTheme && <style dangerouslySetInnerHTML={{ __html: generateNavigationCss(navigationTheme) }} />}
+      {storyTheme && <style dangerouslySetInnerHTML={{ __html: generateStoryCss(storyTheme) }} />}
       <a className="skip-link" href="#main-content">
         {"Aller au contenu"}
       </a>
@@ -138,28 +418,30 @@ export default function Page() {
         </div>
       </header>
       <main id="main-content">
-        <section className="state-guide-cover" aria-label="Le monastère de Thiksey">
+        <section className="state-guide-cover" aria-label={heroCaption}>
           <img
-            src="/state-hero-ladakh-1600.webp"
+            src={heroImage}
             width="1600"
             height="734"
-            alt="Le monastère de Thiksey · Ladakh"
+            alt={`${heroCaption} · Ladakh`}
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            srcSet="/state-hero-ladakh-800.webp 800w, /state-hero-ladakh-1600.webp 1600w"
-            sizes="100vw"
+            {...(!isCustomHero && {
+              srcSet: "/state-hero-ladakh-800.webp 800w, /state-hero-ladakh-1600.webp 1600w",
+              sizes: "100vw"
+            })}
           />
           <div className="state-guide-cover-caption">
             <p className="eyebrow">
-              {"Ladakh"}
+              {heroEyebrow}
             </p>
             <p>
-              {"Le monastère de Thiksey"}
+              {heroCaption}
             </p>
             <details className="state-guide-photo-credit">
               <summary>
-                {"Crédit photo"}
+                {heroCreditLabel}
               </summary>
               <p>
                 <a
@@ -181,25 +463,28 @@ export default function Page() {
         <section className="state-guide-opening">
           <div className="state-guide-lead">
             <a className="text-link" href="/destinations">
-              {"Toutes les destinations"}
+              {breadcrumb}
             </a>
             <p className="eyebrow">
-              {"Territoire de l’Union"}
+              {eyebrow}
             </p>
             <h1>
-              {"Ladakh"}
+              {title}
             </h1>
             <p className="state-guide-tagline">
-              {"Monastères, hauts plateaux et villages himalayens."}
+              {tagline}
             </p>
             <p>
-              {"Le Ladakh est un territoire de haute altitude où le rythme compte autant que les étapes. Leh, les monastères et les villages peuvent former un voyage complet ; les grandes excursions ne doivent pas être ajoutées automatiquement."}
+              {description}
             </p>
             <a className="text-link" href="#decouvrir">
-              {"Explorer cette destination"}
+              {exploreLink}
             </a>
           </div>
           <figure className="state-guide-locator">
+            {guideData?.mapImage ? (
+              <img src={guideData.mapImage} alt={`${title} map`} style={{ width: '100%', height: 'auto', marginBottom: '1rem' }} />
+            ) : (
             <svg
               viewBox="0 0 800 860"
               xmlns="http://www.w3.org/2000/svg"
@@ -381,72 +666,96 @@ export default function Page() {
               >
               </path>
             </svg>
+            )}
             <figcaption>
               {"Ladakh · un repère sur la carte"}
             </figcaption>
           </figure>
         </section>
         <nav className="state-guide-index state-guide-index-photo" aria-label="Dans ce guide">
-          <img
-            src="/state-hero-ladakh-1600.webp"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            srcSet="/state-hero-ladakh-800.webp 800w, /state-hero-ladakh-1600.webp 1600w"
-            sizes="100vw"
-          />
+          {(() => {
+            const navImg = guideData?.navImage || "/state-hero-ladakh-1600.webp";
+            const isCustomNav = navImg && !navImg.includes("state-hero-ladakh");
+            return (
+              <img
+                src={navImg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                {...(!isCustomNav && {
+                  srcSet: "/state-hero-ladakh-800.webp 800w, /state-hero-ladakh-1600.webp 1600w",
+                  sizes: "100vw"
+                })}
+              />
+            );
+          })()}
           <div className="state-guide-index-inner">
             <a href="#histoire">
-              {"Histoire"}
+              {guideData?.nav1 || "Histoire"}
             </a>
             <a href="#decouvrir">
-              {"Lieux à découvrir"}
+              {guideData?.nav2 || "Lieux à découvrir"}
             </a>
             <a href="#culture">
-              {"Arts & métiers"}
+              {guideData?.nav3 || "Arts & métiers"}
             </a>
             <a href="#saveurs">
-              {"À table"}
+              {guideData?.nav4 || "À table"}
             </a>
             <a href="#fetes">
-              {"Fêtes"}
+              {guideData?.nav5 || "Fêtes"}
             </a>
             <a href="#preparer">
-              {"Votre voyage"}
+              {guideData?.nav6 || "Votre voyage"}
             </a>
           </div>
         </nav>
         <section className="state-guide-section state-guide-history" id="histoire">
           <div className="state-guide-story-heading">
             <p className="eyebrow">
-              {"COMPRENDRE LE TERRITOIRE"}
+              {guideData?.storyEyebrow || "COMPRENDRE LE TERRITOIRE"}
             </p>
             <h2>
-              {"Une histoire, plusieurs regards."}
+              {guideData?.storyTitle || "Une histoire, plusieurs regards."}
             </h2>
           </div>
           <div className="state-guide-story-grid">
             <div className="state-guide-story-copy">
               <p>
-                {"Le palais de Leh et les monastères donnent accès à l’histoire du Ladakh. Les villages et les paysages de vallées permettent de prolonger cette lecture, avec une attention particulière aux distances, aux cols et au rythme imposé par l’altitude."}
+                {guideData?.storyDesc1 || "Le palais de Leh et les monastères donnent accès à l’histoire du Ladakh. Les villages et les paysages de vallées permettent de prolonger cette lecture, avec une attention particulière aux distances, aux cols et au rythme imposé par l’altitude."}
               </p>
               <p>
-                {"Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
+                {guideData?.storyDesc2 || "Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions."}
               </p>
             </div>
             <figure className="state-guide-story-photo">
-              <img
-                src="/state-editorial-ladakh-960.webp"
-                width="1600"
-                height="558"
-                alt="Le monastère de Diskit"
-                loading="lazy"
-                decoding="async"
-                srcSet="/state-editorial-ladakh-480.webp 480w, /state-editorial-ladakh-960.webp 960w"
-                sizes="(max-width: 800px) 86vw, 43vw"
-              />
+              {(() => {
+                const imgCustomStyle: any = {};
+                if (guideData?.storyImageWidth) imgCustomStyle.width = `${guideData.storyImageWidth} !important`;
+                if (guideData?.storyImageHeight) {
+                  imgCustomStyle.height = `${guideData.storyImageHeight} !important`;
+                  imgCustomStyle.aspectRatio = 'auto !important';
+                }
+                const storyImg = guideData?.storyImage || "/state-editorial-ladakh-960.webp";
+                const isCustomStory = storyImg && !storyImg.includes("state-editorial-ladakh");
+                return (
+                  <img
+                    src={storyImg}
+                    width="1600"
+                    height="558"
+                    alt={guideData?.storyImageCaption || "Le monastère de Diskit"}
+                    loading="lazy"
+                    decoding="async"
+                    style={Object.keys(imgCustomStyle).length > 0 ? imgCustomStyle : undefined}
+                    {...(!isCustomStory && {
+                      srcSet: "/state-editorial-ladakh-480.webp 480w, /state-editorial-ladakh-960.webp 960w",
+                      sizes: "(max-width: 800px) 86vw, 43vw"
+                    })}
+                  />
+                );
+              })()}
               <figcaption>
-                {"Le monastère de Diskit"}
+                {guideData?.storyImageCaption || "Le monastère de Diskit"}
               </figcaption>
               <details className="state-guide-photo-credit">
                 <summary>

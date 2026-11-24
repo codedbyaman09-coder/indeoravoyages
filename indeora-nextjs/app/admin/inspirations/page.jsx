@@ -333,6 +333,7 @@ export default function InspirationsAdminPage() {
   const [saveSuccess, setSaveSuccess] = useState('');
   const [uploadingHero, setUploadingHero] = useState(false);
   const [heroUploadError, setHeroUploadError] = useState('');
+  const [uploadingCard, setUploadingCard] = useState(null);
 
   // State for each section
   const [heroData, setHeroData] = useState(DEFAULT_HERO);
@@ -438,6 +439,35 @@ export default function InspirationsAdminPage() {
     if (!confirm('Réinitialiser aux valeurs par défaut ?')) return;
     setter(defaultData);
     await saveSection(key, endpoint, defaultData);
+  };
+
+  const uploadCardImage = async (event, season, index) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setUploadingCard(`${season}-${index}`);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      const url = data.url || data.data?.url;
+      if (url) {
+        const cards = [...(seasonsData[season]?.cards || [])];
+        cards[index] = { ...cards[index], image: url };
+        setSeasonsData(p => ({ ...p, [season]: { ...p[season], cards } }));
+      } else {
+        alert('Erreur: impossible d’obtenir l’URL du fichier.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur lors du téléchargement');
+    } finally {
+      setUploadingCard(null);
+      event.target.value = '';
+    }
   };
 
   if (loading) {
@@ -822,16 +852,65 @@ export default function InspirationsAdminPage() {
                     }} className="text-xs text-red-500 hover:text-red-700">Supprimer</button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {['eyebrow', 'title', 'desc', 'link', 'image', 'imageAlt'].map(field => (
-                      <label key={field} className={field === 'desc' ? 'md:col-span-2' : ''}>
-                        <span className="block text-xs text-gray-500 mb-1 capitalize">{field}</span>
-                        {field === 'desc' ? (
-                          <textarea value={card[field] || ''} onChange={e => { const cards = [...(seasonsData[season]?.cards || [])]; cards[i] = { ...cards[i], [field]: e.target.value }; setSeasonsData(p => ({ ...p, [season]: { ...p[season], cards } })); }} className="w-full px-3 py-1.5 border rounded text-sm focus:outline-none bg-white" rows={2} />
-                        ) : (
+                    {['eyebrow', 'title', 'desc', 'link', 'image', 'imageAlt'].map(field => {
+                      if (field === 'desc') {
+                        return (
+                          <label key={field} className="md:col-span-2 block">
+                            <span className="block text-xs text-gray-500 mb-1 capitalize">{field}</span>
+                            <textarea value={card[field] || ''} onChange={e => { const cards = [...(seasonsData[season]?.cards || [])]; cards[i] = { ...cards[i], [field]: e.target.value }; setSeasonsData(p => ({ ...p, [season]: { ...p[season], cards } })); }} className="w-full px-3 py-1.5 border rounded text-sm focus:outline-none bg-white" rows={2} />
+                          </label>
+                        );
+                      }
+
+                      if (field === 'image') {
+                        const isUploadingThis = uploadingCard === `${season}-${i}`;
+                        return (
+                          <div key={field} className="space-y-1.5">
+                            <label className="block">
+                              <span className="block text-xs text-gray-500 mb-1">Image (Upload / URL)</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                onChange={e => uploadCardImage(e, season, i)}
+                                disabled={isUploadingThis || !!saving.seasons}
+                                className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200"
+                              />
+                            </label>
+                            {isUploadingThis && (
+                              <p className="text-xs text-emerald-600 font-medium">Téléchargement en cours...</p>
+                            )}
+                            <input
+                              type="text"
+                              value={card.image || ''}
+                              placeholder="/chemin/image.jpg ou https://..."
+                              onChange={e => {
+                                const cards = [...(seasonsData[season]?.cards || [])];
+                                cards[i] = { ...cards[i], image: e.target.value };
+                                setSeasonsData(p => ({ ...p, [season]: { ...p[season], cards } }));
+                              }}
+                              className="w-full px-3 py-1.5 border rounded text-sm focus:outline-none bg-white"
+                            />
+                            {card.image && (
+                              <div className="mt-1">
+                                <img
+                                  src={card.image}
+                                  alt={card.imageAlt || `Card ${i + 1}`}
+                                  className="h-20 w-32 object-cover rounded border border-gray-200"
+                                  onError={(e) => { e.target.style.display = 'none'; }}
+                                />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <label key={field} className="block">
+                          <span className="block text-xs text-gray-500 mb-1 capitalize">{field}</span>
                           <input type="text" value={card[field] || ''} onChange={e => { const cards = [...(seasonsData[season]?.cards || [])]; cards[i] = { ...cards[i], [field]: e.target.value }; setSeasonsData(p => ({ ...p, [season]: { ...p[season], cards } })); }} className="w-full px-3 py-1.5 border rounded text-sm focus:outline-none bg-white" />
-                        )}
-                      </label>
-                    ))}
+                        </label>
+                      );
+                    })}
                   </div>
                 </div>
               ))}

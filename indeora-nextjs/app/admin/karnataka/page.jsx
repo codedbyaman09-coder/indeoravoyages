@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 const DEFAULT_HERO = {
-  eyebrow: "TAMIL NADU & KERALA · NATURE & CULTURE",
-  title: "Les parfums\ndu Sud.",
+  eyebrow: "VOYAGE PRIVÉ · AGENCE LOCALE FRANCOPHONE",
+  title: "Le Karnataka,\nterres de royaumes",
   desc: "Palais, caféiers et paysages de granit : un voyage du Karnataka jusqu’aux rivages de Goa.",
-  image: "/artisan-reference-opt-946.webp",
+  image: "/hero-reference-opt-1600.webp",
   imageAlt: "Paysages et patrimoine de l’Inde"
 };
 
@@ -2181,7 +2181,7 @@ export default function ParfumsDuSudAdminPage() {
 
 
 
-  const handleImageUpload = async (e) => {
+  const handleImageUpload = async (e, callback) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -2189,13 +2189,17 @@ export default function ParfumsDuSudAdminPage() {
     formData.append('image', file);
 
     try {
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
       if (res.ok) {
         const data = await res.json();
-        setHeroData((prev) => ({ ...prev, image: data.url }));
+        if (callback) {
+          callback(data.url);
+        } else {
+          setHeroData((prev) => ({ ...prev, image: data.url }));
+        }
       } else {
         alert('Échec de téléchargement de l’image');
       }
@@ -4320,12 +4324,23 @@ export default function ParfumsDuSudAdminPage() {
                     Image (URL ou chemin public)
                   </label>
                   <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, (url) => updateRelatedJourneyCard(idx, 'image', url))}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none mb-2"
+                  />
+                  <input
                     type="text"
                     value={journey.image || ''}
                     onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
                     className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
                     placeholder="/jaipur-opt-960.webp"
                   />
+                  {journey.image && (
+                    <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
+                      <img src={journey.image} alt={journey.title || "Preview"} className="w-full h-full object-cover" />
+                    </div>
+                  )}
                 </div>
 
                 <div>

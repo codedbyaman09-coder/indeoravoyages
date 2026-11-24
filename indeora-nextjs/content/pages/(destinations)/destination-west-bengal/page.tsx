@@ -971,6 +971,15 @@ export default function Page({ heroData, heroTheme, guideData, stateTheme, navig
   const themeSaveurs = themesData?.find((t: any) => t.theme_id === 'saveurs');
   const themeFetes = themesData?.find((t: any) => t.theme_id === 'fetes');
 
+  const storyImgCustomStyle: any = {};
+  if (guideData?.storyImageWidth) {
+    storyImgCustomStyle.width = `${guideData.storyImageWidth} !important`;
+  }
+  if (guideData?.storyImageHeight) {
+    storyImgCustomStyle.height = `${guideData.storyImageHeight} !important`;
+    storyImgCustomStyle.aspectRatio = 'auto !important';
+  }
+
   return (
     <>
       <link rel="stylesheet" href={"/style.css"} />
@@ -1252,7 +1261,17 @@ export default function Page({ heroData, heroTheme, guideData, stateTheme, navig
               </p>
             </div>
             <figure className={"state-guide-story-photo"}>
-              <img src={guideData?.storyImage || "/state-editorial-west-bengal-960.webp"} width={"1600"} height={"1109"} alt={guideData?.storyImageCaption || "Le Victoria Memorial, à Kolkata"} loading={"lazy"} decoding={"async"} srcSet={`${guideData?.storyImage || "/state-editorial-west-bengal-960.webp"} 960w`} sizes={"(max-width: 800px) 86vw, 43vw"} />
+              <img
+                src={guideData?.storyImage || "/state-editorial-west-bengal-960.webp"}
+                width={"1600"}
+                height={"1109"}
+                alt={guideData?.storyImageCaption || "Le Victoria Memorial, à Kolkata"}
+                loading={"lazy"}
+                decoding={"async"}
+                srcSet={guideData?.storyImage ? undefined : `${guideData?.storyImage || "/state-editorial-west-bengal-960.webp"} 960w`}
+                sizes={"(max-width: 800px) 86vw, 43vw"}
+                style={Object.keys(storyImgCustomStyle).length > 0 ? storyImgCustomStyle : undefined}
+              />
               <figcaption>
                 {guideData?.storyImageCaption || "Le Victoria Memorial, à Kolkata"}
               </figcaption>

@@ -84,9 +84,52 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
             <link rel="stylesheet" href="/indeora-chat.css" />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html#page\", \"url\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\", \"name\": \"Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange | Indeora Voyages\", \"description\": \"Explorez les régions de l’Inde avec Indeora : Rajasthan, Kerala, Tamil Nadu, Ladakh et Gange. Voyages privés sur mesure pour voyageurs francophones.\", \"inLanguage\": \"fr\", \"isPartOf\": {\"@id\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/#website\"}, \"keywords\": \"Indeora Voyages, voyage en Inde, Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange\"}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Destinations en Inde — Rajasthan, Kerala, Ladakh et Gange\", \"item\": \"https://indeora-homepage-inspiration.vishnuswami377.chatgpt.site/destinations.html\"}]}]}" }} />
             <PageBehaviour {...behaviour} />
-            <a className="skip-link" href="#main-content">
+                        <a className="skip-link" href="#main-content">
                 {"Aller au contenu"}
             </a>
+            <header className={"refined-nav"}>
+                <div className={"nav-start"}>
+                    <details className={"site-menu"}>
+                        <summary aria-label={"Ouvrir le menu"}>
+                            <span className={"menu-lines"} aria-hidden={"true"}></span>
+                            <span className={"menu-label"}>{"Menu"}</span>
+                        </summary>
+                        <nav aria-label={"Menu complet"}>
+                            <p className={"eyebrow"}>{"EXPLORER L’INDE"}</p>
+                            <a href={"/destinations"} aria-current={"page"}>{"Destinations"}</a>
+                            <a href={"/voyages"}>{"Nos voyages"}</a>
+                            <a href={"/inspirations"}>{"Inspirations & festivals"}</a>
+                            <a href={"/voyage-sur-mesure"}>{"Voyage sur mesure"}</a>
+                            <a href={"/yoga-ayurveda"}>{"Yoga & Ayurveda"}</a>
+                            <p className={"eyebrow"}>{"LA MAISON INDEORA"}</p>
+                            <a href={"/a-propos"}>{"Notre équipe"}</a>
+                            <a href={"/esprit-indeora"}>{"L’esprit Indeora"}</a>
+                            <a href={"/experiences"}>{"Expériences en Inde"}</a>
+                            <a href={"/conseils-pratiques"}>{"Guide pratique"}</a>
+                            <a href={"/faq"}>{"Questions fréquentes"}</a>
+                            <a href={"/creer-mon-voyage"}>{"Parlons de votre voyage"}</a>
+                        </nav>
+                    </details>
+                    <nav className={"desktop-nav"} aria-label={"Navigation principale"}>
+                        <a href={"/destinations"} aria-current={"page"}>{"Destinations"}</a>
+                        <a href={"/voyages"}>{"Nos voyages"}</a>
+                        <a href={"/inspirations"}>{"Inspirations"}</a>
+                    </nav>
+                </div>
+                <a className={"brand"} href={"/"} aria-label={"Indeora Voyages, accueil"}>
+                    <img src={"/indeora-logo-lossless.webp"} alt={"Indeora Voyages · Voyage autrement"} width={"6276"} height={"2779"} decoding={"async"} />
+                </a>
+                <div className={"nav-end"}>
+                    <nav className={"desktop-nav nav-secondary"} aria-label={"Préparer et découvrir Indeora"}>
+                        <a href={"/conseils-pratiques"}>{"Guide pratique"}</a>
+                        <a href={"/a-propos"}>{"Notre équipe"}</a>
+                    </nav>
+                    <a className={"button gold"} href={"/creer-mon-voyage"}>
+                        <span className={"nav-cta-full"}>{"Parlons de votre voyage"}</span>
+                        <span className={"nav-cta-short"}>{"Parlons-en"}</span>
+                    </a>
+                </div>
+            </header>
 
             <main id="main-content">
                 <section className="page-hero" style={getHeroStyle('section')}>
@@ -582,16 +625,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                 </section>
                 <section id="inde-du-nord" className="destination-chapter">
                     <div className="editorial-row">
-                        <img
-                            src={getChapterData('inde-du-nord', { image: "/jaipur-opt-960.webp" }).image}
-                            alt="Forteresses, villes peintes et routes du désert."
-                            loading="lazy"
-                            width="4032"
-                            height="3024"
-                            decoding="async"
-                            srcSet="/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w"
-                            sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                        />
+                        {(() => {
+                            const chapter = getChapterData('inde-du-nord', { image: "/jaipur-opt-960.webp" });
+                            const isCustomImg = chapter.image && !chapter.image.includes('jaipur-opt');
+                            const imgStyle = getStyleObj(chapter?.styles?.image);
+                            return (
+                                <img style={imgStyle}
+                                    src={chapter.image}
+                                    alt="Forteresses, villes peintes et routes du désert."
+                                    loading="lazy"
+                                    width="4032"
+                                    height="3024"
+                                    decoding="async"
+                                    {...(!isCustomImg && {
+                                        srcSet: "/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w",
+                                        sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                    })}
+                                />
+                            );
+                        })()}
                         <div>
                             <p className="eyebrow">
                                 {getChapterData('inde-du-nord', { eyebrow: "Forteresses, villes peintes et routes du désert." }).eyebrow}
@@ -616,16 +668,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                         </h2>
                         <div className="page-cards">
                             <a className="page-card" href={getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] }).cards[0].link}>
-                                <img
-                                    src={getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] }).cards[0].image}
-                                    alt="De palais en villages"
-                                    loading="lazy"
-                                    width="4032"
-                                    height="3024"
-                                    decoding="async"
-                                    srcSet="/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] })?.cards?.[0];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="De palais en villages"
+                                            loading="lazy"
+                                            width="4032"
+                                            height="3024"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/jaipur-opt-480.webp 480w, /jaipur-opt-960.webp 960w, /jaipur-opt-1600.webp 1600w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] }).cards[0].eyebrow}
@@ -642,16 +703,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                                 </div>
                             </a>
                             <a className="page-card" href={getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] }).cards[1].link}>
-                                <img
-                                    src={getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] }).cards[1].image}
-                                    alt="Le Rajasthan rural"
-                                    loading="lazy"
-                                    width="942"
-                                    height="698"
-                                    decoding="async"
-                                    srcSet="/guide-reference-opt-480.webp 480w, /guide-reference-opt-942.webp 942w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] })?.cards?.[1];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Le Rajasthan rural"
+                                            loading="lazy"
+                                            width="942"
+                                            height="698"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/guide-reference-opt-480.webp 480w, /guide-reference-opt-942.webp 942w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('inde-du-nord', { cards: [ { link: "/rajasthan", image: "/jaipur-opt-960.webp", eyebrow: "15 jours suggérés", title: "De palais en villages", desc: "Le Rajasthan emblématique, à votre rythme.", linkText: "Découvrir ce voyage" }, { link: "/rajasthan-rural", image: "/guide-reference-opt-942.webp", eyebrow: "Voyage à personnaliser", title: "Le Rajasthan rural", desc: "Désert, villages et paysages sauvages.", linkText: "Découvrir ce voyage" } ] }).cards[1].eyebrow}
@@ -672,16 +742,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                 </section>
                 <section id="inde-du-sud" className="destination-chapter">
                     <div className="editorial-row reverse">
-                        <img
-                            src="/kerala-opt-960.webp"
-                            alt="Tamil Nadu · Kerala · Karnataka"
-                            loading="lazy"
-                            width="4032"
-                            height="2688"
-                            decoding="async"
-                            srcSet="/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w"
-                            sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                        />
+                        {(() => {
+                            const chapter = getChapterData('inde-du-sud', { image: "/kerala-opt-960.webp" });
+                            const isCustomImg = chapter.image && !chapter.image.includes('kerala-opt');
+                            const imgStyle = getStyleObj(chapter?.styles?.image);
+                            return (
+                                <img style={imgStyle}
+                                    src={chapter.image}
+                                    alt="Tamil Nadu · Kerala · Karnataka"
+                                    loading="lazy"
+                                    width="4032"
+                                    height="2688"
+                                    decoding="async"
+                                    {...(!isCustomImg && {
+                                        srcSet: "/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w",
+                                        sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                    })}
+                                />
+                            );
+                        })()}
                         <div>
                             <p className="eyebrow">
                                 {getChapterData('inde-du-sud', { eyebrow: "Tamil Nadu · Kerala · Karnataka" }).eyebrow}
@@ -704,16 +783,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                         </h2>
                         <div className="page-cards">
                             <a className="page-card" href={getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] }).cards[0].link}>
-                                <img
-                                    src={getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] }).cards[0].image}
-                                    alt="Du Tamil Nadu au Kerala"
-                                    loading="lazy"
-                                    width="4032"
-                                    height="2688"
-                                    decoding="async"
-                                    srcSet="/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] })?.cards?.[0];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Du Tamil Nadu au Kerala"
+                                            loading="lazy"
+                                            width="4032"
+                                            height="2688"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/kerala-opt-480.webp 480w, /kerala-opt-960.webp 960w, /kerala-opt-1600.webp 1600w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] }).cards[0].eyebrow}
@@ -730,16 +818,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                                 </div>
                             </a>
                             <a className="page-card" href={getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] }).cards[1].link}>
-                                <img
-                                    src={getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] }).cards[1].image}
-                                    alt="Le Karnataka, terres de royaumes"
-                                    loading="lazy"
-                                    width="946"
-                                    height="570"
-                                    decoding="async"
-                                    srcSet="/artisan-reference-opt-480.webp 480w, /artisan-reference-opt-946.webp 946w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] })?.cards?.[1];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Le Karnataka, terres de royaumes"
+                                            loading="lazy"
+                                            width="946"
+                                            height="570"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/artisan-reference-opt-480.webp 480w, /artisan-reference-opt-946.webp 946w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('inde-du-sud', { cards: [ { link: "/parfums-du-sud", image: "/kerala-opt-960.webp", eyebrow: "12 jours suggérés", title: "Du Tamil Nadu au Kerala", desc: "Des temples aux backwaters, entre culture et douceur.", linkText: "Découvrir ce voyage" }, { link: "/karnataka", image: "/artisan-reference-opt-946.webp", eyebrow: "Voyage à personnaliser", title: "Le Karnataka, terres de royaumes", desc: "Mysore, Coorg et Hampi, avant Goa.", linkText: "Découvrir ce voyage" } ] }).cards[1].eyebrow}
@@ -760,16 +857,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                 </section>
                 <section id="himalaya-ladakh" className="destination-chapter">
                     <div className="editorial-row">
-                        <img
-                            src={getChapterData('himalaya-ladakh', { image: "/himalaya-opt-960.webp" }).image}
-                            alt="Ladakh · Himalaya"
-                            loading="lazy"
-                            width="2048"
-                            height="1149"
-                            decoding="async"
-                            srcSet="/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"
-                            sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                        />
+                        {(() => {
+                            const chapter = getChapterData('himalaya-ladakh', { image: "/himalaya-opt-960.webp" });
+                            const isCustomImg = chapter.image && !chapter.image.includes('himalaya-opt') && !chapter.image.includes('ladakh-opt');
+                            const imgStyle = getStyleObj(chapter?.styles?.image);
+                            return (
+                                <img style={imgStyle}
+                                    src={chapter.image}
+                                    alt="Ladakh · Himalaya"
+                                    loading="lazy"
+                                    width="2048"
+                                    height="1149"
+                                    decoding="async"
+                                    {...(!isCustomImg && {
+                                        srcSet: "/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w",
+                                        sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                    })}
+                                />
+                            );
+                        })()}
                         <div>
                             <p className="eyebrow">
                                 {getChapterData('himalaya-ladakh', { eyebrow: "Monastères, vallées et hautes altitudes." }).eyebrow}
@@ -794,16 +900,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                         </h2>
                         <div className="page-cards">
                             <a className="page-card" href={getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] }).cards[0].link}>
-                                <img
-                                    src={getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] }).cards[0].image}
-                                    alt="Vers le Ladakh, par la route"
-                                    loading="lazy"
-                                    width="2048"
-                                    height="1149"
-                                    decoding="async"
-                                    srcSet="/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] })?.cards?.[0];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Vers le Ladakh, par la route"
+                                            loading="lazy"
+                                            width="2048"
+                                            height="1149"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] }).cards[0].eyebrow}
@@ -820,16 +935,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                                 </div>
                             </a>
                             <a className="page-card" href={getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] }).cards[1].link}>
-                                <img
-                                    src={getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] }).cards[1].image}
-                                    alt="Le Ladakh, l’essentiel"
-                                    loading="lazy"
-                                    width="2048"
-                                    height="1149"
-                                    decoding="async"
-                                    srcSet="/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] })?.cards?.[1];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Le Ladakh, l’essentiel"
+                                            loading="lazy"
+                                            width="2048"
+                                            height="1149"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/ladakh-opt-480.webp 479w, /ladakh-opt-960.webp 960w, /ladakh-opt-1600.webp 1600w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('himalaya-ladakh', { cards: [ { link: "/ladakh-route", image: "/ladakh-opt-960.webp", eyebrow: "Route de montagne", title: "Vers le Ladakh, par la route", desc: "Amritsar, Manali et Jispa jusqu’à Leh.", linkText: "Découvrir ce voyage" }, { link: "/ladakh-essentiel", image: "/ladakh-opt-960.webp", eyebrow: "Vallées & monastères", title: "Le Ladakh, l’essentiel", desc: "Leh, Nubra et Pangong, selon les conditions.", linkText: "Découvrir ce voyage" } ] }).cards[1].eyebrow}
@@ -850,16 +974,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                 </section>
                 <section id="gange-spiritualite" className="destination-chapter">
                     <div className="editorial-row reverse">
-                        <img
-                            src="/varanasi-opt-960.webp"
-                            alt="Rishikesh · Varanasi · Bengale"
-                            loading="lazy"
-                            width="1936"
-                            height="1288"
-                            decoding="async"
-                            srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w"
-                            sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                        />
+                        {(() => {
+                            const chapter = getChapterData('gange-spiritualite', { image: "/varanasi-opt-960.webp" });
+                            const isCustomImg = chapter.image && !chapter.image.includes('varanasi-opt');
+                            const imgStyle = getStyleObj(chapter?.styles?.image);
+                            return (
+                                <img style={imgStyle}
+                                    src={chapter.image}
+                                    alt="Rishikesh · Varanasi · Bengale"
+                                    loading="lazy"
+                                    width="1936"
+                                    height="1288"
+                                    decoding="async"
+                                    {...(!isCustomImg && {
+                                        srcSet: "/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w",
+                                        sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                    })}
+                                />
+                            );
+                        })()}
                         <div>
                             <p className="eyebrow">
                                 {getChapterData('gange-spiritualite', { eyebrow: "Rishikesh · Varanasi · Bengale" }).eyebrow}
@@ -884,16 +1017,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                         </h2>
                         <div className="page-cards">
                             <a className="page-card" href={getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] }).cards[0].link}>
-                                <img
-                                    src={getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] }).cards[0].image}
-                                    alt="Aux sources du Gange"
-                                    loading="lazy"
-                                    width="1936"
-                                    height="1288"
-                                    decoding="async"
-                                    srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] })?.cards?.[0];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Aux sources du Gange"
+                                            loading="lazy"
+                                            width="1936"
+                                            height="1288"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] }).cards[0].eyebrow}
@@ -910,16 +1052,25 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                                 </div>
                             </a>
                             <a className="page-card" href={getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] }).cards[1].link}>
-                                <img
-                                    src={getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] }).cards[1].image}
-                                    alt="Du Gange au Bengale"
-                                    loading="lazy"
-                                    width="1936"
-                                    height="1288"
-                                    decoding="async"
-                                    srcSet="/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w"
-                                    sizes="(max-width: 700px) calc(100vw - 44px), 50vw"
-                                />
+                                {(() => {
+                                    const cardObj = getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] })?.cards?.[1];
+                                    const imgSrc = cardObj?.image;
+                                    const isCustom = imgSrc && imgSrc.startsWith('/uploads/');
+                                    return (
+                                        <img
+                                            src={imgSrc}
+                                            alt="Du Gange au Bengale"
+                                            loading="lazy"
+                                            width="1936"
+                                            height="1288"
+                                            decoding="async"
+                                            {...(!isCustom && {
+                                                srcSet: "/varanasi-opt-480.webp 479w, /varanasi-opt-960.webp 960w, /varanasi-opt-1600.webp 1599w",
+                                                sizes: "(max-width: 700px) calc(100vw - 44px), 50vw"
+                                            })}
+                                        />
+                                    );
+                                })()}
                                 <div>
                                     <p className="eyebrow">
                                         {getChapterData('gange-spiritualite', { cards: [ { link: "/sources-gange", image: "/varanasi-opt-960.webp", eyebrow: "Culture & spiritualité", title: "Aux sources du Gange", desc: "Rishikesh, Haridwar et Varanasi.", linkText: "Découvrir ce voyage" }, { link: "/gange-bengale", image: "/varanasi-opt-960.webp", eyebrow: "Voyage culturel", title: "Du Gange au Bengale", desc: "Varanasi, Patna et Kolkata.", linkText: "Découvrir ce voyage" } ] }).cards[1].eyebrow}
@@ -987,7 +1138,146 @@ export default function Page({ heroData, bannerData, navData, navThemeData, mapD
                         ))}
                     </div>
                 </section>
-            </main>
+                        </main>
+            <footer className={"refined-footer"}>
+                <div className={"footer-columns"}>
+                    <div className={"footer-story"}>
+                        <span className={"footer-rule"}></span>
+                        <h2>{"Votre passage vers l’Inde"}</h2>
+                        <p>
+                            {"Voyages sur mesure en Inde,"}
+                            <br />
+                            {"imaginés par une équipe locale"}
+                            <br />
+                            {"francophone."}
+                        </p>
+                        <a className={"footer-brand"} href={"/"}>
+                            <img src={"/indeora-logo-lossless.webp"} alt={"Indeora Voyages · Voyage autrement"} width={"6276"} height={"2779"} decoding={"async"} />
+                        </a>
+                        <nav className={"footer-social"} aria-label={"Réseaux sociaux"}>
+                            <a href={"https://www.facebook.com/media/set/?vanity=indeoravoyages&set=a.2006487319457629"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Indeora Voyages sur Facebook"}>
+                                <img src={"/brand-facebook.svg"} alt={"Facebook"} width={"24"} height={"24"} loading={"lazy"} />
+                            </a>
+                            <a href={"https://www.instagram.com/indeoravoyages/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Indeora Voyages sur Instagram"}>
+                                <img src={"/brand-instagram.svg"} alt={"Instagram"} width={"24"} height={"24"} loading={"lazy"} />
+                            </a>
+                        </nav>
+                    </div>
+                    <nav aria-label={"Voyages et destinations"}>
+                        <h3>{"Explorer"}</h3>
+                        <a href={"/destinations"}>{"Nos destinations"}</a>
+                        <a href={"/voyages"}>{"La collection"}</a>
+                        <a href={"/inspirations"}>{"Inspirations & festivals"}</a>
+                        <a href={"/voyage-sur-mesure"}>{"Voyage sur mesure"}</a>
+                        <a href={"/yoga-ayurveda"}>{"Yoga & Ayurveda"}</a>
+                        <a href={"/esprit-indeora"}>{"L’esprit Indeora"}</a>
+                    </nav>
+                    <nav aria-label={"Agence et préparation"}>
+                        <h3>{"Préparer votre voyage"}</h3>
+                        <a href={"/a-propos"}>{"Qui sommes-nous ?"}</a>
+                        <a href={"/experiences"}>{"Notre façon de voyager"}</a>
+                        <a href={"/conseils-pratiques"}>{"Conseils pratiques"}</a>
+                        <a href={"/conditions-de-voyage"}>{"Conditions de voyage"}</a>
+                        <a href={"/faq"}>{"Questions fréquentes"}</a>
+                        <a href={"/plan-du-site"}>{"Toutes les pages"}</a>
+                    </nav>
+                    <div className={"footer-contact"}>
+                        <h3>{"Parlons de votre projet"}</h3>
+                        <p>
+                            {"France & Inde"}
+                            <br />
+                            {"Des échanges en français,"}
+                            <br />
+                            {"une équipe sur le terrain."}
+                        </p>
+                        <a className={"text-link"} href={"mailto:bonjour@indeoravoyages.com"}>
+                            {"ÉCRIRE À NOTRE ÉQUIPE"}
+                        </a>
+                        <a className={"footer-email"} href={"mailto:bonjour@indeoravoyages.com"}>
+                            {"bonjour@indeoravoyages.com"}
+                        </a>
+                        <div className={"footer-phones"}>
+                            <a href={"https://wa.me/919351421959"}>
+                                {"Vishnu · Inde"}
+                                <br />
+                                <strong>{"+91 93514 21959"}</strong>
+                            </a>
+                            <a href={"https://wa.me/33754376640"}>
+                                {"Xavier · France"}
+                                <br />
+                                <strong>{"+33 7 54 37 66 40"}</strong>
+                            </a>
+                            <a href={"mailto:xavier@indeoravoyages.com"}>
+                                {"xavier@indeoravoyages.com"}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div className={"recognition-row"}>
+                    <div className={"recognition-logos"}>
+                        <img src={"/logo-tids.png"} alt={"IATA TIDS"} loading={"lazy"} width={"180"} height={"180"} decoding={"async"} />
+                        <img src={"/logo-msme.png"} alt={"MSME"} loading={"lazy"} width={"180"} height={"180"} decoding={"async"} />
+                        <img src={"/logo-startup.png"} alt={"Startup India"} loading={"lazy"} width={"180"} height={"180"} decoding={"async"} />
+                    </div>
+                    <a className={"recognition-back-top"} href={"#page-top"}>
+                        {"Retour en haut"}
+                    </a>
+                </div>
+                <div className={"footer-bottom"}>
+                    <div className={"footer-meta"}>
+                        <p>{"© 2026 Indeora Voyages Private Limited · Tous droits réservés"}</p>
+                        <a href={"https://www.indeoravoyages.com"} target={"_blank"} rel={"noopener"}>
+                            {"indeoravoyages.com"}
+                        </a>
+                        <span>{"FR · Français"}</span>
+                    </div>
+                    <nav className={"footer-legal-nav"} aria-label={"Informations et liens légaux"}>
+                        <a href={"/plan-du-site"}>{"Plan du site"}</a>
+                        <a href={"/conditions-de-voyage"}>{"Conditions de vente"}</a>
+                        <a href={"/cookies"}>{"Cookies"}</a>
+                        <a href={"/mentions-legales-cgu"}>{"Mentions légales & CGU"}</a>
+                        <button type={"button"} className={"cookie-settings-link"}>
+                            {"Préférences cookies"}
+                        </button>
+                    </nav>
+                </div>
+                <details className={"credits"}>
+                    <summary>{"Crédits photographiques"}</summary>
+                    <p>{"Portraits, visuels yoga et carte : repris du site Indeora Voyages fourni comme référence. Visuels illustratifs pour les séjours de bien-être."}</p>
+                    <p>
+                        {"Photographies additionnelles recadrées : Ladakh, "}
+                        <a href={"https://commons.wikimedia.org/wiki/File:Thiksey_Monastery,_Ladakh,_India_(2011).jpg"}>{"Siddharthguj"}</a>
+                        {", "}
+                        <a href={"https://creativecommons.org/licenses/by/3.0/"}>{"CC BY 3.0"}</a>
+                        {" ; Varanasi, "}
+                        <a href={"https://commons.wikimedia.org/wiki/File:Varanasi_ghats_from_opposite_bank_of_Ganges.jpg"}>{"neverbutterfly"}</a>
+                        {", "}
+                        <a href={"https://creativecommons.org/licenses/by/2.0/"}>{"CC BY 2.0"}</a>
+                        {" ; Holi, "}
+                        <a href={"https://commons.wikimedia.org/wiki/File:Holi_festival%E2%80%94colors,_joy,_and_the_spirit_of_togetherness.jpg"}>{"Imghosh anjan"}</a>
+                        {", "}
+                        <a href={"https://creativecommons.org/licenses/by-sa/4.0/"}>{"CC BY-SA 4.0"}</a>
+                        {"."}
+                    </p>
+                    <p>
+                        {"Visuels de référence extraits de la capture et de l’enregistrement fournis. Taj Mahal : "}
+                        <a href={"https://commons.wikimedia.org/wiki/File:Taj_Mahal_from_Mehtab_Bagh_3.jpg"}>{"Rangan Datta Wiki"}</a>
+                        {", "}
+                        <a href={"https://creativecommons.org/licenses/by-sa/4.0/"}>{"CC BY-SA 4.0"}</a>
+                        {". Jaipur : "}
+                        <a href={"https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg"}>{"Chainwit."}</a>
+                        {", CC BY-SA 4.0. Kerala : "}
+                        <a href={"https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_River,_India.jpg"}>{"Vyacheslav Argenberg"}</a>
+                        {", "}
+                        <a href={"https://creativecommons.org/licenses/by/4.0/"}>{"CC BY 4.0"}</a>
+                        {". Cadrages adaptés."}
+                    </p>
+                </details>
+            </footer>
+            <a className={"floating-contact"} href={"/creer-mon-voyage"}>
+                <span>{"Votre voyage commence ici"}</span>
+                <strong>{"PARLONS-EN"}</strong>
+            </a>
 
         </>
     );

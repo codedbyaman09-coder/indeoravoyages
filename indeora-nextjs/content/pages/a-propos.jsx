@@ -81,6 +81,34 @@ export default function Page({
 
   const cards = cardsData && cardsData.length > 0 ? cardsData : defaultCards;
 
+  const defaultVieLocale = {
+    team_eyebrow: "NOTRE ÉQUIPE · INDEORA VOYAGES",
+    team_title: "Une agence\nfranco-indienne.\nUne Inde à vivre.",
+    culture_title: "Deux cultures.\nUne même attention.",
+    culture_p1: "Nous vivons en Inde. Nous échangeons en français. Nous imaginons votre voyage avec vous.",
+    culture_p2: "Indeora Voyages est une agence locale basée au Rajasthan, dédiée aux voyageurs francophones. Notre travail consiste à faire le lien entre vos envies et les réalités du terrain : choisir les régions, accorder les étapes à votre rythme et préparer les détails qui vous permettent de profiter du voyage.",
+    culture_p3: "Découvrir l’Inde peut susciter autant d’enthousiasme que de questions. Comment se déplacer ? Quelles distances prévoir ? Avec qui visiter ? Où prendre le temps de s’arrêter ?",
+    culture_p4: "Nous vous accompagnons dans ces choix, en français, avec une connaissance vécue du pays. Notre regard franco-indien nous aide à expliquer les différences, à anticiper les besoins et à construire un dialogue simple, dès les premiers échanges.",
+    histoire_eyebrow: "NOTRE HISTOIRE",
+    histoire_title: "Depuis 2012,\nune histoire de rencontres.",
+    histoire_p1: "L’histoire d’Indeora est liée au parcours de Vishnu, qui travaille dans le tourisme depuis 2012. Des années de guidage, de voyages et de rencontres ont nourri une conviction : un itinéraire réussi ne se mesure pas seulement au nombre de lieux visités.",
+    histoire_p2: "Il se reconnaît aussi à une conversation, à une découverte inattendue et au sentiment d’avoir trouvé sa place, le temps d’un voyage.",
+    histoire_image: "/ladakh-opt-1600.webp",
+    histoire_image_alt: "Photographie au Ladakh",
+    travail_image: "/state-editorial-rajasthan-960.webp",
+    travail_image_alt: "Fort de Mehrangarh à Jodhpur",
+    travail_eyebrow: "NOTRE FAÇON DE TRAVAILLER",
+    travail_title: "Le sur-mesure\ncommence par l’écoute.",
+    travail_intro: "Avant de proposer des étapes, nous cherchons à comprendre votre façon de voyager.",
+    travail_p1: "Un premier séjour, un voyage en famille, une envie de nature ou de culture : chaque projet demande des choix différents. Nous ajustons les trajets, les hébergements, les visites et les moments libres autour de ce qui compte pour vous.",
+    travail_p2: "Nous vous expliquons aussi les contraintes. Vous pouvez ainsi choisir votre parcours avec des repères clairs.",
+    travail_link_text: "Imaginer votre voyage",
+    travail_link_url: "/creer-mon-voyage"
+  };
+
+  const vl = { ...defaultVieLocale, ...(vieLocaleData || {}) };
+
+
   return (
     <>
       <link rel="stylesheet" href={"/style.css"} />
@@ -195,7 +223,7 @@ export default function Page({
                   color: '#c6a25c',
                 }}
               >
-                NOTRE ÉQUIPE · INDEORA VOYAGES
+                {vl.team_eyebrow || 'NOTRE ÉQUIPE · INDEORA VOYAGES'}
               </p>
               <h1
                 style={{
@@ -206,13 +234,10 @@ export default function Page({
                   lineHeight: 1.15,
                   letterSpacing: '-0.8px',
                   color: '#fffdf8',
+                  whiteSpace: 'pre-line',
                 }}
               >
-                Une agence
-                <br />
-                franco-indienne.
-                <br />
-                Une Inde à vivre.
+                {vl.team_title || 'Une agence\nfranco-indienne.\nUne Inde à vivre.'}
               </h1>
             </div>
 
@@ -227,11 +252,10 @@ export default function Page({
                   lineHeight: 1.15,
                   letterSpacing: '-0.5px',
                   color: '#171918',
+                  whiteSpace: 'pre-line',
                 }}
               >
-                Deux cultures.
-                <br />
-                Une même attention.
+                {vl.culture_title || 'Deux cultures.\nUne même attention.'}
               </h2>
               <div
                 style={{
@@ -241,28 +265,10 @@ export default function Page({
                   color: '#252928',
                 }}
               >
-                <p style={{ margin: '0 0 10px' }}>
-                  Nous vivons en Inde. Nous échangeons en français. Nous imaginons
-                  votre voyage avec vous.
-                </p>
-                <p style={{ margin: '0 0 10px' }}>
-                  Indeora Voyages est une agence locale basée au Rajasthan, dédiée
-                  aux voyageurs francophones. Notre travail consiste à faire le
-                  lien entre vos envies et les réalités du terrain : choisir les
-                  régions, accorder les étapes à votre rythme et préparer les
-                  détails qui vous permettent de profiter du voyage.
-                </p>
-                <p style={{ margin: '0 0 10px' }}>
-                  Découvrir l’Inde peut susciter autant d’enthousiasme que de
-                  questions. Comment se déplacer ? Quelles distances prévoir ?
-                  Avec qui visiter ? Où prendre le temps de s’arrêter ?
-                </p>
-                <p style={{ margin: 0 }}>
-                  Nous vous accompagnons dans ces choix, en français, avec une
-                  connaissance vécue du pays. Notre regard franco-indien nous aide
-                  à expliquer les différences, à anticiper les besoins et à
-                  construire un dialogue simple, dès les premiers échanges.
-                </p>
+                {vl.culture_p1 && <p style={{ margin: '0 0 10px' }}>{vl.culture_p1}</p>}
+                {vl.culture_p2 && <p style={{ margin: '0 0 10px' }}>{vl.culture_p2}</p>}
+                {vl.culture_p3 && <p style={{ margin: '0 0 10px' }}>{vl.culture_p3}</p>}
+                {vl.culture_p4 && <p style={{ margin: 0 }}>{vl.culture_p4}</p>}
               </div>
             </div>
           </div>
@@ -282,7 +288,7 @@ export default function Page({
                   color: '#c3ad84',
                 }}
               >
-                NOTRE HISTOIRE
+                {vl.histoire_eyebrow || 'NOTRE HISTOIRE'}
               </p>
               <h2
                 style={{
@@ -293,11 +299,10 @@ export default function Page({
                   lineHeight: 1.18,
                   letterSpacing: '-0.5px',
                   color: '#191b1a',
+                  whiteSpace: 'pre-line',
                 }}
               >
-                Depuis 2012,
-                <br />
-                une histoire de rencontres.
+                {vl.histoire_title || 'Depuis 2012,\nune histoire de rencontres.'}
               </h2>
               <div
                 style={{
@@ -308,25 +313,16 @@ export default function Page({
                   color: '#303534',
                 }}
               >
-                <p style={{ margin: '0 0 12px' }}>
-                  L’histoire d’Indeora est liée au parcours de Vishnu, qui travaille
-                  dans le tourisme depuis 2012. Des années de guidage, de voyages et
-                  de rencontres ont nourri une conviction : un itinéraire réussi ne
-                  se mesure pas seulement au nombre de lieux visités.
-                </p>
-                <p style={{ margin: 0 }}>
-                  Il se reconnaît aussi à une conversation, à une découverte
-                  inattendue et au sentiment d’avoir trouvé sa place, le temps
-                  d’un voyage.
-                </p>
+                {vl.histoire_p1 && <p style={{ margin: '0 0 12px' }}>{vl.histoire_p1}</p>}
+                {vl.histoire_p2 && <p style={{ margin: 0 }}>{vl.histoire_p2}</p>}
               </div>
             </div>
 
             {/* RIGHT IMAGE */}
             <div style={{ background: '#ffffff', padding: '24px 8vw 36px 0', display: 'flex', alignItems: 'center' }}>
               <img
-                src="/ladakh-opt-1600.webp"
-                alt="Photographie au Ladakh"
+                src={vl.histoire_image || '/ladakh-opt-1600.webp'}
+                alt={vl.histoire_image_alt || 'Photographie au Ladakh'}
                 width={1600}
                 height={900}
                 style={{
@@ -341,10 +337,7 @@ export default function Page({
           </div>
         </section>
 
-        {/* =====================================================
-            SECTION: NOTRE FAÇON DE TRAVAILLER
-            Matches screenshot 100%
-        ====================================================== */}
+        {/* SECTION: NOTRE FAÇON DE TRAVAILLER */}
         <section
           style={{
             width: '100%',
@@ -365,8 +358,8 @@ export default function Page({
             {/* LEFT PHOTO (MEHRANGARH FORT) */}
             <div style={{ padding: '0 0 0 10vw' }}>
               <img
-                src="/state-editorial-rajasthan-960.webp"
-                alt="Fort de Mehrangarh à Jodhpur"
+                src={vl.travail_image || '/state-editorial-rajasthan-960.webp'}
+                alt={vl.travail_image_alt || 'Fort de Mehrangarh à Jodhpur'}
                 width={960}
                 height={638}
                 style={{
@@ -399,7 +392,7 @@ export default function Page({
                   color: '#c3ad84',
                 }}
               >
-                NOTRE FAÇON DE TRAVAILLER
+                {vl.travail_eyebrow || 'NOTRE FAÇON DE TRAVAILLER'}
               </p>
 
               <h2
@@ -411,53 +404,58 @@ export default function Page({
                   lineHeight: 1.15,
                   letterSpacing: '-0.6px',
                   color: '#1a1c1b',
+                  whiteSpace: 'pre-line',
                 }}
               >
-                Le sur-mesure
-                <br />
-                commence par l’écoute.
+                {vl.travail_title || 'Le sur-mesure\ncommence par l’écoute.'}
               </h2>
 
-              <p
-                style={{
-                  margin: '0 0 16px',
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '11px',
-                  lineHeight: 1.75,
-                  color: '#262b2a',
-                  fontWeight: 500,
-                }}
-              >
-                Avant de proposer des étapes, nous cherchons à comprendre votre façon de voyager.
-              </p>
+              {vl.travail_intro && (
+                <p
+                  style={{
+                    margin: '0 0 16px',
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontSize: '11px',
+                    lineHeight: 1.75,
+                    color: '#262b2a',
+                    fontWeight: 500,
+                  }}
+                >
+                  {vl.travail_intro}
+                </p>
+              )}
 
-              <p
-                style={{
-                  margin: '0 0 16px',
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '11px',
-                  lineHeight: 1.75,
-                  color: '#262b2a',
-                }}
-              >
-                Un premier séjour, un voyage en famille, une envie de nature ou de culture : chaque projet demande des choix différents. Nous ajustons les trajets, les hébergements, les visites et les moments libres autour de ce qui compte pour vous.
-              </p>
+              {vl.travail_p1 && (
+                <p
+                  style={{
+                    margin: '0 0 16px',
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontSize: '11px',
+                    lineHeight: 1.75,
+                    color: '#262b2a',
+                  }}
+                >
+                  {vl.travail_p1}
+                </p>
+              )}
 
-              <p
-                style={{
-                  margin: '0 0 24px',
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '11px',
-                  lineHeight: 1.75,
-                  color: '#262b2a',
-                }}
-              >
-                Nous vous expliquons aussi les contraintes. Vous pouvez ainsi choisir votre parcours avec des repères clairs.
-              </p>
+              {vl.travail_p2 && (
+                <p
+                  style={{
+                    margin: '0 0 24px',
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontSize: '11px',
+                    lineHeight: 1.75,
+                    color: '#262b2a',
+                  }}
+                >
+                  {vl.travail_p2}
+                </p>
+              )}
 
               <div>
                 <a
-                  href="/creer-mon-voyage"
+                  href={vl.travail_link_url || '/creer-mon-voyage'}
                   style={{
                     fontFamily: "'DM Sans', sans-serif",
                     fontSize: '11px',
@@ -466,15 +464,13 @@ export default function Page({
                     textUnderlineOffset: '4px',
                   }}
                 >
-                  Imaginer votre voyage
+                  {vl.travail_link_text || 'Imaginer votre voyage'}
                 </a>
               </div>
             </div>
           </div>
         </section>
-   
-  
- 
+
         {/* About page: sections shown in the supplied video. */}
         <div className="about-video-reference">
           <TeamSequence data={vieLocaleData} theme={vieLocaleTheme} getStyleObj={getStyleObj} />

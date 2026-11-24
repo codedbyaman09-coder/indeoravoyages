@@ -391,11 +391,19 @@ export default function PageContent({
     ? why.cards
     : DEFAULT_WHY.cards;
 
-  const allTrips = (regionsData?.trips && Array.isArray(regionsData.trips) && regionsData.trips.length > 0)
+  const carouselTrips = (showcaseData?.trips && Array.isArray(showcaseData.trips) && showcaseData.trips.length > 0)
+    ? showcaseData.trips
+    : (regionsData?.trips && Array.isArray(regionsData.trips) && regionsData.trips.length > 0)
+      ? regionsData.trips
+      : trips;
+
+  const regionalTrips = (regionsData?.trips && Array.isArray(regionsData.trips) && regionsData.trips.length > 0)
     ? regionsData.trips
     : (showcaseData?.trips && Array.isArray(showcaseData.trips) && showcaseData.trips.length > 0)
       ? showcaseData.trips
       : trips;
+
+  const allTrips = carouselTrips;
 
   const [category, setCategory] = useState("all");
 
@@ -513,7 +521,7 @@ export default function PageContent({
             height="3024"
             decoding="async"
             fetchPriority="high"
-            {...(hero.srcSet ? { srcSet: hero.srcSet } : {})}
+            srcSet={`${hero.image || '/jaipur-opt-1600.webp'} 1600w`}
             sizes="100vw"
             style={heroThemeData?.image ? {
               ...(heroThemeData.image.objectFit ? { objectFit: heroThemeData.image.objectFit } : {}),
@@ -878,7 +886,7 @@ export default function PageContent({
                   } : undefined}
                 >
 
-                  <img src={trip.image} srcSet={trip.srcSet} sizes="(max-width: 700px) 78vw, 292px" alt={trip.title} width={trip.width} height={trip.height} loading="lazy" decoding="async" />
+                  <img src={trip.image} srcSet={`${trip.image} 960w`} sizes="(max-width: 700px) 78vw, 292px" alt={trip.title} width={trip.width || "4032"} height={trip.height || "3024"} loading="lazy" decoding="async" />
 
                   <span className="iv-trip-hover" aria-hidden="true">↗</span>
 
@@ -950,7 +958,7 @@ export default function PageContent({
 
         {(() => {
           const northTheme = regionsThemeData?.north || {};
-          const northTrips = allTrips.filter((trip) => trip.category === "north");
+          const northTrips = regionalTrips.filter((trip) => trip.category === "north");
 
           return (
             <section
@@ -1050,7 +1058,7 @@ export default function PageContent({
                     >
                       <img
                         src={trip.image}
-                        srcSet={trip.srcSet}
+                        srcSet={`${trip.image} 960w`}
                         sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 27vw"
                         alt={trip.title}
                         width={trip.width || '4032'}
@@ -1195,7 +1203,7 @@ export default function PageContent({
 
         {(() => {
           const southTheme = regionsThemeData?.south || {};
-          const southTrips = allTrips.filter((trip) => trip.category === "south");
+          const southTrips = regionalTrips.filter((trip) => trip.category === "south");
 
           return (
             <section
@@ -1295,7 +1303,7 @@ export default function PageContent({
                     >
                       <img
                         src={trip.image}
-                        srcSet={trip.srcSet}
+                        srcSet={`${trip.image} 960w`}
                         sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 27vw"
                         alt={trip.title}
                         width={trip.width}
@@ -1440,7 +1448,7 @@ export default function PageContent({
 
         {(() => {
           const mountainTheme = regionsThemeData?.mountain || {};
-          const mountainTrips = allTrips.filter((trip) => trip.category === "mountain");
+          const mountainTrips = regionalTrips.filter((trip) => trip.category === "mountain");
 
           return (
             <section
@@ -1540,7 +1548,7 @@ export default function PageContent({
                     >
                       <img
                         src={trip.image}
-                        srcSet={trip.srcSet}
+                        srcSet={`${trip.image} 960w`}
                         sizes="(max-width: 700px) 100vw, 45vw"
                         alt={trip.title}
                         width={trip.width}
@@ -1685,7 +1693,7 @@ export default function PageContent({
 
         {(() => {
           const cultureTheme = regionsThemeData?.culture || {};
-          const cultureTrips = allTrips.filter((trip) => trip.category === "culture");
+          const cultureTrips = regionalTrips.filter((trip) => trip.category === "culture");
 
           return (
             <section
@@ -1785,7 +1793,7 @@ export default function PageContent({
                     >
                       <img
                         src={trip.image}
-                        srcSet={trip.srcSet}
+                        srcSet={`${trip.image} 960w`}
                         sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 27vw"
                         alt={trip.title}
                         width={trip.width}

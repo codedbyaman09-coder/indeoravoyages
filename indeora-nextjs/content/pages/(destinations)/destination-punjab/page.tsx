@@ -232,13 +232,13 @@ const generateNavigationCss = (themeData: any) => {
 const generateStoryCss = (themeData: any) => {
   if (!themeData) return "";
   const mapping: Record<string, string> = {
-    "Section": ".state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
-    "Eyebrow": ".state-guide-story-heading .eyebrow",
-    "Title": ".state-guide-story-heading h2",
-    "Paragraph 1": ".state-guide-story-copy > p:nth-child(1)",
-    "Paragraph 2": ".state-guide-story-copy > p:nth-child(2)",
-    "Image": ".state-guide-story-photo img",
-    "Image Caption": ".state-guide-story-photo figcaption"
+    "Section": "body.state-guide-page #histoire.state-guide-history, body .state-guide-history, .state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
+    "Eyebrow": "body .state-guide-story-heading .eyebrow, .state-guide-story-heading .eyebrow",
+    "Title": "body .state-guide-story-heading h2, .state-guide-story-heading h2",
+    "Paragraph 1": "body .state-guide-story-copy > p:nth-child(1), .state-guide-story-copy > p:nth-child(1)",
+    "Paragraph 2": "body .state-guide-story-copy > p:nth-child(2), .state-guide-story-copy > p:nth-child(2)",
+    "Image": "body .state-guide-story-photo img, .state-guide-story-photo img",
+    "Image Caption": "body .state-guide-story-photo figcaption, .state-guide-story-photo figcaption"
   };
   
   let css = "";
@@ -1301,16 +1301,31 @@ export default function Page({ heroData, heroTheme, stateTheme, navigationTheme,
               </p>
             </div>
             <figure className="state-guide-story-photo">
-              <img
-                src={guideData?.storyImage || "/state-editorial-punjab-960.webp"}
-                width="1600"
-                height="1071"
-                alt={guideData?.storyImageCaption || "Qila Mubarak, à Patiala"}
-                loading="lazy"
-                decoding="async"
-                srcSet={`${guideData?.storyImage || "/state-editorial-punjab-960.webp"} 960w`}
-                sizes="(max-width: 800px) 86vw, 43vw"
-              />
+              {(() => {
+                const imgCustomStyle: any = {};
+                if (guideData?.storyImageWidth) imgCustomStyle.width = guideData.storyImageWidth;
+                if (guideData?.storyImageHeight) {
+                  imgCustomStyle.height = guideData.storyImageHeight;
+                  imgCustomStyle.aspectRatio = 'auto';
+                }
+                const storyImg = guideData?.storyImage || "/state-editorial-punjab-960.webp";
+                const isCustom = storyImg && !storyImg.includes("state-editorial-punjab");
+                return (
+                  <img
+                    src={storyImg}
+                    width="1600"
+                    height="1071"
+                    alt={guideData?.storyImageCaption || "Qila Mubarak, à Patiala"}
+                    loading="lazy"
+                    decoding="async"
+                    style={Object.keys(imgCustomStyle).length > 0 ? imgCustomStyle : undefined}
+                    {...(!isCustom && {
+                      srcSet: `${storyImg} 960w`,
+                      sizes: "(max-width: 800px) 86vw, 43vw"
+                    })}
+                  />
+                );
+              })()}
               <figcaption>
                 {guideData?.storyImageCaption || "Qila Mubarak, à Patiala"}
               </figcaption>

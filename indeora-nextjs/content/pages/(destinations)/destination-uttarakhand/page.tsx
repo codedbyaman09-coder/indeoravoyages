@@ -1399,16 +1399,31 @@ export default function Page({ heroData, heroTheme, stateTheme, navigationTheme,
               </p>
             </div>
             <figure className="state-guide-story-photo">
-              <img
-                src={guideData?.storyImage || "/state-editorial-uttarakhand-960.webp"}
-                width="1600"
-                height="679"
-                alt={guideData?.storyImageCaption || "Har ki Pauri, à Haridwar"}
-                loading="lazy"
-                decoding="async"
-                srcSet={`${guideData?.storyImage || "/state-editorial-uttarakhand-960.webp"} 960w`}
-                sizes="(max-width: 800px) 86vw, 43vw"
-              />
+              {(() => {
+                const imgCustomStyle: any = {};
+                if (guideData?.storyImageWidth) imgCustomStyle.width = `${guideData.storyImageWidth} !important`;
+                if (guideData?.storyImageHeight) {
+                  imgCustomStyle.height = `${guideData.storyImageHeight} !important`;
+                  imgCustomStyle.aspectRatio = 'auto !important';
+                }
+                const storyImg = guideData?.storyImage || "/state-editorial-uttarakhand-960.webp";
+                const isCustomStory = storyImg && !storyImg.includes("state-editorial-uttarakhand");
+                return (
+                  <img
+                    src={storyImg}
+                    width="1600"
+                    height="679"
+                    alt={guideData?.storyImageCaption || "Har ki Pauri, à Haridwar"}
+                    loading="lazy"
+                    decoding="async"
+                    style={Object.keys(imgCustomStyle).length > 0 ? imgCustomStyle : undefined}
+                    {...(!isCustomStory && {
+                      srcSet: `${storyImg} 960w`,
+                      sizes: "(max-width: 800px) 86vw, 43vw"
+                    })}
+                  />
+                );
+              })()}
               <figcaption>
                 {guideData?.storyImageCaption || "Har ki Pauri, à Haridwar"}
               </figcaption>

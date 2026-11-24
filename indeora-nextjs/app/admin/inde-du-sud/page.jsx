@@ -154,14 +154,14 @@ const DEFAULT_TRIPS_HEADER_THEME = {
 };
 
 const DEFAULT_SAVEURS = {
-  title: "Ce que l’on peut goûter.",
+  title: "Goûter le Sud, sans le réduire au dosa.",
   image: "/meal-inde-du-sud-1200.webp",
-  imageAlt: "Dal baati churma du Rajasthan, servi avec chaach et sauce à l’ail.",
-  caption: "Dal baati churma du Rajasthan, servi avec chaach et sauce à l’ail.",
-  creditText: "Photo : Rishabhbenganijain · CC BY-SA 4.0 · format WebP",
-  creditLink: "https://commons.wikimedia.org/wiki/File:Dal-Batti-Churma.jpg",
-  desc1: "La cuisine reflète notamment la disponibilité limitée de l’eau dans l’ouest et les traditions des différentes communautés. Le dal baati churma associe lentilles, pains cuits et préparation sucrée. Les gatte sont faits de farine de pois chiche ; le ker sangri utilise des produits du désert. Les pains de millet, les kachoris et les préparations à base de lait offrent d’autres découvertes.",
-  desc2: "Le laal maas est un plat de viande relevé, mais toute la cuisine du Rajasthan n’est pas très pimentée. Les tables végétariennes sont nombreuses. À Bikaner, les bhujias font partie des spécialités locales ; le ghevar accompagne certaines fêtes. Nous pouvons prévoir une découverte culinaire ou un repas chez l’habitant lorsqu’un accueil est organisé. Indiquez vos allergies et demandez une préparation adaptée à votre tolérance au piment."
+  imageAlt: "Sadya végétarien du Kerala, servi sur une feuille de bananier.",
+  caption: "Sadya végétarien du Kerala, servi sur une feuille de bananier.",
+  creditText: "Photo : Joelgeorge181 · CC BY-SA 4.0 · format WebP",
+  creditLink: "https://commons.wikimedia.org/wiki/File:Kerala_sadhya.jpg",
+  desc1: "Les idlis, dosas, sambars et chutneys constituent de bons premiers repères, mais les recettes changent d’un État à l’autre. Au Tamil Nadu, découvrez un repas de riz et de légumes, le café filtre et les épices du Chettinad. Au Kerala, noix de coco, poissons et épices occupent une place importante ; les appams, le puttu ou une sadya végétarienne montrent d’autres textures et manières de servir.",
+  desc2: "Au Karnataka, les cuisines de Mysuru, de la côte et de Coorg diffèrent. Le bisi bele bath, les dosas et le Mysore pak peuvent ouvrir la découverte. Un marché ou un atelier de cuisine aide à comprendre les ingrédients. Un repas sur feuille de bananier est une expérience à expliquer, pas une obligation de manger à la main. Les choix végétariens sont nombreux ; les allergies se signalent à l’avance."
 };
 
 const DEFAULT_SAVEURS_THEME = {
@@ -178,15 +178,15 @@ const DEFAULT_SAVEURS_THEME = {
 };
 
 const DEFAULT_VIE_LOCALE = {
-  title: "Rencontrer le Rajasthan vivant.",
+  title: "Observer, apprendre et rencontrer..",
   image1: "/artisan-reference-opt-946.webp",
   image1Alt: "L’impression au tampon : comprendre un savoir-faire par le geste.",
   caption1: "L’impression au tampon : comprendre un savoir-faire par le geste.",
   image2: "/holi-opt-1600.webp",
   image2Alt: "Holi : un moment de fête, de couleurs et de rencontres.",
   caption2: "Holi : un moment de fête, de couleurs et de rencontres.",
-  desc1: "Une démonstration d’impression au tampon, un atelier de poterie ou une conversation autour du thé permettent de relier un objet à celles et ceux qui le fabriquent. Les traditions musicales des Manganiyars et des Langas, les textiles et la peinture miniature sont des portes d’entrée vers la culture régionale. Les fêtes changent l’ambiance des villes, mais leurs dates et leur accès se vérifient pour chaque voyage.",
-  desc2: "Les villages ne sont pas des décors. Une rencontre se prépare avec l’accord des personnes qui accueillent, dans un format qui respecte leur travail et leur intimité. Demandez avant de photographier, acceptez de ne pas entrer dans certains lieux et prenez le temps d’écouter. Un accompagnement local aide à comprendre les différences entre communautés sans les réduire à des clichés."
+  desc1: "Le bharatanatyam et la musique carnatique appartiennent à de riches traditions du pays tamoul ; le kathakali est associé au Kerala. Les bronziers, tisserands, sculpteurs et fabricants de carreaux transmettent aussi des savoir-faire. Un atelier doit laisser les artisans travailler et rémunérer correctement leur temps. Dans les villages des backwaters, la pêche, les déplacements et l’agriculture font partie d’une vie quotidienne réelle.",
+  desc2: "Le tamoul, le malayalam et le kannada sont trois langues différentes. Les usages religieux et les cuisines le sont également. Dans les temples, prévoyez une tenue couvrante, retirez vos chaussures lorsque c’est demandé et suivez les règles propres à chaque lieu. Pongal et Onam permettent d’approcher des traditions de récolte et de célébration, si les dates de votre séjour correspondent."
 };
 
 const DEFAULT_VIE_LOCALE_THEME = {
@@ -245,7 +245,7 @@ const DEFAULT_REPERES_THEME = {
 const DEFAULT_CARDS = [
   {
     link: "/parfums-du-sud",
-    image: "/kerala-opt-960.webp",
+    image: "/uploads/carte-1-default.jpg",
     alt: "Du Tamil Nadu au Kerala",
     eyebrow: "12 jours suggérés",
     title: "Du Tamil Nadu au Kerala",
@@ -254,7 +254,7 @@ const DEFAULT_CARDS = [
   },
   {
     link: "/karnataka",
-    image: "/guide-reference-opt-942.webp",
+    image: "/uploads/carte-2-default.jpg",
     alt: "Le Karnataka, terres de royaumes",
     eyebrow: "Voyage à personnaliser",
     title: "Le Karnataka, terres de royaumes",
@@ -1186,7 +1186,7 @@ export default function AdminIndeDuNordPage() {
     const formData = new FormData();
     formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
@@ -2346,6 +2346,30 @@ export default function AdminIndeDuNordPage() {
                     />
                     {card.image && <img src={card.image} alt={card.title} className="h-24 mt-2 object-cover rounded shadow-sm" />}
                   </div>
+                </div>
+
+                <div className="flex gap-4 pt-3 border-t">
+                  <button
+                    type="button"
+                    disabled={savingCards}
+                    onClick={() => saveSection('page_inde_du_sud_cards', cardsData, setSavingCards)}
+                    className="px-5 py-2 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm"
+                  >
+                    {savingCards ? 'Enregistrement...' : `Enregistrer Carte #${idx + 1}`}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingCards}
+                    onClick={() => {
+                      const newCards = [...cardsData];
+                      newCards[idx] = { ...DEFAULT_CARDS[idx] };
+                      setCardsData(newCards);
+                      saveSection('page_inde_du_sud_cards', newCards, setSavingCards);
+                    }}
+                    className="px-5 py-2 border rounded-lg hover:bg-gray-100 text-gray-700 font-semibold text-sm disabled:opacity-50"
+                  >
+                    Réinitialiser Carte #{idx + 1}
+                  </button>
                 </div>
 
                 {/* Carte #{idx + 1} Theme & Styling */}

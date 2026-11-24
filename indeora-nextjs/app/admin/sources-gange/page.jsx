@@ -296,10 +296,10 @@ const DEFAULT_FAQ = {
 };
 
 const DEFAULT_FAQ_THEME = {
-  section: { backgroundColor: '#fbfaf7', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%' },
+  section: { backgroundColor: '#ffffff', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%' },
   eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.6px', lineHeight: '1.75', margin: '0 0 10px', padding: '0px' },
   title: { color: '#123f35', backgroundColor: '', fontSize: '40px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0 0 25px', padding: '0px' },
-  item: { backgroundColor: 'transparent', margin: '0px', padding: '18px 0', border: '1px solid #d8d5c9', borderRadius: '0px' },
+  item: { backgroundColor: 'transparent', margin: '0px', padding: '18px 0', border: '', borderRadius: '0px' },
   question: { color: '#123f35', backgroundColor: '', fontSize: '25px', fontWeight: '400', fontFamily: "'Playfair Display', serif", letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' },
   answer: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '18px 0 0', padding: '0px' },
   linkWrap: { backgroundColor: 'transparent', margin: '25px 0 0', padding: '0px', textAlign: 'left' },
@@ -2403,7 +2403,7 @@ export default function RajasthanRuralAdminPage() {
 
 
 
-  const handleImageUpload = async (e) => {
+  const handleImageUpload = async (e, callback) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -2411,15 +2411,31 @@ export default function RajasthanRuralAdminPage() {
     formData.append('image', file);
 
     try {
-      const res = await fetch('/api/admin/upload', {
+      let res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
+      if (!res.ok) {
+        res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          body: formData
+        });
+      }
       if (res.ok) {
         const data = await res.json();
-        setHeroData((prev) => ({ ...prev, image: data.url }));
+        const uploadedUrl = data.url || data?.data?.url;
+        if (uploadedUrl) {
+          if (typeof callback === 'function') {
+            callback(uploadedUrl);
+          } else {
+            setHeroData((prev) => ({ ...prev, image: uploadedUrl }));
+          }
+        } else {
+          alert('URL introuvable dans la réponse');
+        }
       } else {
-        alert('Échec de téléchargement de l’image');
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.message || 'Échec de téléchargement de l’image');
       }
     } catch (err) {
       console.error(err);
@@ -4542,12 +4558,23 @@ export default function RajasthanRuralAdminPage() {
                     Image (URL ou chemin public)
                   </label>
                   <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, (url) => updateRelatedJourneyCard(idx, 'image', url))}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none mb-2"
+                  />
+                  <input
                     type="text"
                     value={journey.image || ''}
                     onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
                     className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
                     placeholder="/jaipur-opt-960.webp"
                   />
+                  {journey.image && (
+                    <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
+                      <img src={journey.image} alt={journey.title || "Preview"} className="w-full h-full object-cover" />
+                    </div>
+                  )}
                 </div>
 
                 <div>

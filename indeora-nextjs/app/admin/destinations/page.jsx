@@ -501,6 +501,25 @@ export default function AdminDestinationsPage() {
     newData[chapterIndex].cards[cardIndex][field] = value;
     setChaptersData(newData);
   };
+  const resetChapterCardContent = (chapterIndex, cardIndex) => {
+    const defaultItem = DEFAULT_CHAPTERS[chapterIndex]?.cards?.[cardIndex];
+    if (!defaultItem) return;
+    setChaptersData(prev => {
+      const copy = JSON.parse(JSON.stringify(prev));
+      if (copy[chapterIndex]?.cards?.[cardIndex]) {
+        copy[chapterIndex].cards[cardIndex] = {
+          ...copy[chapterIndex].cards[cardIndex],
+          eyebrow: defaultItem.eyebrow,
+          title: defaultItem.title,
+          desc: defaultItem.desc,
+          link: defaultItem.link,
+          linkText: defaultItem.linkText,
+          image: defaultItem.image,
+        };
+      }
+      return copy;
+    });
+  };
   const resetChapterContent = (chapterIndex) => {
     const defaultItem = DEFAULT_CHAPTERS[chapterIndex];
     if (!defaultItem) return;
@@ -992,7 +1011,7 @@ export default function AdminDestinationsPage() {
                           Reset
                         </button>
                         <Link
-                          href={chapter.id === 'gange-spiritualite' ? '/admin/gange-bengale' : `/admin/${chapter.id}`}
+                          href={`/admin/${chapter.id}`}
                           className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors"
                         >
                           <span>Page</span>
@@ -1016,7 +1035,17 @@ export default function AdminDestinationsPage() {
                         onChange={(field, value) => handleNorthChapterStyleChange(index, element, field, value)}
                       />
                     ))}
-                    <button type="button" onClick={() => resetNorthChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Inde du Nord Theme Only</button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        disabled={savingChapters}
+                        onClick={() => saveSettings('destinations_chapters', chaptersData, setSavingChapters)}
+                        className="px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                      >
+                        {savingChapters ? 'Saving...' : 'Save Theme & Styling'}
+                      </button>
+                      <button type="button" onClick={() => resetNorthChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Inde du Nord Theme Only</button>
+                    </div>
                   </div>
                 )}
                 {chapter.id === 'inde-du-sud' && (
@@ -1031,7 +1060,17 @@ export default function AdminDestinationsPage() {
                         onChange={(field, value) => handleSouthChapterStyleChange(index, element, field, value)}
                       />
                     ))}
-                    <button type="button" onClick={() => resetSouthChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Inde du Sud Theme Only</button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        disabled={savingChapters}
+                        onClick={() => saveSettings('destinations_chapters', chaptersData, setSavingChapters)}
+                        className="px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                      >
+                        {savingChapters ? 'Saving...' : 'Save Theme & Styling'}
+                      </button>
+                      <button type="button" onClick={() => resetSouthChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Inde du Sud Theme Only</button>
+                    </div>
                   </div>
                 )}
                 {chapter.id === 'himalaya-ladakh' && (
@@ -1046,7 +1085,17 @@ export default function AdminDestinationsPage() {
                         onChange={(field, value) => handleHimalayaChapterStyleChange(index, element, field, value)}
                       />
                     ))}
-                    <button type="button" onClick={() => resetHimalayaChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Himalaya & Ladakh Theme Only</button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        disabled={savingChapters}
+                        onClick={() => saveSettings('destinations_chapters', chaptersData, setSavingChapters)}
+                        className="px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                      >
+                        {savingChapters ? 'Saving...' : 'Save Theme & Styling'}
+                      </button>
+                      <button type="button" onClick={() => resetHimalayaChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Himalaya & Ladakh Theme Only</button>
+                    </div>
                   </div>
                 )}
                 {chapter.id === 'gange-spiritualite' && (
@@ -1061,7 +1110,17 @@ export default function AdminDestinationsPage() {
                         onChange={(field, value) => handleGangeChapterStyleChange(index, element, field, value)}
                       />
                     ))}
-                    <button type="button" onClick={() => resetGangeChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Gange & Spiritualité Theme Only</button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        disabled={savingChapters}
+                        onClick={() => saveSettings('destinations_chapters', chaptersData, setSavingChapters)}
+                        className="px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                      >
+                        {savingChapters ? 'Saving...' : 'Save Theme & Styling'}
+                      </button>
+                      <button type="button" onClick={() => resetGangeChapterTheme(index)} className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">Reset Gange & Spiritualité Theme Only</button>
+                    </div>
                   </div>
                 )}
                 {chapter.cards && (
@@ -1166,7 +1225,28 @@ export default function AdminDestinationsPage() {
                                 onChange={(e) => handleChapterCardImageUpload(e, index, cardIdx)}
                                 className="w-full px-3 py-1.5 border rounded focus:outline-none text-sm"
                               />
-                              {card.image && <img src={card.image} alt="Preview" className="h-20 mt-2 object-cover rounded" />}
+                              <div className="flex items-center justify-between gap-4 mt-2">
+                                <div>
+                                  {card.image && <img src={card.image} alt="Preview" className="h-20 object-cover rounded shadow-sm border" />}
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    disabled={savingChapters}
+                                    onClick={() => saveSettings('destinations_chapters', chaptersData, setSavingChapters)}
+                                    className="px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded shadow-sm transition disabled:opacity-50"
+                                  >
+                                    {savingChapters ? 'Saving...' : 'Save'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => resetChapterCardContent(index, cardIdx)}
+                                    className="px-4 py-1.5 border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs font-semibold rounded shadow-sm transition"
+                                  >
+                                    Reset
+                                  </button>
+                                </div>
+                              </div>
                             </div>
                           </div>
                           {chapter.id === 'inde-du-nord' && (

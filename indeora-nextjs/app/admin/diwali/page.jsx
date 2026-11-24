@@ -1500,13 +1500,30 @@ export function DiwaliAdminPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">Image URL</label>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Image URL / Upload</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e, (url) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, image: url } }))}
+                  className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 mb-1.5"
+                />
                 <input
                   type="text"
                   value={articlesData.traditions?.image || ''}
+                  placeholder="/chemin/image.jpg ou https://..."
                   onChange={(e) => setArticlesData({ ...articlesData, traditions: { ...articlesData.traditions, image: e.target.value } })}
                   className="w-full px-3 py-1.5 border rounded text-sm bg-white"
                 />
+                {articlesData.traditions?.image && (
+                  <div className="mt-2">
+                    <img
+                      src={articlesData.traditions.image}
+                      alt={articlesData.traditions?.imageAlt || 'Article #3 preview'}
+                      className="h-20 w-32 object-cover rounded border border-gray-200 shadow-sm"
+                      onError={(e) => { e.target.style.display = 'none'; }}
+                    />
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-semibold text-gray-600 mb-1">Image Alt</label>

@@ -471,7 +471,7 @@ export default function Page({
           {lieuxData?.image ? (
             <div className={"destination-chapter-heading"} style={getStyleObj(lieuxTheme?.heading)}>
               <h2 style={getStyleObj(lieuxTheme?.title)}>
-                {lieuxData?.title || "Que voir, ville par ville ?"}
+                {lieuxData?.title || "Les lieux qui donnent du sens au parcours."}
               </h2>
               <figure className={"destination-chapter-photo"} style={getStyleObj(lieuxTheme?.photo)}>
                 <img 
@@ -494,65 +494,65 @@ export default function Page({
           ) : (
             <div className={"destination-chapter-heading"} style={{ display: 'block', ...(getStyleObj(lieuxTheme?.heading) || {}) }}>
               <h2 style={getStyleObj(lieuxTheme?.title)}>
-                {lieuxData?.title || "Que voir, ville par ville ?"}
+                {lieuxData?.title || "Les lieux qui donnent du sens au parcours."}
               </h2>
             </div>
           )}
           <div style={getStyleObj(lieuxTheme?.content)}>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city1_title || "Leh : premier contact et acclimatation."}
+                {lieuxData?.city1_title || "Leh : commencer doucement, puis comprendre la ville."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city1_desc || "Leh donne une première lecture du Ladakh à travers son palais, ses ruelles et les paysages des environs. Les monuments permettent d’aborder les anciens pouvoirs et les traditions religieuses. Cette étape doit aussi laisser une place au repos : le rythme d’arrivée ne se décide pas uniquement selon les visites souhaitées."}
+                {lieuxData?.city1_desc || "Le bazar, les ruelles anciennes et le palais permettent de prendre ses repères. On peut découvrir le patrimoine local avec un guide plutôt que multiplier les excursions dès l’arrivée. Le Shanti Stupa offre un panorama, mais les marches et l’effort s’adaptent à votre état et à votre acclimatation. Quelques jours dans la vallée de Leh donnent une meilleure entrée dans le voyage."}
               </p>
             </article>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city2_title || "Diskit et la vallée de Nubra : dunes et monastères."}
+                {lieuxData?.city2_title || "Shey, Thiksey et Hemis : trois lectures du patrimoine bouddhique."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city2_desc || "Le monastère de Diskit constitue un repère culturel dans la vallée de Nubra. Son implantation et les paysages environnants permettent de relier la découverte des traditions bouddhiques à la géographie de cette vallée. Le passage de hauts cols et les conditions d’accès font partie intégrante de la préparation."}
+                {lieuxData?.city2_desc || "Shey évoque l’histoire royale ; Thiksey permet d’approcher architecture, images et organisation monastique ; Hemis est associé à une importante tradition religieuse et à un festival connu. Ces lieux abritent des communautés : les prières, les accès et la photographie obéissent à des règles. Une explication des peintures et des symboles enrichit davantage la visite qu’un passage rapide."}
               </p>
             </article>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city3_title || "Shey, Thiksey et Hemis : les monastères de la haute vallée de l’Indus."}
+                {lieuxData?.city3_title || "Alchi, Basgo et Lamayuru : regarder les détails."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city3_desc || "Thiksey rappelle l’architecture du Potala avec ses terrasses étagées face à la vallée. Hemis abrite de riches collections d’art religieux et accueille des danses sacrées renommées. L’ancien palais de Shey témoigne des premières dynasties. Ces étapes s’abordent dans le calme des matins himalayens."}
+                {lieuxData?.city3_desc || "Alchi est particulièrement apprécié pour ses peintures anciennes et son art religieux. Basgo mêle vestiges fortifiés et patrimoine ; Lamayuru associe monastère et reliefs érodés. La vallée de l’Indus offre aussi des villages et des cultures qui permettent de comprendre l’environnement. Ces étapes peuvent constituer une découverte plus progressive avant des déplacements vers des secteurs plus élevés."}
               </p>
             </article>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city4_title || "Alchi, Basgo et Lamayuru : trésors d’art et paysages lunaires."}
+                {lieuxData?.city4_title || "Nubra : villages, dunes et vie agricole."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city4_desc || "Les fresques d’Alchi comptent parmi les plus précieux témoignages de l’art kashmiri-tibétain du XIe siècle. Basgo conserve d’anciennes fortifications en pisé, tandis que Lamayuru impressionne par ses formations géologiques spectaculaires au milieu des reliefs arides."}
+                {lieuxData?.city4_desc || "La vallée associe oasis, rivières, reliefs et, près de Hunder, des dunes et des chameaux de Bactriane. Diskit est un repère monastique majeur. Turtuk offre une autre approche des cultures de la vallée, lorsque l’accès est autorisé. Un séjour prend son sens dans les promenades et les échanges, avec l’accord des habitants ; il ne se résume pas à une photographie dans les dunes."}
               </p>
             </article>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city5_title || "Pangong Tso et les lacs d’altitude du Changthang."}
+                {lieuxData?.city5_title || "Pangong et Tso Moriri : des lacs dans des milieux fragiles."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city5_desc || "S’étendant à plus de 4 200 mètres, le lac Pangong change de teintes selon la lumière du jour. Les plateaux du Changthang offrent une expérience de haute altitude auprès des pasteurs nomades, dans un environnement où la préparation médicale et logistique est primordiale."}
+                {lieuxData?.city5_desc || "Pangong est un lac de haute altitude qui s’étend au-delà de la partie accessible côté indien. Tso Moriri se situe dans le Changthang. Lumière et couleurs changent avec la météo, mais ces étapes restent exigeantes en altitude et en distance. Hébergements, eau et gestion des déchets demandent de l’attention. L’accès dépend des autorisations et des conditions ; les deux lacs ne sont pas à ajouter systématiquement."}
               </p>
             </article>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city6_title || "Kargil et le Zanskar : au cœur des vallées isolées."}
+                {lieuxData?.city6_title || "Kargil et Zanskar : une autre profondeur de voyage."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city6_desc || "Kargil offre une lecture du Ladakh différente de celle de Leh, à la rencontre de traditions plurielles. Le Zanskar, longtemps accessible uniquement à pied ou par des pistes exigeantes, dévoile des monastères perchés et une vie pastorale d’une grande authenticité."}
+                {lieuxData?.city6_desc || "Kargil ouvre une lecture différente du Ladakh, de ses communautés et de ses échanges. Le Zanskar propose vallées, villages et monastères, mais nécessite un programme spécifique. Les routes, les saisons et les distances peuvent rendre un court séjour trop serré. Ces régions se découvrent mieux comme un choix central que comme une extension improvisée."}
               </p>
             </article>
             <article style={getStyleObj(lieuxTheme?.article)}>
               <h3 style={getStyleObj(lieuxTheme?.articleTitle)}>
-                {lieuxData?.city7_title || "Manali, Jispa et la grande traversée himalayenne."}
+                {lieuxData?.city7_title || "Manali et Jispa : la route est déjà un voyage."}
               </h3>
               <p style={getStyleObj(lieuxTheme?.articleDesc)}>
-                {lieuxData?.city7_desc || "Rejoindre Leh par la route depuis l’Himachal Pradesh permet une montée graduelle à travers les vallées verdoyantes de Kullu, les forêts de pins, puis les cols lunaires de Baralacha La et Tanglang La, pour une aventure au rythme des saisons montagnardes."}
+                {lieuxData?.city7_desc || "Une approche depuis Manali traverse l’Himachal Pradesh et des paysages de haute montagne avant de rejoindre le Ladakh. Les nuits et les étapes doivent être étudiées avec soin. Cette liaison est saisonnière et peut subir fermetures ou retards. Une arrivée par avion à Leh constitue une autre formule ; aucune des deux ne dispense d’un temps d’acclimatation adapté."}
               </p>
             </article>
             {lieuxData?.city8_title && (

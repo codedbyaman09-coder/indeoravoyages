@@ -983,6 +983,15 @@ export default function Page({ heroData, heroTheme, stateTheme, navigationTheme,
   const themeSaveurs = themesData?.find((t: any) => t.theme_id === 'saveurs');
   const themeFetes = themesData?.find((t: any) => t.theme_id === 'fetes');
 
+  const storyImgCustomStyle: any = {};
+  if (guideData?.storyImageWidth) {
+    storyImgCustomStyle.width = `${guideData.storyImageWidth} !important`;
+  }
+  if (guideData?.storyImageHeight) {
+    storyImgCustomStyle.height = `${guideData.storyImageHeight} !important`;
+    storyImgCustomStyle.aspectRatio = 'auto !important';
+  }
+
   return (
     <>
       <link rel="stylesheet" href="/style.css" />
@@ -1405,8 +1414,9 @@ export default function Page({ heroData, heroTheme, stateTheme, navigationTheme,
                 alt={guideData?.storyImageCaption || "Golghar, à Patna"}
                 loading="lazy"
                 decoding="async"
-                srcSet={`${guideData?.storyImage || "/state-editorial-bihar-480.webp"} 480w, ${guideData?.storyImage || "/state-editorial-bihar-960.webp"} 960w`}
+                srcSet={guideData?.storyImage ? undefined : `${guideData?.storyImage || "/state-editorial-bihar-480.webp"} 480w, ${guideData?.storyImage || "/state-editorial-bihar-960.webp"} 960w`}
                 sizes="(max-width: 800px) 86vw, 43vw"
+                style={Object.keys(storyImgCustomStyle).length > 0 ? storyImgCustomStyle : undefined}
               />
               <figcaption>
                 {guideData?.storyImageCaption || "Golghar, à Patna"}

@@ -1953,6 +1953,35 @@ export default function RajasthanRuralAdminPage() {
     }
   };
 
+  const handleRelatedJourneyImageUpload = async (index, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const res = await fetch('/api/admin/upload-image', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const uploadedUrl = data.url || data.data?.url;
+        if (uploadedUrl) {
+          updateRelatedJourneyCard(index, 'image', uploadedUrl);
+        } else {
+          alert('URL introuvable dans la réponse');
+        }
+      } else {
+        alert('Échec de téléchargement de l’image');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur lors du téléchargement');
+    }
+  };
+
   const updateRelatedJourneyCard = (index, field, value) => {
     const updatedJourneys = [...(relatedJourneysData.journeys || [])];
     updatedJourneys[index] = {
@@ -2263,13 +2292,18 @@ export default function RajasthanRuralAdminPage() {
     formData.append('image', file);
 
     try {
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
       if (res.ok) {
         const data = await res.json();
-        setHeroData((prev) => ({ ...prev, image: data.url }));
+        const uploadedUrl = data.url || data.data?.url;
+        if (uploadedUrl) {
+          setHeroData((prev) => ({ ...prev, image: uploadedUrl }));
+        } else {
+          alert('URL introuvable dans la réponse');
+        }
       } else {
         alert('Échec de téléchargement de l’image');
       }
@@ -2311,22 +2345,22 @@ export default function RajasthanRuralAdminPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-200">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Circuit Rajasthan : De palais en villages</h1>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Circuit : Le Rajasthan, à hauteur de village</h1>
           <p className="text-sm text-gray-500 mt-1">
             Gérez le contenu et le visuel de la page publique{' '}
             <a
-              href="/rajasthan"
+              href="/rajasthan-rural"
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-700 underline font-medium hover:text-emerald-800"
             >
-              /rajasthan ↗
+              /rajasthan-rural ↗
             </a>
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Link
-            href="/rajasthan"
+            href="/rajasthan-rural"
             target="_blank"
             className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-50 transition"
           >
@@ -2343,7 +2377,7 @@ export default function RajasthanRuralAdminPage() {
 
       {saveSuccess && (
         <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-sm flex items-center gap-2">
-          <span className="font-bold">✓</span> Les modifications ont été enregistrées avec succès et sont actives sur <code>/rajasthan</code> !
+          <span className="font-bold">✓</span> Les modifications ont été enregistrées avec succès et sont actives sur <code>/rajasthan-rural</code> !
         </div>
       )}
 
@@ -4419,13 +4453,26 @@ export default function RajasthanRuralAdminPage() {
                   <label className="block text-xs font-semibold text-gray-600 mb-1">
                     Image (URL ou chemin public)
                   </label>
-                  <input
-                    type="text"
-                    value={journey.image || ''}
-                    onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
-                    placeholder="/jaipur-opt-960.webp"
-                  />
+                  <div className="space-y-2">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleRelatedJourneyImageUpload(idx, e)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
+                    />
+                    <input
+                      type="text"
+                      value={journey.image || ''}
+                      onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
+                      placeholder="/jaipur-opt-960.webp"
+                    />
+                  </div>
+                  {journey.image && (
+                    <div className="mt-2 relative w-32 h-20 rounded-md overflow-hidden border border-gray-200 bg-gray-50 flex items-center justify-center">
+                      <img src={journey.image} alt="Itinéraire Preview" className="w-full h-full object-cover" />
+                    </div>
+                  )}
                 </div>
 
                 <div>

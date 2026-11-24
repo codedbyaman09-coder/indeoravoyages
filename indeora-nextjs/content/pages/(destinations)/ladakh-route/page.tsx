@@ -79,26 +79,26 @@ const DEFAULT_RELATED_JOURNEYS = {
   journeys: [
     {
       eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
-      title: "Vers le Ladakh, par la route",
-      desc: "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes.",
+      title: "Le Ladakh, l’essentiel",
+      desc: "Monastères, vallées et horizons minéraux, avec un programme qui laisse sa place à l’acclimatation.",
+      image: "/ladakh-opt-960.webp",
+      link: "/ladakh-essentiel",
+      linkText: "Découvrir le parcours →"
+    },
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "Aux sources du Gange",
+      desc: "Des contreforts de l’Himalaya aux ghats de Varanasi, un voyage pour observer et comprendre.",
+      image: "/varanasi-opt-960.webp",
+      link: "/sources-gange",
+      linkText: "Découvrir le parcours →"
+    },
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "De palais en villages.",
+      desc: "Quinze jours pour relier les grandes villes du Rajasthan à des étapes plus intimes.",
       image: "/jaipur-opt-960.webp",
-      link: "/ladakh-route",
-      linkText: "Découvrir le parcours →"
-    },
-    {
-      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
-      title: "Le Taj Mahal & les tigres.",
-      desc: "Neuf jours entre patrimoine moghol, jungle et villages du Rajasthan.",
-      image: "/taj-opt-960.webp",
-      link: "/triangle-or-tigres",
-      linkText: "Découvrir le parcours →"
-    },
-    {
-      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
-      title: "Les parfums du Sud.",
-      desc: "Douze jours du pays tamoul aux backwaters, avec le temps de vivre chaque étape.",
-      image: "/south-reference-opt-942.webp",
-      link: "/parfums-du-sud",
+      link: "/rajasthan",
       linkText: "Découvrir le parcours →"
     }
   ]
@@ -956,7 +956,7 @@ export default function Page({ heroData, heroThemeData, postageData, postageThem
                 ...(filVoyageThemeData.route.padding ? { padding: filVoyageThemeData.route.padding } : {}),
               } : undefined}
             >
-              {filVoyageData?.route || "Delhi · Mandawa · Bikaner · Bikaner ou environs · Jodhpur · Ranakpur · Udaipur · Jaipur · Agra"}
+              {filVoyageData?.route || "Delhi · Amritsar · Manali · Jispa · Leh"}
             </p>
             <p
               style={filVoyageThemeData?.desc ? {
@@ -971,7 +971,7 @@ export default function Page({ heroData, heroThemeData, postageData, postageThem
                 ...(filVoyageThemeData.desc.padding ? { padding: filVoyageThemeData.desc.padding } : {}),
               } : undefined}
             >
-              {filVoyageData?.desc || "Le programme ci-dessous est une proposition à personnaliser. Les horaires, les prestations et les visites seront précisés avant confirmation."}
+              {filVoyageData?.desc || "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes. Nous cherchons un équilibre entre les lieux que vous souhaitez voir et les moments qui permettent de les vivre vraiment."}
             </p>
           </div>
         </section>

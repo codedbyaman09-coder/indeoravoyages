@@ -1,4 +1,366 @@
 'use client';
+
+const MIZORAM_DEFAULT_CTA = {
+  eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+  title: 'Et si le Mizoram devenait votre prochain voyage ?',
+  description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+  button_text: 'PARLONS DE VOTRE VOYAGE',
+  button_url: '/creer-mon-voyage'
+};
+
+const MIZORAM_DEFAULT_MORE = {
+  eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+  title: 'D’autres visages de l’Inde.',
+  nav1_text: 'Meghalaya',
+  nav1_url: '/destination-meghalaya',
+  nav2_text: 'Nagaland',
+  nav2_url: '/destination-nagaland',
+  nav3_text: 'Revenir à la carte',
+  nav3_url: '/destinations',
+  description:
+    'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+  source1_text: 'Mizoram · vue d’ensemble',
+  source1_url: 'https://www.incredibleindia.gov.in/en/mizoram',
+  source2_text: 'Aizawl, la ville sur les crêtes',
+  source2_url: 'https://www.incredibleindia.gov.in/en/mizoram/aizawl',
+  source3_text: 'Champhai, les paysages agricoles',
+  source3_url: 'https://www.incredibleindia.gov.in/en/mizoram/champhai',
+  source4_text: 'Serchhip, collines et promenades',
+  source4_url: 'https://www.incredibleindia.gov.in/en/mizoram/serchhip',
+  source5_text: 'Lunglei, une autre perspective sur les collines',
+  source5_url: 'https://www.incredibleindia.gov.in/en/mizoram/lunglei'
+};
+
+const MIZORAM_DEFAULT_QUESTIONS = {
+  eyebrow: 'POUR PRÉCISER VOS ENVIES',
+  title: 'Deux questions avant de partir.',
+  q1_title: 'Quelles étapes choisir pour une première découverte ?',
+  q1_desc: 'Aizawl et Serchhip proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+  q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+  q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+};
+
+const MIZORAM_DEFAULT_PREPARATION = {
+  eyebrow: 'VOTRE VOYAGE, À VOTRE RYTHME',
+  title: 'Les repères pour préparer.',
+  art1_title: 'Choisir la période',
+  art1_desc1: 'La saison fraîche et les périodes moins pluvieuses sont une base à préciser selon les routes.',
+  art1_desc2: 'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+  art1_link_text: 'Comprendre les saisons',
+  art1_link_url: '/quand-partir-inde',
+  art2_title: 'Dessiner le parcours',
+  art2_desc1: 'Confirmer les autorisations et les accès avant le départ. Garder les journées de route réalistes et prévoir des temps de rencontre avec des interlocuteurs locaux.',
+  art2_desc2: 'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+  art2_link_text: 'Parlons de votre voyage',
+  art2_link_url: '/creer-mon-voyage'
+};
+
+const MIZORAM_DEFAULT_THEMES = [
+  {
+    theme_id: 'culture',
+    eyebrow: 'LES GESTES ET LES RÉCITS',
+    title: 'Arts, métiers et rencontres.',
+    desc1: 'Le tissage des châles et des vêtements permet d’aborder les motifs et les identités. Une rencontre attentive porte sur la technique et l’usage des pièces, en laissant à la personne qui les réalise le temps de les présenter.',
+    desc2: 'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.',
+    link_text: 'Découvrir les rencontres d’artisans',
+    link_url: '/rencontres-artisans'
+  },
+  {
+    theme_id: 'saveurs',
+    eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT',
+    title: 'À table, un autre récit du lieu.',
+    desc1: 'Le riz, les pousses de bambou, les champignons et les herbes locales donnent des repères pour les repas. Les préparations diffèrent selon les foyers : précisez vos préférences et demandez une explication des ingrédients avant la dégustation.',
+    desc2: 'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.',
+    link_text: '',
+    link_url: ''
+  },
+  {
+    theme_id: 'fetes',
+    eyebrow: 'LES TEMPS FORTS DU CALENDRIER',
+    title: 'Fêtes et traditions vivantes.',
+    desc1: 'Chapchar Kut marque un temps important des célébrations mizo ; Mim Kut est lié aux récoltes. Pour découvrir ces moments, il faut confirmer la localité, le calendrier et les possibilités d’accueil, puis organiser les étapes autour de cette rencontre.',
+    desc2: 'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.',
+    link_text: 'Explorer les inspirations culturelles',
+    link_url: '/inspirations'
+  }
+];
+
+const MIZORAM_DEFAULT_PLACES = [
+  {
+    place_number: '01',
+    place_name: 'Aizawl, la ville sur les crêtes',
+    description1: 'Aizawl occupe un paysage de collines où la ville se lit par ses perspectives et ses quartiers. Le musée de l’État donne des repères sur les objets et les traditions du Mizoram. Les marchés et les promenades permettent ensuite de relier cette première présentation à la vie contemporaine.',
+    description2: 'Commencer par des collections et des explications facilite les échanges suivants. Prévoyez une découverte progressive, avec un accompagnateur qui peut présenter les usages et les contextes sans parler à la place des habitants.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/mizoram/aizawl'
+  },
+  {
+    place_number: '02',
+    place_name: 'Champhai, les paysages agricoles',
+    description1: 'Champhai associe une vallée de rizières à des collines et à des villages. Les monolithes et les récits locaux offrent des repères sur la mémoire des communautés. Cette étape permet de comprendre les paysages comme des espaces de vie et de travail, plutôt que comme de simples panoramas.',
+    description2: 'Une promenade commentée donne du sens à la découverte des champs et des villages. Les échanges se préparent avec un accueil confirmé, en respectant les activités et le temps des personnes rencontrées.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/mizoram/champhai'
+  },
+  {
+    place_number: '03',
+    place_name: 'Serchhip, collines et promenades',
+    description1: 'Serchhip propose des paysages de collines, de forêts et de cours d’eau. Cette étape convient à un voyage qui laisse une place à la nature et à des promenades choisies. Les points de découverte doivent être précisés selon les conditions de terrain, plutôt que réunis dans un programme uniforme.',
+    description2: 'Privilégiez une sortie bien expliquée et adaptée à votre aisance à marcher. Le temps passé sur place et les échanges autour du paysage peuvent être plus enrichissants qu’une succession de déplacements.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/mizoram/serchhip'
+  },
+  {
+    place_number: '04',
+    place_name: 'Lunglei, une autre perspective sur les collines',
+    description1: 'Lunglei permet de prolonger la découverte du Mizoram vers des paysages de collines, de forêts et de villages. Le nom de la ville est associé à un pont de roche dans les récits locaux. Les promenades et les échanges ouvrent une perspective complémentaire à celle d’Aizawl et de Champhai.',
+    description2: 'Prévoyez une étape construite autour de lieux et de rencontres identifiés. Les trajets comptent dans le rythme du voyage ; nous évitons d’ajouter cette région comme un simple aller-retour.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/mizoram/lunglei'
+  }
+];
+
+
+const MANIPUR_DEFAULT_CTA = {
+  eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+  title: 'Et si le Manipur devenait votre prochain voyage ?',
+  description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+  button_text: 'PARLONS DE VOTRE VOYAGE',
+  button_url: '/creer-mon-voyage'
+};
+
+const MANIPUR_DEFAULT_MORE = {
+  eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+  title: 'D’autres visages de l’Inde.',
+  nav1_text: 'Maharashtra',
+  nav1_url: '/destination-maharashtra',
+  nav2_text: 'Meghalaya',
+  nav2_url: '/destination-meghalaya',
+  nav3_text: 'Revenir à la carte',
+  nav3_url: '/destinations',
+  description:
+    'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+  source1_text: 'Manipur · vue d’ensemble',
+  source1_url: 'https://www.incredibleindia.gov.in/en/manipur',
+  source2_text: 'Imphal, la vallée et la vie urbaine',
+  source2_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal',
+  source3_text: 'Kangla, mémoire des souverains meitei',
+  source3_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal/kangla-fort',
+  source4_text: 'Le temple de Shree Shree Govindajee',
+  source4_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal/shree-govindajee-temple',
+  source5_text: 'Keibul Lamjao et les paysages de Loktak',
+  source5_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal/keibul-lamjao-national-park'
+};
+
+const MANIPUR_DEFAULT_QUESTIONS = {
+  eyebrow: 'POUR PRÉCISER VOS ENVIES',
+  title: 'Deux questions avant de partir.',
+  q1_title: 'Quelles étapes choisir pour une première découverte ?',
+  q1_desc: 'Imphal et Le temple de Shree Shree Govindajee proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+  q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+  q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+};
+
+const MANIPUR_DEFAULT_PREPARATION = {
+  "eyebrow": "VOTRE VOYAGE, À VOTRE RYTHME",
+  "title": "Les repères pour préparer.",
+  "art1_title": "Choisir la période",
+  "art1_desc1": "Le calendrier doit d’abord tenir compte des conditions locales et des possibilités d’accès confirmées.",
+  "art1_desc2": "La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.",
+  "art1_link_text": "Comprendre les saisons",
+  "art1_link_url": "/quand-partir-inde",
+  "art2_title": "Dessiner le parcours",
+  "art2_desc1": "Ne pas réserver un parcours sur la seule base de cette présentation. Faire vérifier les conseils officiels, les liaisons et la possibilité d’un accompagnement avant de décider.",
+  "art2_desc2": "Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.",
+  "art2_link_text": "Parlons de votre voyage",
+  "art2_link_url": "/creer-mon-voyage"
+};
+
+const MANIPUR_DEFAULT_THEMES = [
+  {
+    "theme_id": "culture",
+    "eyebrow": "LES GESTES ET LES RÉCITS",
+    "title": "Arts, métiers et rencontres.",
+    "desc1": "La danse classique Manipuri associe mouvement, musique et récit. Le tissage, la poterie et le bambou constituent d’autres pistes de rencontre, à organiser avec des personnes qui peuvent expliquer leur pratique et son contexte.",
+    "desc2": "Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.",
+    "link_text": "Découvrir les rencontres d’artisans",
+    "link_url": "/rencontres-artisans"
+  },
+  {
+    "theme_id": "saveurs",
+    "eyebrow": "DÉCOUVRIR AUSSI PAR LE GOÛT",
+    "title": "À table, un autre récit du lieu.",
+    "desc1": "Le singju, salade relevée, et le chamthong, préparation de légumes, illustrent certaines saveurs locales. Le chak-hao kheer utilise du riz noir ; le ngari, poisson fermenté, apporte une autre note à plusieurs préparations.",
+    "desc2": "Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.",
+    "link_text": "",
+    "link_url": ""
+  },
+  {
+    "theme_id": "fetes",
+    "eyebrow": "LES TEMPS FORTS DU CALENDRIER",
+    "title": "Fêtes et traditions vivantes.",
+    "desc1": "Lai Haraoba et le festival Sangai offrent des regards différents sur la culture locale. Toute proposition reste soumise à la vérification des conditions du moment : un événement annoncé ne suffit pas à confirmer la faisabilité d’un voyage.",
+    "desc2": "Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.",
+    "link_text": "Explorer les inspirations culturelles",
+    "link_url": "/inspirations-culturelles"
+  }
+];
+
+const MANIPUR_DEFAULT_PLACES = [
+  {
+    place_number: '01',
+    place_name: 'Imphal, la vallée et la vie urbaine',
+    description1: 'Imphal donne une première lecture du Manipur à travers ses marchés, ses lieux de mémoire et sa situation dans la vallée. Les paysages des environs permettent des prolongements, sous réserve de conditions adaptées. Le voyage doit distinguer les expériences urbaines, les visites culturelles et les excursions vers la nature.',
+    description2: 'Nous confirmons d’abord les conditions locales et les possibilités de déplacement. Le programme est ensuite construit autour de lieux accessibles et d’un accueil identifié, plutôt que d’un itinéraire supposé réalisable.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal'
+  },
+  {
+    place_number: '02',
+    place_name: 'Kangla, mémoire des souverains meitei',
+    description1: 'Kangla conserve la mémoire d’un ancien centre politique et religieux au cœur d’Imphal. Ce lieu est lié aux souverains meitei et à l’histoire du Manipur. La découverte des vestiges et des espaces permet de parler de pouvoir, de traditions et de transmission, avec une présentation qui distingue les différentes périodes.',
+    description2: 'Une lecture accompagnée donne les repères nécessaires pour comprendre le site. Le temps de visite se précise selon les accès confirmés et les conditions du moment.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal/kangla-fort'
+  },
+  {
+    place_number: '03',
+    place_name: 'Le temple de Shree Shree Govindajee',
+    description1: 'À Imphal, le temple de Shree Shree Govindajee est un important lieu de tradition vishnouite. Les figures de Krishna et de Radha constituent des repères pour comprendre les pratiques et les récits associés au sanctuaire. La visite demande de considérer le bâtiment comme un lieu de culte actif.',
+    description2: 'Prévoyez des explications sur les usages et suivez les indications locales. Nous adaptons le passage aux conditions d’accueil plutôt que de promettre l’accès à chaque espace ou à chaque cérémonie.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal/shree-govindajee-temple'
+  },
+  {
+    place_number: '04',
+    place_name: 'Keibul Lamjao et les paysages de Loktak',
+    description1: 'Le parc de Keibul Lamjao est lié au lac Loktak et à ses phumdis, masses flottantes formées de végétation et de matière organique. Il abrite notamment le sangai, un cerf associé à la région. Ce milieu naturel propose une découverte très différente des visites urbaines d’Imphal.',
+    description2: 'Toute excursion dépend des conditions locales et des accès confirmés. Nous préparons une sortie adaptée à l’observation, avec un accompagnement identifié et sans garantie de rencontre avec un animal.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/manipur/imphal/keibul-lamjao-national-park'
+  }
+];
+
+const NAGALAND_DEFAULT_CTA = {
+  eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+  title: 'Et si le Nagaland devenait votre prochain voyage ?',
+  description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+  button_text: 'PARLONS DE VOTRE VOYAGE',
+  button_url: '/creer-mon-voyage'
+};
+
+const NAGALAND_DEFAULT_MORE = {
+  eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+  title: 'D’autres visages de l’Inde.',
+  nav1_text: 'Mizoram',
+  nav1_url: '/destination-mizoram',
+  nav2_text: 'Odisha',
+  nav2_url: '/destination-odisha',
+  nav3_text: 'Revenir à la carte',
+  nav3_url: '/destinations',
+  description:
+    'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+  source1_text: 'Nagaland · vue d’ensemble',
+  source1_url: 'https://www.incredibleindia.gov.in/en/nagaland',
+  source2_text: 'Kohima, mémoire et cultures naga',
+  source2_url: 'https://www.incredibleindia.gov.in/en/nagaland/kohima',
+  source3_text: 'Dimapur et les vestiges kachari',
+  source3_url: 'https://www.incredibleindia.gov.in/en/nagaland/dimapur',
+  source4_text: 'La vallée de Dzükou, une découverte à pied',
+  source4_url: 'https://www.incredibleindia.gov.in/en/nagaland/kohima/dzukou-valley',
+  source5_text: 'Khonoma, paysage et initiative communautaire',
+  source5_url: 'https://www.incredibleindia.gov.in/en/nagaland/kohima/khonoma-village'
+};
+
+const NAGALAND_DEFAULT_QUESTIONS = {
+  eyebrow: 'POUR PRÉCISER VOS ENVIES',
+  title: 'Deux questions avant de partir.',
+  q1_title: 'Quelles étapes choisir pour une première découverte ?',
+  q1_desc: 'Kohima et La vallée de Dzükou proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+  q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+  q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+};
+
+const NAGALAND_DEFAULT_PREPARATION = {
+  eyebrow: 'VOTRE VOYAGE, À VOTRE RYTHME',
+  title: 'Les repères pour préparer.',
+  art1_title: 'Choisir la période',
+  art1_desc1: 'La saison fraîche est une piste ; vérifier les dates et réservations si le voyage vise le festival Hornbill.',
+  art1_desc2: 'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+  art1_link_text: 'Comprendre les saisons',
+  art1_link_url: '/quand-partir-inde',
+  art2_title: 'Dessiner le parcours',
+  art2_desc1: 'Choisir quelques villages avec un accompagnateur qui y possède de vrais contacts. Confirmer les formalités d’accès et demander l’accord avant toute photographie.',
+  art2_desc2: 'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+  art2_link_text: 'Parlons de votre voyage',
+  art2_link_url: '/creer-mon-voyage'
+};
+
+const NAGALAND_DEFAULT_THEMES = [
+  {
+    theme_id: 'culture',
+    eyebrow: 'LES GESTES ET LES RÉCITS',
+    title: 'Arts, métiers et rencontres.',
+    desc1: 'La musique contemporaine et les traditions chantées se côtoient au Nagaland. Les lieux culturels et les rencontres avec des créateurs permettent de comprendre une région qui continue de faire évoluer ses expressions artistiques.',
+    desc2: 'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.',
+    link_text: 'Découvrir les rencontres d’artisans',
+    link_url: '/rencontres-artisans'
+  },
+  {
+    theme_id: 'saveurs',
+    eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT',
+    title: 'À table, un autre récit du lieu.',
+    desc1: 'Le riz accompagne des légumes, des feuilles et des herbes locales. Les recettes changent selon les communautés et les foyers ; une découverte culinaire gagne à être commentée plutôt qu’à être présentée comme une seule cuisine uniforme.',
+    desc2: 'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.',
+    link_text: '',
+    link_url: ''
+  },
+  {
+    theme_id: 'fetes',
+    eyebrow: 'LES TEMPS FORTS DU CALENDRIER',
+    title: 'Fêtes et traditions vivantes.',
+    desc1: 'Le festival Hornbill réunit plusieurs expressions culturelles. Il offre une porte d’entrée, qui mérite d’être complétée par des échanges plus calmes. Les traditions propres à chaque communauté ne se résument pas à une représentation collective.',
+    desc2: 'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.',
+    link_text: 'Explorer les inspirations culturelles',
+    link_url: '/inspirations'
+  }
+];
+
+const NAGALAND_DEFAULT_PLACES = [
+  {
+    place_number: '01',
+    place_name: 'Kohima, mémoire et cultures naga',
+    description1: 'Kohima porte la mémoire d’une importante bataille de la Seconde Guerre mondiale. Le cimetière de guerre offre un lieu de lecture et de recueillement, tandis que les quartiers et les espaces culturels donnent un autre regard sur la ville. Cette étape peut ouvrir un parcours consacré aux communautés et aux paysages du Nagaland.',
+    description2: 'Distinguez le temps de mémoire du temps de rencontre. Un accompagnement aide à replacer les événements historiques et à comprendre la diversité des cultures, sans les réunir dans un récit unique.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/nagaland/kohima'
+  },
+  {
+    place_number: '02',
+    place_name: 'Dimapur et les vestiges kachari',
+    description1: 'Dimapur constitue une importante porte d’entrée urbaine du Nagaland. Les vestiges de l’ancien centre kachari, notamment ses structures de pierre, donnent un repère historique au milieu de la ville actuelle. Les marchés et les quartiers permettent de compléter cette visite par une lecture des activités contemporaines.',
+    description2: 'Choisissez les lieux selon le thème du voyage et le temps disponible. L’étape peut être culturelle autant que pratique, à condition de lui donner un sujet précis et une durée suffisante.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/nagaland/dimapur'
+  },
+  {
+    place_number: '03',
+    place_name: 'La vallée de Dzükou, une découverte à pied',
+    description1: 'La vallée de Dzükou offre un paysage de reliefs ondulés et de floraisons saisonnières. La marche constitue une part essentielle de cette découverte ; elle ne se résume pas à l’arrivée sur un point de vue. Les conditions de terrain et l’effort demandé doivent être évalués avant de choisir cette excursion.',
+    description2: 'Nous précisons le parcours avec un accompagnement adapté. Prévoir du temps, des pauses et un programme compatible avec vos capacités compte davantage que d’ajouter cette étape à une liste de lieux à voir.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/nagaland/kohima/dzukou-valley'
+  },
+  {
+    place_number: '04',
+    place_name: 'Khonoma, paysage et initiative communautaire',
+    description1: 'Khonoma permet d’aborder la vie d’un village angami et les initiatives locales de protection de l’environnement. L’habitat, les cultures et les récits donnent une lecture du paysage qui complète Kohima. La découverte repose sur les personnes qui accueillent et expliquent le lieu, plutôt que sur une simple promenade extérieure.',
+    description2: 'Un accueil préparé rend les échanges plus riches et plus clairs. Nous choisissons les visites selon les possibilités réelles, en respectant les activités et les espaces de la communauté.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/nagaland/kohima/khonoma-village'
+  }
+];
+
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 
@@ -6060,7 +6422,131 @@ const GUJARAT_DEFAULT_PLACES = [
   }
 ];
 
+
+const ASSAM_DEFAULT_PLACES = [
+  {
+    place_number: '01',
+    place_name: 'Guwahati, sur le Brahmapoutre',
+    description1: 'Guwahati s’étend autour du Brahmapoutre et constitue une grande porte d’entrée vers le nord-est. Le temple de Kamakhya, sur les hauteurs de Nilachal, est l’un de ses repères religieux. Les promenades urbaines et les vues sur le fleuve offrent un autre éclairage sur la vie de la ville.',
+    description2: 'Distinguez le temps d’une visite de sanctuaire de celui d’une promenade. Les usages et l’affluence ne sont pas les mêmes, et une journée souple permet de mieux comprendre ces deux ambiances.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/assam/guwahati'
+  },
+  {
+    place_number: '02',
+    place_name: 'Dibrugarh, au pays du thé',
+    description1: 'Dibrugarh permet d’aborder l’histoire et le paysage des plantations de thé de l’Assam. La découverte ne se limite pas à une dégustation : les domaines, le travail des feuilles et leur transformation donnent des sujets d’échange. Le Brahmapoutre et les environs agricoles complètent cette lecture de la région.',
+    description2: 'Une visite de plantation se prépare avec un lieu identifié et une possibilité d’accueil confirmée. Prévoyez du temps pour les explications, sans supposer que toutes les activités sont accessibles à tout moment.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/assam/dibrugarh'
+  },
+  {
+    place_number: '03',
+    place_name: 'Sivasagar et l’héritage ahom',
+    description1: 'Ancienne capitale liée aux souverains Ahom, Sivasagar conserve des bassins, des temples et des monuments royaux. Le Rang Ghar et le Talatal Ghar permettent de parler d’architecture et de pouvoir. Ces ensembles donnent une profondeur historique à un voyage parfois d’abord imaginé autour du thé ou de la nature.',
+    description2: 'Une lecture accompagnée aide à distinguer les fonctions des bâtiments et les périodes. Combinez les monuments avec une promenade, plutôt que de parcourir chaque site sans contexte.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/assam/sivasagar'
+  },
+  {
+    place_number: '04',
+    place_name: 'Tezpur, le fleuve et les récits anciens',
+    description1: 'Tezpur se situe sur les rives du Brahmapoutre et conserve des lieux associés à l’histoire et aux traditions de l’Assam. Les récits d’Usha et d’Aniruddha donnent un fil culturel à certains sites. La promenade urbaine et les paysages du fleuve complètent cette approche d’une ville différente de Guwahati.',
+    description2: 'Distinguez les récits traditionnels de l’histoire des monuments. Une visite accompagnée permet de les mettre en relation, avec du temps pour les quartiers et les espaces au bord de l’eau.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/assam/tezpur'
+  }
+];
+
+const MEGHALAYA_DEFAULT_PLACES = [
+  {
+    place_number: '01',
+    place_name: 'Shillong, une ville de collines',
+    description1: 'Shillong associe reliefs, bâtiments hérités de l’époque coloniale et vie culturelle contemporaine. La promenade urbaine permet d’observer des quartiers, des marchés et des lieux qui donnent des repères sur le Meghalaya. Les espaces naturels des environs complètent l’étape, avec un programme distinct selon la sortie choisie.',
+    description2: 'Une journée ciblée peut associer une promenade commentée et une découverte culturelle. Gardez du temps pour les échanges et évitez de transformer chaque pause en trajet vers un nouveau point de vue.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/meghalaya/shillong'
+  },
+  {
+    place_number: '02',
+    place_name: 'Sohra, les paysages façonnés par la pluie',
+    description1: 'Cherrapunjee, également appelée Sohra, ouvre sur des paysages de falaises, de cascades et de végétation façonnés par de fortes pluies. Les ponts de racines vivantes proposent une autre découverte, liée au travail des communautés. Les accès et la difficulté des marches varient selon le lieu choisi.',
+    description2: 'Un belvédère et une longue descente vers un pont ne demandent pas le même effort. Nous précisons les conditions de chaque sortie et adaptons le programme à votre rythme et à la météo.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee'
+  },
+  {
+    place_number: '03',
+    place_name: 'Les ponts de racines vivantes',
+    description1: 'Les ponts de racines vivantes des collines khasi témoignent d’un savoir-faire qui accompagne la croissance et l’entrelacement des racines. Le pont à deux niveaux près de Sohra permet d’aborder cette relation entre travail humain et milieu naturel. La marche fait partie intégrante de la découverte.',
+    description2: 'La descente et la remontée demandent un effort réel. Nous précisons le parcours avant de confirmer cette sortie, en respectant l’entretien des lieux et les usages des communautés qui les font vivre.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee/double-decker-living-root-bridge'
+  },
+  {
+    place_number: '04',
+    place_name: 'Le Don Bosco Museum, comprendre le nord-est',
+    description1: 'À Shillong, le Don Bosco Museum présente des objets et des collections consacrés aux communautés du nord-est. Vêtements, instruments et outils donnent des points de départ pour comprendre des modes de vie et des traditions différents. La visite peut fournir des repères avant un parcours dans le Meghalaya.',
+    description2: 'Choisissez quelques thèmes à approfondir et gardez une lecture nuancée. Un musée présente des collections ; les échanges sur le terrain permettent ensuite de comprendre comment les pratiques continuent d’évoluer.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/meghalaya/shillong/don-bosco-museum'
+  }
+];
+
+const ARUNACHAL_PRADESH_DEFAULT_PLACES = [
+  {
+    place_number: '01',
+    place_name: 'Tawang, un paysage de monastères',
+    description1: 'Tawang ouvre une perspective sur le bouddhisme tibétain dans l’Himalaya oriental. Le monastère constitue un repère essentiel, entouré de paysages de montagne. Les routes qui conduisent à la ville participent aussi au voyage : les cols et les vallées demandent un programme qui tient compte du relief.',
+    description2: 'Consacrez du temps à la lecture des lieux et à l’observation des usages. Une visite accompagnée permet de comprendre ce qui peut être photographié et les moments où il convient de rester en retrait.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/tawang'
+  },
+  {
+    place_number: '02',
+    place_name: 'Mechuka, la vallée du Siyom',
+    description1: 'Mechuka, aussi orthographiée Menchuka, se situe dans une vallée parcourue par le Siyom. Les montagnes, les pins et les villages composent un paysage différent de celui de Tawang. La découverte peut associer des promenades et des échanges, en laissant les habitants présenter leurs propres histoires et pratiques.',
+    description2: 'Cette étape mérite plusieurs temps de découverte plutôt qu’une arrivée tardive suivie d’un départ immédiat. Choisissez-la pour son atmosphère et ses paysages, en acceptant les contraintes des déplacements de montagne.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/mechuka'
+  },
+  {
+    place_number: '03',
+    place_name: 'Itanagar, une porte d’entrée culturelle',
+    description1: 'La capitale de l’Arunachal offre une première lecture de la région. Le fort d’Ita et les collections culturelles de la ville permettent de relier des vestiges historiques à la diversité des communautés. Itanagar donne ainsi des repères utiles avant un parcours vers les vallées, sans représenter à elle seule tout l’État.',
+    description2: 'Commencer par des explications et des collections aide à mieux regarder les étapes suivantes. Nous adaptons le temps sur place à vos intérêts et à l’itinéraire retenu.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/itanagar'
+  },
+  {
+    place_number: '04',
+    place_name: 'Ziro, les rizières et les villages apatani',
+    description1: 'La vallée de Ziro associe rizières, villages apatani et collines boisées. Son paysage permet de comprendre les relations entre agriculture et vie locale. La découverte peut porter sur les formes d’habitat, les pratiques et les récits, avec une attention aux différences entre les communautés de l’Arunachal.',
+    description2: 'Une promenade accompagnée et un accueil préparé permettent des échanges plus riches. Nous choisissons les rencontres selon les possibilités réelles, sans improviser sur place.',
+    link_text: 'Repères sur Incredible India',
+    link_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/ziro'
+  }
+];
+
 function getRegionDefaultPlaces(region) {
+  if (region === 'mizoram') {
+    return MANIPUR_DEFAULT_PLACES;
+  }
+  if (region === 'manipur') {
+    return MANIPUR_DEFAULT_PLACES;
+  }
+  if (region === 'nagaland') {
+    return NAGALAND_DEFAULT_PLACES;
+  }
+  if (region === 'arunachal-pradesh') {
+    return ARUNACHAL_PRADESH_DEFAULT_PLACES;
+  }
+  if (region === 'assam') {
+    return ASSAM_DEFAULT_PLACES;
+  }
+  if (region === 'meghalaya') {
+    return MEGHALAYA_DEFAULT_PLACES;
+  }
   if (region === 'gujarat') {
     return GUJARAT_DEFAULT_PLACES;
   }
@@ -6688,7 +7174,116 @@ const GUJARAT_DEFAULT_THEMES = [
   }
 ];
 
+
+const ASSAM_DEFAULT_THEMES = [
+  {
+    theme_id: 'culture',
+    eyebrow: 'LES GESTES ET LES RÉCITS',
+    title: 'Arts, métiers et rencontres.',
+    desc1: 'Le japi, couvre-chef en bambou, et le xorai, objet cérémoniel en métal, racontent des usages autant que des savoir-faire. Les danses et les chants de Bihu donnent aussi accès à une culture vivante.',
+    desc2: 'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.',
+    link_text: 'Découvrir les rencontres d’artisans',
+    link_url: '/rencontres-artisans'
+  },
+  {
+    theme_id: 'saveurs',
+    eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT',
+    title: 'À table, un autre récit du lieu.',
+    desc1: 'Le masor tenga est une préparation de poisson à la saveur acidulée. Les pitha accompagnent les moments de partage ; le thé constitue un autre fil de découverte, particulièrement autour de Dibrugarh et de ses plantations.',
+    desc2: 'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.',
+    link_text: '',
+    link_url: ''
+  },
+  {
+    theme_id: 'fetes',
+    eyebrow: 'LES TEMPS FORTS DU CALENDRIER',
+    title: 'Fêtes et traditions vivantes.',
+    desc1: 'Bihu marque des moments importants du calendrier agricole. Ambubachi, à Guwahati, relève d’une autre tradition religieuse. Ces événements demandent des programmes différents : rencontres, spectacles et visites de sanctuaires ne se préparent pas de la même manière.',
+    desc2: 'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.',
+    link_text: 'Explorer les inspirations culturelles',
+    link_url: '/inspirations'
+  }
+];
+
+const MEGHALAYA_DEFAULT_THEMES = [
+  {
+    theme_id: 'culture',
+    eyebrow: 'LES GESTES ET LES RÉCITS',
+    title: 'Arts, métiers et rencontres.',
+    desc1: 'Les ponts de racines vivantes témoignent d’un savoir-faire transmis et entretenu. Ils se découvrent avec respect : comprendre leur fonction et le travail nécessaire à leur maintien donne un sens à la marche qui y conduit.',
+    desc2: 'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.',
+    link_text: 'Découvrir les rencontres d’artisans',
+    link_url: '/rencontres-artisans'
+  },
+  {
+    theme_id: 'saveurs',
+    eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT',
+    title: 'À table, un autre récit du lieu.',
+    desc1: 'Les repas se comprennent à l’échelle des communautés et des localités. Demandez quels ingrédients sont utilisés, notamment pour les plats de riz et les préparations de viande ou de légumes, plutôt que de chercher un menu unique pour tout l’État.',
+    desc2: 'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.',
+    link_text: '',
+    link_url: ''
+  },
+  {
+    theme_id: 'fetes',
+    eyebrow: 'LES TEMPS FORTS DU CALENDRIER',
+    title: 'Fêtes et traditions vivantes.',
+    desc1: 'Shad Suk Mynsiem appartient aux traditions khasi ; Behdienkhlam est associé aux Pnar. Une célébration devient plus intéressante lorsque son histoire, ses participants et son déroulement vous sont expliqués avant la visite.',
+    desc2: 'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.',
+    link_text: 'Explorer les inspirations culturelles',
+    link_url: '/inspirations'
+  }
+];
+
+const ARUNACHAL_PRADESH_DEFAULT_THEMES = [
+  {
+    theme_id: 'culture',
+    eyebrow: 'LES GESTES ET LES RÉCITS',
+    title: 'Arts, métiers et rencontres.',
+    desc1: 'Le tissage, le travail du bambou, la sculpture sur bois et les tapis font partie de ses expressions artisanales. Les motifs se comprennent mieux lorsque leur créateur explique les usages de l’objet et son ancrage dans une communauté.',
+    desc2: 'Une rencontre prend une autre dimension lorsqu’une personne vous explique son geste ou sa création. Nous cherchons avec vous les expériences qui correspondent à vos centres d’intérêt, en respectant les usages et le temps des personnes qui vous accueillent.',
+    link_text: 'Découvrir les rencontres d’artisans',
+    link_url: '/rencontres-artisans'
+  },
+  {
+    theme_id: 'saveurs',
+    eyebrow: 'DÉCOUVRIR AUSSI PAR LE GOÛT',
+    title: 'À table, un autre récit du lieu.',
+    desc1: 'Le riz, les légumes, le poisson et les pousses de bambou reviennent dans les cuisines locales. Dans certains secteurs himalayens, les momos et la thukpa offrent d’autres saveurs : les habitudes changent sensiblement d’une vallée à l’autre.',
+    desc2: 'Nous précisons vos préférences avant de proposer une dégustation : plats végétariens, saveurs douces ou plus relevées, repas simple ou découverte commentée. Le plaisir de la table doit rester une pause agréable dans le voyage.',
+    link_text: '',
+    link_url: ''
+  },
+  {
+    theme_id: 'fetes',
+    eyebrow: 'LES TEMPS FORTS DU CALENDRIER',
+    title: 'Fêtes et traditions vivantes.',
+    desc1: 'Losar, Dree, Mopin et Solung appartiennent à des traditions distinctes. Choisir une fête suppose donc de choisir aussi une vallée et une communauté. Les dates et les conditions d’accueil doivent être confirmées avant d’organiser une visite.',
+    desc2: 'Une célébration se prépare avec son contexte, son calendrier et ses conditions d’accueil. Nous confirmons ces éléments avant d’en faire une étape du séjour. Les pratiques religieuses, la vie des quartiers et les possibilités de photographie demandent une attention particulière.',
+    link_text: 'Explorer les inspirations culturelles',
+    link_url: '/inspirations'
+  }
+];
+
 function getRegionDefaultThemes(region) {
+  if (region === 'mizoram') {
+    return MANIPUR_DEFAULT_THEMES;
+  }
+  if (region === 'manipur') {
+    return MANIPUR_DEFAULT_THEMES;
+  }
+  if (region === 'nagaland') {
+    return NAGALAND_DEFAULT_THEMES;
+  }
+  if (region === 'arunachal-pradesh') {
+    return ARUNACHAL_PRADESH_DEFAULT_THEMES;
+  }
+  if (region === 'assam') {
+    return ASSAM_DEFAULT_THEMES;
+  }
+  if (region === 'meghalaya') {
+    return MEGHALAYA_DEFAULT_THEMES;
+  }
   if (region === 'gujarat') {
     return GUJARAT_DEFAULT_THEMES;
   }
@@ -7031,7 +7626,71 @@ const GUJARAT_DEFAULT_PREPARATION = {
   art2_link_url: '/creer-mon-voyage'
 };
 
+
+const ASSAM_DEFAULT_PREPARATION = {
+  eyebrow: 'VOTRE VOYAGE, À VOTRE RYTHME',
+  title: 'Les repères pour préparer.',
+  art1_title: 'Choisir la période',
+  art1_desc1: 'De novembre à mars comme première piste ; confirmer séparément l’ouverture des réserves et les traversées.',
+  art1_desc2: 'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+  art1_link_text: 'Comprendre les saisons',
+  art1_link_url: '/quand-partir-inde',
+  art2_title: 'Dessiner le parcours',
+  art2_desc1: 'Choisir un parc et une zone culturelle. Prévoir les nuits près des lieux visités afin de limiter les allers-retours depuis Guwahati.',
+  art2_desc2: 'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+  art2_link_text: 'Parlons de votre voyage',
+  art2_link_url: '/creer-mon-voyage'
+};
+
+const MEGHALAYA_DEFAULT_PREPARATION = {
+  eyebrow: 'VOTRE VOYAGE, À VOTRE RYTHME',
+  title: 'Les repères pour préparer.',
+  art1_title: 'Choisir la période',
+  art1_desc1: 'L’automne et la saison fraîche sont des pistes pour marcher ; la mousson transforme fortement les paysages et les accès.',
+  art1_desc2: 'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+  art1_link_text: 'Comprendre les saisons',
+  art1_link_url: '/quand-partir-inde',
+  art2_title: 'Dessiner le parcours',
+  art2_desc1: 'Prévoir une base à Shillong et une autre près des marches choisies. Adapter les journées au dénivelé et éviter d’ajouter Dawki comme simple aller-retour pressé.',
+  art2_desc2: 'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+  art2_link_text: 'Parlons de votre voyage',
+  art2_link_url: '/creer-mon-voyage'
+};
+
+const ARUNACHAL_PRADESH_DEFAULT_PREPARATION = {
+  eyebrow: 'VOTRE VOYAGE, À VOTRE RYTHME',
+  title: 'Les repères pour préparer.',
+  art1_title: 'Choisir la période',
+  art1_desc1: 'Le printemps et l’automne sont des points de départ à discuter selon la vallée et l’état des routes.',
+  art1_desc2: 'La période se précise une fois vos étapes choisies. Les festivals, la météo et les ouvertures des sites peuvent modifier le programme.',
+  art1_link_text: 'Comprendre les saisons',
+  art1_link_url: '/quand-partir-inde',
+  art2_title: 'Dessiner le parcours',
+  art2_desc1: 'Faire vérifier les autorisations, les conditions d’accès et la faisabilité des étapes avant toute réservation. Garder une marge pour les trajets en montagne.',
+  art2_desc2: 'Les visites présentées sont des pistes, pas un programme imposé. Nous vérifions les liaisons et adaptons les étapes à votre durée, à vos envies et à votre rythme.',
+  art2_link_text: 'Parlons de votre voyage',
+  art2_link_url: '/creer-mon-voyage'
+};
+
 function getRegionDefaultPreparation(region) {
+  if (region === 'mizoram') {
+    return MANIPUR_DEFAULT_PREPARATION;
+  }
+  if (region === 'manipur') {
+    return MANIPUR_DEFAULT_PREPARATION;
+  }
+  if (region === 'nagaland') {
+    return NAGALAND_DEFAULT_PREPARATION;
+  }
+  if (region === 'arunachal-pradesh') {
+    return ARUNACHAL_PRADESH_DEFAULT_PREPARATION;
+  }
+  if (region === 'assam') {
+    return ASSAM_DEFAULT_PREPARATION;
+  }
+  if (region === 'meghalaya') {
+    return MEGHALAYA_DEFAULT_PREPARATION;
+  }
   if (region === 'gujarat') {
     return GUJARAT_DEFAULT_PREPARATION;
   }
@@ -7260,7 +7919,53 @@ const GUJARAT_DEFAULT_QUESTIONS = {
   q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
 };
 
+
+const ASSAM_DEFAULT_QUESTIONS = {
+  eyebrow: 'POUR PRÉCISER VOS ENVIES',
+  title: 'Deux questions avant de partir.',
+  q1_title: 'Quelles étapes choisir pour une première découverte ?',
+  q1_desc: 'Guwahati et Sivasagar et l’héritage ahom proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+  q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+  q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+};
+
+const MEGHALAYA_DEFAULT_QUESTIONS = {
+  eyebrow: 'POUR PRÉCISER VOS ENVIES',
+  title: 'Deux questions avant de partir.',
+  q1_title: 'Quelles étapes choisir pour une première découverte ?',
+  q1_desc: 'Shillong et Sohra proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+  q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+  q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+};
+
+const ARUNACHAL_PRADESH_DEFAULT_QUESTIONS = {
+  eyebrow: 'POUR PRÉCISER VOS ENVIES',
+  title: 'Deux questions avant de partir.',
+  q1_title: 'Quelles étapes choisir pour une première découverte ?',
+  q1_desc: 'Tawang et Itanagar proposent des approches complémentaires. Le choix dépend de ce que vous souhaitez comprendre : patrimoine, vie quotidienne, paysages ou traditions. Nous commençons par vos priorités, puis vérifions les trajets avant de définir le nombre d’étapes.',
+  q2_title: 'Faut-il suivre exactement les lieux de ce guide ?',
+  q2_desc: 'Ces lieux sont des points de départ. Vous pouvez approfondir une seule région, consacrer davantage de temps à une rencontre ou garder des journées plus libres. La durée se décide avec les distances réelles et votre rythme, pour que chaque étape trouve sa place.'
+};
+
 function getRegionDefaultQuestions(region) {
+  if (region === 'mizoram') {
+    return MANIPUR_DEFAULT_QUESTIONS;
+  }
+  if (region === 'manipur') {
+    return MANIPUR_DEFAULT_QUESTIONS;
+  }
+  if (region === 'nagaland') {
+    return NAGALAND_DEFAULT_QUESTIONS;
+  }
+  if (region === 'arunachal-pradesh') {
+    return ARUNACHAL_PRADESH_DEFAULT_QUESTIONS;
+  }
+  if (region === 'assam') {
+    return ASSAM_DEFAULT_QUESTIONS;
+  }
+  if (region === 'meghalaya') {
+    return MEGHALAYA_DEFAULT_QUESTIONS;
+  }
   if (region === 'gujarat') {
     return GUJARAT_DEFAULT_QUESTIONS;
   }
@@ -7755,7 +8460,95 @@ const GUJARAT_DEFAULT_MORE = {
   source5_url: 'https://www.incredibleindia.gov.in/en/gujarat/vadodara'
 };
 
+
+const ASSAM_DEFAULT_MORE = {
+  eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+  title: 'D’autres visages de l’Inde.',
+  nav1_text: 'Arunachal Pradesh',
+  nav1_url: '/destination-arunachal-pradesh',
+  nav2_text: 'Bihar',
+  nav2_url: '/destination-bihar',
+  nav3_text: 'Revenir à la carte',
+  nav3_url: '/destinations',
+  description:
+    'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+  source1_text: 'Assam · vue d’ensemble',
+  source1_url: 'https://www.incredibleindia.gov.in/en/assam',
+  source2_text: 'Guwahati, sur le Brahmapoutre',
+  source2_url: 'https://www.incredibleindia.gov.in/en/assam/guwahati',
+  source3_text: 'Dibrugarh, au pays du thé',
+  source3_url: 'https://www.incredibleindia.gov.in/en/assam/dibrugarh',
+  source4_text: 'Sivasagar et l’héritage ahom',
+  source4_url: 'https://www.incredibleindia.gov.in/en/assam/sivasagar',
+  source5_text: 'Tezpur, le fleuve et les récits anciens',
+  source5_url: 'https://www.incredibleindia.gov.in/en/assam/tezpur'
+};
+
+const MEGHALAYA_DEFAULT_MORE = {
+  eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+  title: 'D’autres visages de l’Inde.',
+  nav1_text: 'Manipur',
+  nav1_url: '/destination-manipur',
+  nav2_text: 'Mizoram',
+  nav2_url: '/destination-mizoram',
+  nav3_text: 'Revenir à la carte',
+  nav3_url: '/destinations',
+  description:
+    'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+  source1_text: 'Meghalaya · vue d’ensemble',
+  source1_url: 'https://www.incredibleindia.gov.in/en/meghalaya',
+  source2_text: 'Shillong, une ville de collines',
+  source2_url: 'https://www.incredibleindia.gov.in/en/meghalaya/shillong',
+  source3_text: 'Sohra, les paysages façonnés par la pluie',
+  source3_url: 'https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee',
+  source4_text: 'Les ponts de racines vivantes',
+  source4_url: 'https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee/double-decker-living-root-bridge',
+  source5_text: 'Le Don Bosco Museum, comprendre le nord-est',
+  source5_url: 'https://www.incredibleindia.gov.in/en/meghalaya/shillong/don-bosco-museum'
+};
+
+const ARUNACHAL_PRADESH_DEFAULT_MORE = {
+  eyebrow: 'POURSUIVRE LA DÉCOUVERTE',
+  title: 'D’autres visages de l’Inde.',
+  nav1_text: 'Andhra Pradesh',
+  nav1_url: '/destination-andhra-pradesh',
+  nav2_text: 'Assam',
+  nav2_url: '/destination-assam',
+  nav3_text: 'Revenir à la carte',
+  nav3_url: '/destinations',
+  description:
+    'Pour approfondir : informations du portail officiel Incredible India, ministère du Tourisme indien. Les descriptions de ce guide sont rédigées en français par Indeora à partir de repères factuels ; les conditions d’accès et les calendriers sont à confirmer avant le départ.',
+  source1_text: 'Arunachal Pradesh · vue d’ensemble',
+  source1_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh',
+  source2_text: 'Tawang, un paysage de monastères',
+  source2_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/tawang',
+  source3_text: 'Mechuka, la vallée du Siyom',
+  source3_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/mechuka',
+  source4_text: 'Itanagar, une porte d’entrée culturelle',
+  source4_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/itanagar',
+  source5_text: 'Ziro, les rizières et les villages apatani',
+  source5_url: 'https://www.incredibleindia.gov.in/en/arunachal-pradesh/ziro'
+};
+
 function getRegionDefaultMore(region) {
+  if (region === 'mizoram') {
+    return MIZORAM_DEFAULT_MORE;
+  }
+  if (region === 'manipur') {
+    return MANIPUR_DEFAULT_MORE;
+  }
+  if (region === 'nagaland') {
+    return NAGALAND_DEFAULT_MORE;
+  }
+  if (region === 'arunachal-pradesh') {
+    return ARUNACHAL_PRADESH_DEFAULT_MORE;
+  }
+  if (region === 'assam') {
+    return ASSAM_DEFAULT_MORE;
+  }
+  if (region === 'meghalaya') {
+    return MEGHALAYA_DEFAULT_MORE;
+  }
   if (region === 'gujarat') {
     return GUJARAT_DEFAULT_MORE;
   }
@@ -7965,7 +8758,50 @@ const GUJARAT_DEFAULT_CTA = {
   button_url: '/creer-mon-voyage'
 };
 
+
+const ASSAM_DEFAULT_CTA = {
+  eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+  title: 'Et si l’Assam devenait votre prochain voyage ?',
+  description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+  button_text: 'PARLONS DE VOTRE VOYAGE',
+  button_url: '/creer-mon-voyage'
+};
+
+const MEGHALAYA_DEFAULT_CTA = {
+  eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+  title: 'Et si le Meghalaya devenait votre prochain voyage ?',
+  description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+  button_text: 'PARLONS DE VOTRE VOYAGE',
+  button_url: '/creer-mon-voyage'
+};
+
+const ARUNACHAL_PRADESH_DEFAULT_CTA = {
+  eyebrow: 'IMAGINONS LA SUITE ENSEMBLE',
+  title: 'Et si l’Arunachal Pradesh devenait votre prochain voyage ?',
+  description: 'Vos dates, vos envies et votre rythme. Nous construisons le voyage autour de vous.',
+  button_text: 'PARLONS DE VOTRE VOYAGE',
+  button_url: '/creer-mon-voyage'
+};
+
 function getRegionDefaultCta(region) {
+  if (region === 'mizoram') {
+    return MIZORAM_DEFAULT_CTA;
+  }
+  if (region === 'manipur') {
+    return MANIPUR_DEFAULT_CTA;
+  }
+  if (region === 'nagaland') {
+    return NAGALAND_DEFAULT_CTA;
+  }
+  if (region === 'arunachal-pradesh') {
+    return ARUNACHAL_PRADESH_DEFAULT_CTA;
+  }
+  if (region === 'assam') {
+    return ASSAM_DEFAULT_CTA;
+  }
+  if (region === 'meghalaya') {
+    return MEGHALAYA_DEFAULT_CTA;
+  }
   if (region === 'gujarat') {
     return GUJARAT_DEFAULT_CTA;
   }
@@ -8048,6 +8884,31 @@ function getRegionDefaultWhy(region) {
 }
 
 const REGION_HERO_DEFAULTS = {
+  'mizoram': {
+    eyebrow: 'MIZORAM',
+    caption: 'Aizawl, une ville sur les collines',
+    creditLabel: 'Crédit photo',
+    bgImage: '/state-hero-mizoram-1600.webp'
+  },
+  'manipur': {
+    eyebrow: 'MANIPUR',
+    caption: 'Le lac Loktak',
+    creditLabel: 'Crédit photo',
+    bgImage: '/state-hero-manipur-1600.webp'
+  },
+  'nagaland': {
+    eyebrow: 'Nagaland',
+    caption: 'Les paysages de la vallée de Dzükou',
+    creditLabel: 'Crédit photo',
+    bgImage: '/state-hero-nagaland-1600.webp'
+  },
+  'arunachal-pradesh': {
+    eyebrow: 'Arunachal Pradesh',
+    caption: 'Le monastère de Tawang',
+    creditLabel: 'Crédit photo',
+    bgImage: '/state-hero-arunachal-pradesh-1600.webp'
+  },
+
   rajasthan: {
     eyebrow: 'RAJASTHAN',
     caption: 'Le fort d’Amber, près de Jaipur',
@@ -8174,6 +9035,103 @@ function getRegionDefaultHero(region) {
 }
 
 const REGION_GUIDE_DEFAULTS = {
+  'mizoram': {
+    title: 'Mizoram',
+    tagline: 'Des crêtes habitées et une culture de montagne.',
+    description: 'Au Mizoram, les routes et les crêtes donnent le rythme du voyage. Une découverte courte gagne à rester autour d’une ou deux bases, avec des rencontres préparées plutôt qu’une traversée rapide de l’État.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-mizoram-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'Le Mizoram se découvre entre villes de crête, vallées agricoles et villages. Aizawl, Champhai et Serchhip proposent trois regards sur ces paysages ; les récits des habitants aident à comprendre les liens entre relief, mémoire et vie quotidienne.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-mizoram-960.webp',
+    storyImageCaption: 'Champhai et les collines du Mizoram',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+  'manipur': {
+    title: 'Manipur',
+    tagline: 'Lac, arts de scène et cultures de la vallée.',
+    description: 'Le Manipur possède un patrimoine propre qui ne se réduit pas à une étape du Nord-Est. Toute idée de séjour doit cependant être évaluée à partir de la situation locale au moment du départ, avant de construire un programme.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-manipur-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'À Imphal, Kangla conserve la mémoire des souverains meitei. Les sanctuaires, les marchés et les paysages de la vallée permettent d’aborder d’autres aspects du Manipur, dont les traditions méritent une présentation nuancée.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-manipur-960.webp',
+    storyImageCaption: 'Kangla, à Imphal',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+  'nagaland': {
+    title: 'Nagaland',
+    tagline: 'Tissages, villages et mémoires du Nord-Est.',
+    description: 'Le Nagaland rassemble plusieurs communautés, langues et traditions. Un voyage attentif évite de les confondre et laisse le guide situer les objets, les vêtements et les récits dans leur contexte.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-nagaland-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'Les communautés naga possèdent des traditions distinctes. Kohima porte aussi la mémoire de la Seconde Guerre mondiale, tandis que Dimapur conserve des vestiges kachari. Ces lectures du passé complètent la découverte des villages et des paysages.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-nagaland-960.webp',
+    storyImageCaption: 'Le village de Khonoma',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+  'arunachal-pradesh': {
+    title: 'Arunachal Pradesh',
+    tagline: 'Monastères et vallées aux confins de l’Himalaya.',
+    description: 'Les distances, les reliefs et la diversité des communautés empêchent de résumer l’Arunachal à une seule route. Tawang, Ziro et les forêts orientales correspondent à des voyages différents : mieux vaut choisir une zone et lui laisser du temps.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-arunachal-pradesh-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'L’Arunachal se découvre à travers plusieurs vallées et communautés, dont les histoires ne se confondent pas. Les monastères de Tawang, les vestiges de Malinithan et les paysages forestiers montrent différentes facettes de cette région himalayenne.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-arunachal-pradesh-960.webp',
+    storyImageCaption: 'La vallée de Mechuka',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+
   rajasthan: {
     title: 'Rajasthan',
     tagline: 'Palais, villes peintes et routes du désert.',
@@ -8629,6 +9587,78 @@ const REGION_GUIDE_DEFAULTS = {
     storyImageCaption: 'Les paysages salins du Rann de Kutch',
     placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
     placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+  assam: {
+    title: 'Assam',
+    tagline: 'Le Brahmapoutre, le thé et les îles vivantes.',
+    description: 'L’Assam s’organise autour du Brahmapoutre : ses villes, ses cultures de thé, ses îles et ses réserves naturelles. Un parcours peut réunir patrimoine vivant et nature sans multiplier les longues traversées.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-assam-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'Le Brahmapoutre relie les villes, les terres agricoles et les paysages de l’Assam. À Sivasagar, les monuments des souverains Ahom rappellent une histoire propre à la région ; à Guwahati, les lieux de culte donnent un autre éclairage sur la vie du fleuve.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-assam-960.webp',
+    storyImageCaption: 'Rang Ghar, à Sivasagar',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+  mizoram: {
+    title: 'Manipur',
+    tagline: 'Lac, arts de scène et cultures de la vallée.',
+    description: 'Le Manipur possède un patrimoine propre qui ne se réduit pas à une étape du Nord-Est. Toute idée de séjour doit cependant être évaluée à partir de la situation locale au moment du départ, avant de construire un programme.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-mizoram-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'À Imphal, Kangla conserve la mémoire des souverains meitei. Les sanctuaires, les marchés et les paysages de la vallée permettent d’aborder d’autres aspects du Manipur, dont les traditions méritent une présentation nuancée.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-manipur-960.webp',
+    storyImageCaption: 'Kangla, à Imphal',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
+  },
+  meghalaya: {
+    title: 'Meghalaya',
+    tagline: 'Collines, ponts vivants et villages du Nord-Est.',
+    description: 'Le Meghalaya demande de choisir entre le plaisir de la route et le temps de la marche. Les communautés khasi, jaintia et garo possèdent des traditions distinctes ; les villages et ponts de racines se découvrent avec cette diversité en tête.',
+    breadcrumb: 'Toutes les destinations',
+    eyebrow: 'État de l’Inde',
+    exploreLink: 'Explorer cette destination',
+    mapImage: '',
+    nav1: 'Histoire',
+    nav2: 'Lieux à découvrir',
+    nav3: 'Arts & métiers',
+    nav4: 'À table',
+    nav5: 'Fêtes',
+    nav6: 'Votre voyage',
+    navImage: '/state-hero-meghalaya-1600.webp',
+    storyEyebrow: 'COMPRENDRE LE TERRITOIRE',
+    storyTitle: 'Une histoire, plusieurs regards.',
+    storyDesc1: 'Le Meghalaya rassemble notamment les cultures khasi, jaintia et garo. Ses collines, ses cascades et ses paysages façonnés par la pluie invitent à relier la découverte de la nature à celle des communautés qui y vivent.',
+    storyDesc2: 'Un monument devient plus lisible lorsqu’on connaît son rôle et les personnes qui l’ont fréquenté. Nos visites privilégient ces explications, avec du temps pour regarder les détails et poser vos questions.',
+    storyImage: '/state-editorial-meghalaya-960.webp',
+    storyImageCaption: 'Un pont de racines vivantes du Meghalaya',
+    placesEyebrow: 'DES ÉTAPES À CHOISIR SELON VOS ENVIES',
+    placesTitle: 'Les lieux, leurs histoires et votre regard.'
   }
 };
 
@@ -8779,6 +9809,8 @@ export default function RegionAdminPage() {
             storyDesc1: parsed.storyDesc1 || def.storyDesc1,
             storyDesc2: parsed.storyDesc2 || def.storyDesc2,
             storyImage: parsed.storyImage || def.storyImage,
+            storyImageWidth: parsed.storyImageWidth || def.storyImageWidth || '',
+            storyImageHeight: parsed.storyImageHeight || def.storyImageHeight || '',
             storyImageCaption: parsed.storyImageCaption || def.storyImageCaption,
             placesEyebrow: parsed.placesEyebrow || def.placesEyebrow,
             placesTitle: parsed.placesTitle || def.placesTitle
@@ -8881,7 +9913,7 @@ export default function RegionAdminPage() {
     const formData = new FormData();
     formData.append('logo', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         setHeroImage(data.url);
@@ -8901,7 +9933,7 @@ export default function RegionAdminPage() {
     const formData = new FormData();
     formData.append('logo', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         setGuideData(prev => ({ ...prev, mapImage: data.url }));
@@ -8921,7 +9953,7 @@ export default function RegionAdminPage() {
     const formData = new FormData();
     formData.append('logo', file);
     try {
-      const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         setGuideData(prev => ({ ...prev, navImage: data.url }));
@@ -9320,6 +10352,11 @@ const savePlace3 = async () => {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const resetAllPlaces = () => {
+    setPlacesData(getRegionDefaultPlaces(region));
+    setMessage('');
   };
   const resetCulture = () => {
     const defaultThemes = getRegionDefaultThemes(region);
@@ -10141,7 +11178,7 @@ const savePlace3 = async () => {
     const formData = new FormData();
     formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/destinations/upload-image', { method: 'POST', body: formData });
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
       const data = await res.json();
       if (data.success) {
         setWhyData(prev => ({ ...prev, [`box${boxIndex}_img`]: data.url }));
@@ -10418,7 +11455,7 @@ const savePlace3 = async () => {
                       const formData = new FormData();
                       formData.append('logo', file);
                       try {
-                        const res = await fetch('/api/admin/settings/upload-logo', { method: 'POST', body: formData });
+                        const res = await fetch('/api/admin/upload-image', { method: 'POST', body: formData });
                         const data = await res.json();
                         if (data.success) {
                           setGuideData(prev => ({ ...prev, storyImage: data.url }));
@@ -10437,6 +11474,28 @@ const savePlace3 = async () => {
                         <img src={guideData.storyImage || getRegionDefaultGuide(region).storyImage} alt="Story Preview" className="h-40 w-auto object-cover rounded-lg shadow-sm border" />
                       </div>
                     )}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Image Width (Size)</label>
+                        <input
+                          type="text"
+                          value={guideData.storyImageWidth || ''}
+                          onChange={e => setGuideData(prev => ({...prev, storyImageWidth: e.target.value}))}
+                          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"
+                          placeholder="e.g. 100%, 450px, 350px (default: 100%)"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Image Height (Size)</label>
+                        <input
+                          type="text"
+                          value={guideData.storyImageHeight || ''}
+                          onChange={e => setGuideData(prev => ({...prev, storyImageHeight: e.target.value}))}
+                          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-gray-900"
+                          placeholder="e.g. auto, 380px, 450px (default: auto)"
+                        />
+                      </div>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Image Caption</label>
@@ -10463,6 +11522,8 @@ const savePlace3 = async () => {
         storyDesc1: def.storyDesc1,
         storyDesc2: def.storyDesc2,
         storyImage: def.storyImage,
+        storyImageWidth: def.storyImageWidth || '',
+        storyImageHeight: def.storyImageHeight || '',
         storyImageCaption: def.storyImageCaption
       }));
       setMessage('');
@@ -10634,6 +11695,7 @@ const savePlace3 = async () => {
             <div className="flex gap-4">
               <button type="button" onClick={() => setPlacesData([...placesData, { place_number: '', place_name: '', description1: '', description2: '', link_text: '', link_url: '' }])} className="px-6 py-3 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300 transition">Add Place</button>
               <button type="submit" disabled={isSaving} className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">Save Places</button>
+              <button type="button" disabled={isSaving} onClick={resetAllPlaces} className="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700 disabled:opacity-50">Reset All Places</button>
             </div>
           {renderThemePanel('places', 'Places to Visit')}
           </form>

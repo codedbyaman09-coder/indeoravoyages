@@ -1,0 +1,10 @@
+import { FooterAdminController } from '../../../../../backend/controllers/footerController.js';
+
+export async function GET() {
+  return FooterAdminController.getPrepare();
+}
+
+export async function POST(request) {
+  return FooterAdminController.updatePrepare(request);
+}
+

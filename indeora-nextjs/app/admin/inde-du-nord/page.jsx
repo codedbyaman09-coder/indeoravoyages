@@ -347,7 +347,7 @@ const DEFAULT_WHY_THEME = {
 
 const DEFAULT_CARD_THEME_ITEM = {
   card: { backgroundColor: 'transparent', margin: '0px', padding: '0px', border: '0px', borderRadius: '0px', width: '100%', maxWidth: 'none', height: 'auto' },
-  image: { width: '100%', height: '300px', objectFit: 'cover', objectPosition: 'center', borderRadius: '0px', margin: '0px', padding: '0px' },
+  image: { width: '100%', height: '350px', objectFit: 'cover', objectPosition: 'center', borderRadius: '0px', margin: '0px', padding: '0px' },
   content: { backgroundColor: 'transparent', margin: '0px', padding: '19px 0 23px', borderBottom: '1px solid #d8d5c9' },
   eyebrow: { color: '#a8762e', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: "'DM Sans', sans-serif", textAlign: 'left', textTransform: 'uppercase', letterSpacing: 'normal', lineHeight: '1.6', margin: '0 0 11px', padding: '0px' },
   title: { color: '#123f35', backgroundColor: '', fontSize: '29px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', textTransform: 'none', letterSpacing: 'normal', lineHeight: '1.2', margin: '0 0 14px', padding: '0px' },
@@ -746,7 +746,7 @@ export default function AdminIndeDuNordPage() {
     const formData = new FormData();
     formData.append('image', file);
     try {
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
@@ -1922,6 +1922,51 @@ export default function AdminIndeDuNordPage() {
                     />
                     {card.image && <img src={card.image} alt={card.title} className="h-24 mt-2 object-cover rounded shadow-sm" />}
                   </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-3 border-t">
+                  <button
+                    type="button"
+                    disabled={savingCards}
+                    onClick={() => saveSection('page_inde_du_nord_cards', cardsData, setSavingCards)}
+                    className="px-5 py-2 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm"
+                  >
+                    {savingCards ? 'Enregistrement...' : `Enregistrer Carte #${idx + 1}`}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingCards}
+                    onClick={() => {
+                      const newCards = [...cardsData];
+                      newCards[idx] = { ...DEFAULT_CARDS[idx] };
+                      setCardsData(newCards);
+                      saveSection('page_inde_du_nord_cards', newCards, setSavingCards);
+                    }}
+                    className="px-5 py-2 border rounded-lg hover:bg-gray-100 text-gray-700 font-semibold text-sm disabled:opacity-50"
+                  >
+                    Réinitialiser Carte #{idx + 1}
+                  </button>
+                  {idx === 0 ? (
+                    <Link
+                      href="/admin/inde-du-nord/rajasthan"
+                      className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg transition text-sm flex items-center gap-1.5 shadow-sm"
+                    >
+                      <span>Modifier la page Rajasthan</span>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/admin/rajasthan-rural"
+                      className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg transition text-sm flex items-center gap-1.5 shadow-sm"
+                    >
+                      <span>Modifier la page Rajasthan Rural</span>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </Link>
+                  )}
                 </div>
 
                 {/* Carte #{idx + 1} Theme & Styling */}

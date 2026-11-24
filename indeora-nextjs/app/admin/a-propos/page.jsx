@@ -103,52 +103,35 @@ const DEFAULT_POSTAGE_THEME = {
 };
 
 const DEFAULT_VIE_LOCALE = {
-  mission_eyebrow: "NOTRE MISSION",
-  mission_title: "Vous rapprocher de l’Inde.\nVous laisser la liberté\nde la vivre.",
-  mission_desc: "Créer des voyages privés qui associent découverte, rencontres et sérénité. Vous accompagner avec attention, tout en laissant une place à votre curiosité et à votre rythme.",
-  mission_scroll_text: "FAITES DÉFILER POUR DÉCOUVRIR LA SUITE",
+  // 1. Notre Équipe (Fond sombre gauche)
+  team_eyebrow: "NOTRE ÉQUIPE · INDEORA VOYAGES",
+  team_title: "Une agence\nfranco-indienne.\nUne Inde à vivre.",
 
-  voyageurs_eyebrow: "POUR NOS VOYAGEURS",
-  voyageurs_title: "Partir en confiance.\nVoyager à votre rythme.",
-  voyageurs_desc: "Vous offrir une préparation attentive, des interlocuteurs identifiés et une organisation pensée sur place. Vous aider à comprendre votre parcours avant le départ et rester présents pendant votre séjour.",
-  voyageurs_link_text: "Parlons de vos envies",
-  voyageurs_link_url: "/creer-mon-voyage",
-  voyageurs_image: "/artisan-reference-opt-946.webp",
-  voyageurs_image_alt: "Artisan imprimeur sur textile en Inde",
+  // 2. Deux cultures (Bloc blanc droite)
+  culture_title: "Deux cultures.\nUne même attention.",
+  culture_p1: "Nous vivons en Inde. Nous échangeons en français. Nous imaginons votre voyage avec vous.",
+  culture_p2: "Indeora Voyages est une agence locale basée au Rajasthan, dédiée aux voyageurs francophones. Notre travail consiste à faire le lien entre vos envies et les réalités du terrain : choisir les régions, accorder les étapes à votre rythme et préparer les détails qui vous permettent de profiter du voyage.",
+  culture_p3: "Découvrir l’Inde peut susciter autant d’enthousiasme que de questions. Comment se déplacer ? Quelles distances prévoir ? Avec qui visiter ? Où prendre le temps de s’arrêter ?",
+  culture_p4: "Nous vous accompagnons dans ces choix, en français, avec une connaissance vécue du pays. Notre regard franco-indien nous aide à expliquer les différences, à anticiper les besoins et à construire un dialogue simple, dès les premiers échanges.",
 
-  accueillent_eyebrow: "POUR LES PERSONNES QUI VOUS ACCUEILLENT",
-  accueillent_title: "Des rencontres\nqui respectent\nceux qui les rendent\npossibles.",
-  accueillent_desc: "Travailler avec les partenaires locaux, considérer leurs savoir-faire et préparer des expériences respectueuses des personnes, des traditions et des lieux.",
-  accueillent_link_text: "Découvrir notre esprit",
-  accueillent_link_url: "/esprit-indeora",
-  accueillent_image: "/yoga-original.png",
-  accueillent_image_alt: "Des rencontres respectueuses en Inde",
+  // 3. Notre Histoire + Photo Ladakh
+  histoire_eyebrow: "NOTRE HISTOIRE",
+  histoire_title: "Depuis 2012,\nune histoire de rencontres.",
+  histoire_p1: "L’histoire d’Indeora est liée au parcours de Vishnu, qui travaille dans le tourisme depuis 2012. Des années de guidage, de voyages et de rencontres ont nourri une conviction : un itinéraire réussi ne se mesure pas seulement au nombre de lieux visités.",
+  histoire_p2: "Il se reconnaît aussi à une conversation, à une découverte inattendue et au sentiment d’avoir trouvé sa place, le temps d’un voyage.",
+  histoire_image: "/ladakh-opt-1600.webp",
+  histoire_image_alt: "Photographie au Ladakh",
 
-  vishnu_role: "FONDATEUR · GUIDE FRANCOPHONE",
-  vishnu_title: "Bonjour,\nje suis Vishnu.",
-  vishnu_desc1: "J’ai grandi au Rajasthan et je travaille dans le tourisme depuis 2012. Ma formation en beaux-arts nourrit mon regard sur les paysages, l’architecture et les gestes des artisans.",
-  vishnu_desc2: "J’ai également vécu en France et voyagé dans plusieurs pays. Ces expériences m’ont appris à relier deux cultures : comprendre les attentes des voyageurs francophones et leur donner les clés pour découvrir l’Inde.",
-  vishnu_desc3: "Chez Indeora, je participe personnellement à la conception des itinéraires. J’aime partager les lieux que vous rêvez de voir, mais aussi ceux qui prennent tout leur sens grâce à une rencontre.",
-  vishnu_link_text: "Échanger avec notre équipe",
-  vishnu_link_url: "/creer-mon-voyage",
-  vishnu_monogram: "VS",
-  vishnu_image: "",
-  vishnu_image_alt: "Vishnu",
-
-  xavier_role: "FRANCE · RELATION VOYAGEURS",
-  xavier_title: "Bonjour,\nje suis Xavier.",
-  xavier_desc1: "Depuis la France, Xavier facilite les échanges avec les voyageurs francophones. Il vous accompagne dans vos questions et dans la préparation de votre séjour.",
-  xavier_desc2: "Son expérience complète celle de l’équipe en Inde : un dialogue en français, votre interlocuteur et la préparation de votre voyage.",
-  xavier_monogram: "X",
-  xavier_image: "",
-  xavier_image_alt: "Xavier",
-
-  shiv_role: "INDE · SUIVI DES DOSSIERS",
-  shiv_title: "Bonjour,\nje suis Shiv Lal.",
-  shiv_desc1: "Shiv Lal participe au suivi comptable et aux réservations. Il accompagne la gestion des dossiers et la coordination des prestations retenues.",
-  shiv_desc2: "Son travail en coulisses contribue à une préparation suivie et cohérente.",
-  shiv_image: "/state-editorial-rajasthan-960.webp",
-  shiv_image_alt: "Shiv Lal - Inde suivi des dossiers"
+  // 4. Notre Façon de Travailler + Photo Fort Mehrangarh + Lien
+  travail_image: "/state-editorial-rajasthan-960.webp",
+  travail_image_alt: "Fort de Mehrangarh à Jodhpur",
+  travail_eyebrow: "NOTRE FAÇON DE TRAVAILLER",
+  travail_title: "Le sur-mesure\ncommence par l’écoute.",
+  travail_intro: "Avant de proposer des étapes, nous cherchons à comprendre votre façon de voyager.",
+  travail_p1: "Un premier séjour, un voyage en famille, une envie de nature ou de culture : chaque projet demande des choix différents. Nous ajustons les trajets, les hébergements, les visites et les moments libres autour de ce qui compte pour vous.",
+  travail_p2: "Nous vous expliquons aussi les contraintes. Vous pouvez ainsi choisir votre parcours avec des repères clairs.",
+  travail_link_text: "Imaginer votre voyage",
+  travail_link_url: "/creer-mon-voyage"
 };
 
 const DEFAULT_VIE_LOCALE_THEME = {
@@ -808,9 +791,9 @@ export default function AdminAProposPage() {
         <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-200 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-200">
             <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-1">3. Séquence Déroulante Sombre (6 Panneaux)</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-1">3. Notre Équipe & Façon de Travailler (Séquence A Propos)</h2>
               <p className="text-xs text-gray-500">
-                Ces panneaux défilent un par un en plein écran avec fond orbital sombre sur <code>/a-propos</code>.
+                Gérez les blocs de présentation de l’équipe, notre histoire et notre façon de travailler sur <code>/a-propos</code>.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -848,609 +831,263 @@ export default function AdminAProposPage() {
             </div>
           </div>
 
-            {/* PANEL 0: NOTRE MISSION */}
+            {/* BLOC 1 : NOTRE ÉQUIPE */}
             <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Écran 1 (Centré)</span>
-              <h3 className="text-base font-bold text-gray-900">Notre Mission</h3>
+              <span className="inline-block px-2.5 py-0.5 bg-gray-800 text-white text-xs font-semibold rounded">Bloc 1 : Notre Équipe (Fond sombre gauche)</span>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Sur-titre</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Sur-titre (Eyebrow)</label>
                   <input
                     type="text"
-                    value={vieLocaleData.mission_eyebrow || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, mission_eyebrow: e.target.value })}
+                    value={vieLocaleData.team_eyebrow || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, team_eyebrow: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Message de défilement</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.mission_scroll_text || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, mission_scroll_text: e.target.value })}
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre principal (H1)</label>
+                  <textarea
+                    rows="3"
+                    value={vieLocaleData.team_title || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, team_title: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
+                  ></textarea>
                 </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Titre principal</label>
-                <textarea
-                  rows="2"
-                  value={vieLocaleData.mission_title || ''}
-                  onChange={(e) => setVieLocaleData({ ...vieLocaleData, mission_title: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                ></textarea>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Description</label>
-                <textarea
-                  rows="2"
-                  value={vieLocaleData.mission_desc || ''}
-                  onChange={(e) => setVieLocaleData({ ...vieLocaleData, mission_desc: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                ></textarea>
               </div>
             </div>
 
-            {/* PANEL 1: POUR NOS VOYAGEURS */}
+            {/* BLOC 2 : DEUX CULTURES */}
             <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Écran 2</span>
-              <h3 className="text-base font-bold text-gray-900">Pour nos voyageurs (Photo Artisan à droite)</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Bloc 2 : Deux cultures (Bloc blanc droite)</span>
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Titre (H2)</label>
+                <textarea
+                  rows="2"
+                  value={vieLocaleData.culture_title || ''}
+                  onChange={(e) => setVieLocaleData({ ...vieLocaleData, culture_title: e.target.value })}
+                  className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                ></textarea>
+              </div>
+              <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Sur-titre</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.voyageurs_eyebrow || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, voyageurs_eyebrow: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 1</label>
                   <textarea
                     rows="2"
-                    value={vieLocaleData.voyageurs_title || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, voyageurs_title: e.target.value })}
+                    value={vieLocaleData.culture_p1 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, culture_p1: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   ></textarea>
                 </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Description</label>
-                <textarea
-                  rows="2"
-                  value={vieLocaleData.voyageurs_desc || ''}
-                  onChange={(e) => setVieLocaleData({ ...vieLocaleData, voyageurs_desc: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                ></textarea>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Lien Texte</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.voyageurs_link_text || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, voyageurs_link_text: e.target.value })}
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 2</label>
+                  <textarea
+                    rows="3"
+                    value={vieLocaleData.culture_p2 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, culture_p2: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
+                  ></textarea>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Lien URL</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.voyageurs_link_url || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, voyageurs_link_url: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Photo (Upload)</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, voyageurs_image: url }))}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-xs"
-                  />
-                  {vieLocaleData.voyageurs_image && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <img src={vieLocaleData.voyageurs_image} alt="Preview" className="h-14 w-20 object-cover rounded border" />
-                      <span className="text-xs text-gray-500 truncate">{vieLocaleData.voyageurs_image}</span>
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif de l'image (Alt)</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.voyageurs_image_alt || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, voyageurs_image_alt: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* PANEL 2: POUR LES PERSONNES QUI VOUS ACCUEILLENT */}
-            <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Écran 3</span>
-              <h3 className="text-base font-bold text-gray-900">Pour les personnes qui vous accueillent (Photo Yoga à gauche)</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Sur-titre</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.accueillent_eyebrow || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, accueillent_eyebrow: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 3</label>
                   <textarea
                     rows="2"
-                    value={vieLocaleData.accueillent_title || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, accueillent_title: e.target.value })}
+                    value={vieLocaleData.culture_p3 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, culture_p3: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   ></textarea>
                 </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Description</label>
-                <textarea
-                  rows="2"
-                  value={vieLocaleData.accueillent_desc || ''}
-                  onChange={(e) => setVieLocaleData({ ...vieLocaleData, accueillent_desc: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                ></textarea>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Lien Texte</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.accueillent_link_text || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, accueillent_link_text: e.target.value })}
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 4</label>
+                  <textarea
+                    rows="3"
+                    value={vieLocaleData.culture_p4 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, culture_p4: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Lien URL</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.accueillent_link_url || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, accueillent_link_url: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Photo Yoga (Upload)</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, accueillent_image: url }))}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-xs"
-                  />
-                  {vieLocaleData.accueillent_image && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <img src={vieLocaleData.accueillent_image} alt="Preview" className="h-14 w-20 object-cover rounded border" />
-                      <span className="text-xs text-gray-500 truncate">{vieLocaleData.accueillent_image}</span>
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif de l'image (Alt)</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.accueillent_image_alt || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, accueillent_image_alt: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
+                  ></textarea>
                 </div>
               </div>
             </div>
 
-            {/* PANEL 3: VISHNU */}
+            {/* BLOC 3 : NOTRE HISTOIRE + PHOTO LADAKH */}
             <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Écran 4</span>
-              <h3 className="text-base font-bold text-gray-900">Vishnu (Fondateur & Guide)</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Bloc 3 : Notre Histoire (Gauche) + Photo Ladakh (Droite)</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Rôle / Kicker</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Sur-titre (Eyebrow)</label>
                   <input
                     type="text"
-                    value={vieLocaleData.vishnu_role || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_role: e.target.value })}
+                    value={vieLocaleData.histoire_eyebrow || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, histoire_eyebrow: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.vishnu_title || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_title: e.target.value })}
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre (H2)</label>
+                  <textarea
+                    rows="2"
+                    value={vieLocaleData.histoire_title || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, histoire_title: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Monogramme (Cercle)</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.vishnu_monogram || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_monogram: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                    placeholder="VS"
-                  />
+                  ></textarea>
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-gray-700">Paragraphe 1</label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 1</label>
                   <textarea
                     rows="3"
-                    value={vieLocaleData.vishnu_desc1 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_desc1: e.target.value })}
+                    value={vieLocaleData.histoire_p1 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, histoire_p1: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   ></textarea>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">Photo Vishnu (Upload ou URL)</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={vieLocaleData.vishnu_image || ''}
-                        onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_image: e.target.value })}
-                        placeholder="URL ou vide pour monogramme"
-                        className="flex-1 px-3 py-1.5 border rounded-lg bg-white text-xs"
-                      />
-                      <label className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg cursor-pointer text-xs font-semibold flex items-center">
-                        Upload
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, vishnu_image: url }))}
-                        />
-                      </label>
-                    </div>
-                    {vieLocaleData.vishnu_image && (
-                      <div className="mt-2 flex items-center gap-2">
-                        <img src={vieLocaleData.vishnu_image} alt="Preview Vishnu" className="h-10 w-10 object-cover rounded-full border" />
-                        <span className="text-xs text-gray-500 truncate">{vieLocaleData.vishnu_image}</span>
-                      </div>
-                    )}
-                  </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-gray-700">Paragraphe 2</label>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 2</label>
                   <textarea
                     rows="3"
-                    value={vieLocaleData.vishnu_desc2 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_desc2: e.target.value })}
+                    value={vieLocaleData.histoire_p2 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, histoire_p2: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   ></textarea>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif (Alt Image)</label>
-                    <input
-                      type="text"
-                      value={vieLocaleData.vishnu_image_alt || ''}
-                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_image_alt: e.target.value })}
-                      placeholder="Alt de la photo (ex: Vishnu)"
-                      className="w-full px-3 py-1.5 border rounded-lg bg-white text-xs"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-gray-700">Paragraphe 3</label>
-                  <textarea
-                    rows="3"
-                    value={vieLocaleData.vishnu_desc3 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_desc3: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  ></textarea>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">Changer / Remplacer Photo</label>
-                    <label className="w-full px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg cursor-pointer text-xs font-semibold flex items-center justify-center gap-2 transition">
-                      <span>📁</span> Choisir une photo
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, vishnu_image: url }))}
-                      />
-                    </label>
-                  </div>
                 </div>
               </div>
-
-              {/* VISHNU PHOTO DISPLAY SETTINGS (COMPLETE / NO-CUT) */}
-              {vieLocaleData.vishnu_image && (
-                <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                  <div>
-                    <label className="block font-semibold text-gray-800 mb-1">Format d'affichage (Sans coupure)</label>
-                    <select
-                      value={vieLocaleData.vishnu_fit || 'contain'}
-                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_fit: e.target.value })}
-                      className="w-full px-2 py-1.5 border rounded bg-white text-xs"
-                    >
-                      <option value="contain">Image Complète Entière (contain - pas de coupure)</option>
-                      <option value="cover">Remplir le cercle (cover - centré)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-gray-800 mb-1">Forme des coins / Rayon</label>
-                    <select
-                      value={vieLocaleData.vishnu_radius !== undefined ? vieLocaleData.vishnu_radius : (vieLocaleData.vishnu_fit === 'contain' ? '12px' : '50%')}
-                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_radius: e.target.value })}
-                      className="w-full px-2 py-1.5 border rounded bg-white text-xs"
-                    >
-                      <option value="0px">Carré (0px)</option>
-                      <option value="12px">Coins arrondis doux (12px)</option>
-                      <option value="24px">Coins très arrondis (24px)</option>
-                      <option value="50%">Cercle complet (50%)</option>
-                    </select>
-                  </div>
-                  <div className="flex items-center gap-3 pt-4">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={!!vieLocaleData.vishnu_shadow}
-                        onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_shadow: e.target.checked })}
-                        className="rounded"
-                      />
-                      <span>Ombre portée (Shadow)</span>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => setVieLocaleData({ ...vieLocaleData, vishnu_image: '' })}
-                      className="text-red-600 hover:text-red-700 text-xs underline ml-auto"
-                    >
-                      Supprimer la photo
-                    </button>
-                  </div>
-                </div>
-              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-gray-200">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Texte du Lien (Bas de section)</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.vishnu_link_text || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_link_text: e.target.value })}
-                    placeholder="Échanger avec notre équipe"
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">URL du Lien</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.vishnu_link_url || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, vishnu_link_url: e.target.value })}
-                    placeholder="/creer-mon-voyage"
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* PANEL 4: XAVIER */}
-            <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Écran 5</span>
-              <h3 className="text-base font-bold text-gray-900">Xavier (Relation Voyageurs France)</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Rôle / Kicker</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.xavier_role || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_role: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.xavier_title || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_title: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Monogramme (Cercle)</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.xavier_monogram || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_monogram: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                    placeholder="X"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 1</label>
-                  <textarea
-                    rows="3"
-                    value={vieLocaleData.xavier_desc1 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_desc1: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  ></textarea>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 2</label>
-                  <textarea
-                    rows="3"
-                    value={vieLocaleData.xavier_desc2 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_desc2: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  ></textarea>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Photo (Upload ou URL)</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={vieLocaleData.xavier_image || ''}
-                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_image: e.target.value })}
-                      placeholder="URL ou laisser vide pour afficher le Monogramme 'X'"
-                      className="flex-1 px-3 py-2 border rounded-lg bg-white text-sm"
-                    />
-                    <label className="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg cursor-pointer text-xs font-semibold flex items-center">
-                      Upload
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, xavier_image: url }))}
-                      />
-                    </label>
-                    {vieLocaleData.xavier_image && (
-                      <button
-                        type="button"
-                        onClick={() => setVieLocaleData({ ...vieLocaleData, xavier_image: '' })}
-                        className="px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded border border-rose-200"
-                        title="Supprimer la photo et revenir au Monogramme"
-                      >
-                        ✕ Retirer
-                      </button>
-                    )}
-                  </div>
-                  {vieLocaleData.xavier_image && (
-                    <div className="mt-2 flex items-center gap-3 p-2 bg-white rounded border">
-                      <img src={vieLocaleData.xavier_image} alt="Preview Xavier" className="h-12 w-12 object-cover rounded-full border" />
-                      <span className="text-xs text-gray-500 truncate flex-1">{vieLocaleData.xavier_image}</span>
-                    </div>
-                  )}
-                  <p className="text-[11px] text-gray-400 mt-1">Si une photo est renseignée, elle s'affiche à la place du monogramme sur le site.</p>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif de la photo (Alt)</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.xavier_image_alt || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_image_alt: e.target.value })}
-                    placeholder="Xavier - Relation Voyageurs France"
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                  {vieLocaleData.xavier_image && (
-                    <div className="mt-3 p-2.5 bg-amber-50 rounded-lg border border-amber-200 grid grid-cols-2 gap-2 text-xs">
-                      <div>
-                        <label className="block font-semibold text-gray-800 mb-1">Affichage (Sans coupure)</label>
-                        <select
-                          value={vieLocaleData.xavier_fit || 'contain'}
-                          onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_fit: e.target.value })}
-                          className="w-full px-2 py-1 border rounded bg-white text-xs"
-                        >
-                          <option value="contain">Image Complète Entière (contain)</option>
-                          <option value="cover">Remplir cercle (cover)</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block font-semibold text-gray-800 mb-1">Coins / Rayon</label>
-                        <select
-                          value={vieLocaleData.xavier_radius !== undefined ? vieLocaleData.xavier_radius : (vieLocaleData.xavier_fit === 'cover' ? '50%' : '0px')}
-                          onChange={(e) => setVieLocaleData({ ...vieLocaleData, xavier_radius: e.target.value })}
-                          className="w-full px-2 py-1 border rounded bg-white text-xs"
-                        >
-                          <option value="0px">Carré / Logo (0px)</option>
-                          <option value="12px">Coins arrondis (12px)</option>
-                          <option value="50%">Cercle (50%)</option>
-                        </select>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Dedicated Save for Xavier */}
-              <div className="flex items-center justify-between pt-3 border-t mt-3">
-                <span className="text-xs text-gray-500">Modifiez la photo, le titre ou la bio de Xavier puis enregistrez.</span>
-                <button
-                  type="button"
-                  onClick={() => saveSection('vie-locale', vieLocaleData, 'Écran Xavier (Photo & Contenu)')}
-                  disabled={saving}
-                  className="px-5 py-2 bg-emerald-700 text-white font-semibold rounded-lg hover:bg-emerald-800 transition text-xs shadow-sm flex items-center gap-1.5"
-                >
-                  ✓ Enregistrer Xavier
-                </button>
-              </div>
-            </div>
-
-            {/* PANEL 5: SHIV LAL */}
-            <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Écran 6</span>
-              <h3 className="text-base font-bold text-gray-900">Shiv Lal (Suivi des dossiers - Fort Photo)</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Rôle / Kicker</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.shiv_role || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, shiv_role: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre</label>
-                  <input
-                    type="text"
-                    value={vieLocaleData.shiv_title || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, shiv_title: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 1</label>
-                  <textarea
-                    rows="3"
-                    value={vieLocaleData.shiv_desc1 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, shiv_desc1: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  ></textarea>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 2</label>
-                  <textarea
-                    rows="3"
-                    value={vieLocaleData.shiv_desc2 || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, shiv_desc2: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
-                  ></textarea>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Photo Fort (Upload)</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Image Droite (Upload / URL)</label>
                   <input
                     type="file"
                     accept="image/*"
-                    onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, shiv_image: url }))}
-                    className="w-full px-3 py-2 border rounded-lg bg-white text-xs"
+                    onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, histoire_image: url }))}
+                    className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 mb-1.5"
                   />
-                  {vieLocaleData.shiv_image && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <img src={vieLocaleData.shiv_image} alt="Preview" className="h-14 w-20 object-cover rounded border" />
-                      <span className="text-xs text-gray-500 truncate">{vieLocaleData.shiv_image}</span>
+                  <input
+                    type="text"
+                    value={vieLocaleData.histoire_image || ''}
+                    placeholder="/chemin/image.jpg ou https://..."
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, histoire_image: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                  />
+                  {vieLocaleData.histoire_image && (
+                    <div className="mt-2">
+                      <img src={vieLocaleData.histoire_image} alt="Aperçu" className="h-20 w-36 object-cover rounded border" />
                     </div>
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif de l'image (Alt)</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif (Alt)</label>
                   <input
                     type="text"
-                    value={vieLocaleData.shiv_image_alt || ''}
-                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, shiv_image_alt: e.target.value })}
+                    value={vieLocaleData.histoire_image_alt || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, histoire_image_alt: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* BLOC 4 : NOTRE FAÇON DE TRAVAILLER / LE SUR-MESURE */}
+            <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
+              <span className="inline-block px-2.5 py-0.5 bg-gray-200 text-gray-700 text-xs font-semibold rounded">Bloc 4 : Notre Façon de Travailler (Photo Gauche + Texte Droite)</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Image Gauche (Upload / URL)</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, url => setVieLocaleData({ ...vieLocaleData, travail_image: url }))}
+                    className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 mb-1.5"
+                  />
+                  <input
+                    type="text"
+                    value={vieLocaleData.travail_image || ''}
+                    placeholder="/chemin/image.jpg ou https://..."
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_image: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                  />
+                  {vieLocaleData.travail_image && (
+                    <div className="mt-2">
+                      <img src={vieLocaleData.travail_image} alt="Aperçu" className="h-20 w-36 object-cover rounded border" />
+                    </div>
+                  )}
+                  <div className="mt-3">
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">Texte alternatif (Alt)</label>
+                    <input
+                      type="text"
+                      value={vieLocaleData.travail_image_alt || ''}
+                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_image_alt: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">Sur-titre (Eyebrow)</label>
+                    <input
+                      type="text"
+                      value={vieLocaleData.travail_eyebrow || ''}
+                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_eyebrow: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">Titre (H2)</label>
+                    <textarea
+                      rows="2"
+                      value={vieLocaleData.travail_title || ''}
+                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_title: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                    ></textarea>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">Introduction (Gras)</label>
+                    <textarea
+                      rows="2"
+                      value={vieLocaleData.travail_intro || ''}
+                      onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_intro: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-gray-200">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 1</label>
+                  <textarea
+                    rows="3"
+                    value={vieLocaleData.travail_p1 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_p1: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                  ></textarea>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Paragraphe 2</label>
+                  <textarea
+                    rows="3"
+                    value={vieLocaleData.travail_p2 || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_p2: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-gray-200">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Lien Texte</label>
+                  <input
+                    type="text"
+                    value={vieLocaleData.travail_link_text || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_link_text: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Lien URL</label>
+                  <input
+                    type="text"
+                    value={vieLocaleData.travail_link_url || ''}
+                    onChange={(e) => setVieLocaleData({ ...vieLocaleData, travail_link_url: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg bg-white text-sm"
                   />
                 </div>

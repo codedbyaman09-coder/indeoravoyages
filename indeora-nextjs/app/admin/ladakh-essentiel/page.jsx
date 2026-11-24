@@ -126,8 +126,8 @@ const DEFAULT_HIGHLIGHTS_THEME = {
 
 const DEFAULT_FIL_VOYAGE = {
   title: "L’esprit du voyage.",
-  desc1: "Monastères, vallées et horizons minéraux, avec un programme qui laisse sa place à l’acclimatation. Nous cherchons un équilibre entre les lieux que vous souhaitez voir et les moments qui permettent de les vivre vraiment.",
-  desc2: "Ce parcours est une idée de voyage privé en Inde, sans départ fixe. Hébergements, guides francophones, visites et transport sont définis dans votre proposition. Le prix dépend de vos dates, du nombre de voyageurs et des prestations retenues."
+  route: "Delhi · Leh · Vallée de Nubra · Pangong · Leh",
+  desc: "Monastères, vallées et horizons minéraux, avec un programme qui laisse sa place à l’acclimatation. Nous cherchons un équilibre entre les lieux que vous souhaitez voir et les moments qui permettent de les vivre vraiment."
 };
 
 const DEFAULT_FIL_VOYAGE_THEME = {
@@ -182,10 +182,10 @@ const DEFAULT_PROGRAMME = {
   ctaText: "",
   ctaLink: "",
   days: [
-    { dayNumber: "01", number: "01", title: "Delhi & Amritsar", desc: "Découvrir Amritsar et le Temple d’Or, dans le respect des usages du lieu.", night: "" },
-    { dayNumber: "02", number: "02", title: "Manali", desc: "Rejoindre la montagne et prévoir une halte avant de poursuivre vers les hautes vallées.", night: "" },
-    { dayNumber: "03", number: "03", title: "Jispa", desc: "Faire étape sur la route de Leh. L’ouverture des cols et les conditions météo peuvent modifier le programme.", night: "" },
-    { dayNumber: "04", number: "04", title: "Leh", desc: "Accorder du temps au repos et à l’acclimatation avant les visites. Le trajet, les nuits et l’altitude se préparent individuellement.", night: "" }
+    { dayNumber: "01", number: "01", title: "Delhi & Leh", desc: "Arriver à Leh et commencer par du repos. Nous ne concentrons pas les visites dès l’arrivée.", night: "" },
+    { dayNumber: "02", number: "02", title: "Autour de Leh", desc: "Découvrir les monastères et les villages en fonction de votre adaptation à l’altitude.", night: "" },
+    { dayNumber: "03", number: "03", title: "La vallée de Nubra", desc: "Traverser les paysages d’altitude lorsque les accès et les autorisations le permettent.", night: "" },
+    { dayNumber: "04", number: "04", title: "Pangong & retour", desc: "Préparer cette étape selon les conditions, votre état et les temps de route. Le programme peut rester autour de Leh si cela convient mieux.", night: "" }
   ]
 };
 
@@ -264,10 +264,10 @@ const DEFAULT_FAQ = {
 };
 
 const DEFAULT_FAQ_THEME = {
-  section: { backgroundColor: '#fbfaf7', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%' },
-  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '12px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.6px', lineHeight: '1.75', margin: '0 0 10px', padding: '0px' },
+  section: { backgroundColor: '#ffffff', margin: '0px', padding: '48px 7%', border: '0px', borderRadius: '0px', width: '100%' },
+  eyebrow: { color: '#a64e37', backgroundColor: '', fontSize: '11px', fontWeight: '400', fontFamily: '', textAlign: 'left', textTransform: 'uppercase', letterSpacing: '1.6px', lineHeight: '1.75', margin: '0 0 10px', padding: '0px' },
   title: { color: '#123f35', backgroundColor: '', fontSize: '40px', fontWeight: '400', fontFamily: "'Playfair Display', serif", textAlign: 'left', letterSpacing: 'normal', lineHeight: '1.2', margin: '0 0 25px', padding: '0px' },
-  item: { backgroundColor: 'transparent', margin: '0px', padding: '18px 0', border: '1px solid #d8d5c9', borderRadius: '0px' },
+  item: { backgroundColor: 'transparent', margin: '0px', padding: '18px 0', border: '0px', borderRadius: '0px' },
   question: { color: '#123f35', backgroundColor: '', fontSize: '25px', fontWeight: '400', fontFamily: "'Playfair Display', serif", letterSpacing: 'normal', lineHeight: '1.6', margin: '0px', padding: '0px' },
   answer: { color: '#424e46', backgroundColor: '', fontSize: '16px', fontWeight: '400', fontFamily: '', letterSpacing: 'normal', lineHeight: '1.85', margin: '18px 0 0', padding: '0px' },
   linkWrap: { backgroundColor: 'transparent', margin: '25px 0 0', padding: '0px', textAlign: 'left' },
@@ -525,7 +525,13 @@ export default function RajasthanRuralAdminPage() {
           setHighlightsTheme({ ...DEFAULT_HIGHLIGHTS_THEME, ...highlightsThemeRes.data });
         }
         if (filRes?.success && filRes.data) {
-          setFilVoyageData({ ...DEFAULT_FIL_VOYAGE, ...filRes.data });
+          const raw = filRes.data;
+          setFilVoyageData({
+            ...DEFAULT_FIL_VOYAGE,
+            ...raw,
+            route: raw.route || DEFAULT_FIL_VOYAGE.route,
+            desc: raw.desc || raw.desc1 || DEFAULT_FIL_VOYAGE.desc
+          });
         }
         if (filThemeRes?.success && filThemeRes.data) {
           setFilVoyageTheme({ ...DEFAULT_FIL_VOYAGE_THEME, ...filThemeRes.data });
@@ -2195,7 +2201,7 @@ export default function RajasthanRuralAdminPage() {
 
 
 
-  const handleImageUpload = async (e) => {
+  const handleImageUpload = async (e, callback) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -2203,15 +2209,31 @@ export default function RajasthanRuralAdminPage() {
     formData.append('image', file);
 
     try {
-      const res = await fetch('/api/admin/upload', {
+      let res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
+      if (!res.ok) {
+        res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          body: formData
+        });
+      }
       if (res.ok) {
         const data = await res.json();
-        setHeroData((prev) => ({ ...prev, image: data.url }));
+        const uploadedUrl = data.url || data?.data?.url;
+        if (uploadedUrl) {
+          if (typeof callback === 'function') {
+            callback(uploadedUrl);
+          } else {
+            setHeroData((prev) => ({ ...prev, image: uploadedUrl }));
+          }
+        } else {
+          alert('URL introuvable dans la réponse');
+        }
       } else {
-        alert('Échec de téléchargement de l’image');
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.message || 'Échec de téléchargement de l’image');
       }
     } catch (err) {
       console.error(err);
@@ -2343,7 +2365,7 @@ export default function RajasthanRuralAdminPage() {
               <input
                 type="file"
                 accept="image/*"
-                onChange={handleImageUpload}
+                onChange={(e) => handleImageUpload(e, (url) => setHeroData((prev) => ({ ...prev, image: url })))}
                 className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none text-sm"
               />
               <div className="mt-2 flex items-center gap-3">
@@ -4334,12 +4356,23 @@ export default function RajasthanRuralAdminPage() {
                     Image (URL ou chemin public)
                   </label>
                   <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, (url) => updateRelatedJourneyCard(idx, 'image', url))}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none mb-2"
+                  />
+                  <input
                     type="text"
                     value={journey.image || ''}
                     onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
                     className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
                     placeholder="/jaipur-opt-960.webp"
                   />
+                  {journey.image && (
+                    <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
+                      <img src={journey.image} alt={journey.title || "Preview"} className="w-full h-full object-cover" />
+                    </div>
+                  )}
                 </div>
 
                 <div>

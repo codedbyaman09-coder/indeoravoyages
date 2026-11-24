@@ -126,8 +126,8 @@ const DEFAULT_HIGHLIGHTS_THEME = {
 
 const DEFAULT_FIL_VOYAGE = {
   title: "L’esprit du voyage.",
-  desc1: "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes. Nous cherchons un équilibre entre les lieux que vous souhaitez voir et les moments qui permettent de les vivre vraiment.",
-  desc2: "Ce parcours est une idée de voyage privé en Inde, sans départ fixe. Hébergements, guides francophones, visites et transport sont définis dans votre proposition. Le prix dépend de vos dates, du nombre de voyageurs et des prestations retenues."
+  route: "Delhi · Amritsar · Manali · Jispa · Leh",
+  desc: "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes. Nous cherchons un équilibre entre les lieux que vous souhaitez voir et les moments qui permettent de les vivre vraiment."
 };
 
 const DEFAULT_FIL_VOYAGE_THEME = {
@@ -282,26 +282,26 @@ const DEFAULT_RELATED_JOURNEYS = {
   journeys: [
     {
       eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
-      title: "Vers le Ladakh, par la route",
-      desc: "Une montée progressive vers les paysages himalayens, lorsque les routes sont ouvertes.",
+      title: "Le Ladakh, l’essentiel",
+      desc: "Monastères, vallées et horizons minéraux, avec un programme qui laisse sa place à l’acclimatation.",
+      image: "/ladakh-opt-960.webp",
+      link: "/ladakh-essentiel",
+      linkText: "Découvrir le parcours →"
+    },
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "Aux sources du Gange",
+      desc: "Des contreforts de l’Himalaya aux ghats de Varanasi, un voyage pour observer et comprendre.",
+      image: "/varanasi-opt-960.webp",
+      link: "/sources-gange",
+      linkText: "Découvrir le parcours →"
+    },
+    {
+      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
+      title: "De palais en villages.",
+      desc: "Quinze jours pour relier les grandes villes du Rajasthan à des étapes plus intimes.",
       image: "/jaipur-opt-960.webp",
-      link: "/ladakh-route",
-      linkText: "Découvrir le parcours →"
-    },
-    {
-      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
-      title: "Le Taj Mahal & les tigres.",
-      desc: "Neuf jours entre patrimoine moghol, jungle et villages du Rajasthan.",
-      image: "/taj-opt-960.webp",
-      link: "/triangle-or-tigres",
-      linkText: "Découvrir le parcours →"
-    },
-    {
-      eyebrow: "UNE AUTRE FAÇON DE VOYAGER",
-      title: "Les parfums du Sud.",
-      desc: "Douze jours du pays tamoul aux backwaters, avec le temps de vivre chaque étape.",
-      image: "/south-reference-opt-942.webp",
-      link: "/parfums-du-sud",
+      link: "/rajasthan",
       linkText: "Découvrir le parcours →"
     }
   ]
@@ -525,7 +525,13 @@ export default function RajasthanRuralAdminPage() {
           setHighlightsTheme({ ...DEFAULT_HIGHLIGHTS_THEME, ...highlightsThemeRes.data });
         }
         if (filRes?.success && filRes.data) {
-          setFilVoyageData({ ...DEFAULT_FIL_VOYAGE, ...filRes.data });
+          const raw = filRes.data;
+          setFilVoyageData({
+            ...DEFAULT_FIL_VOYAGE,
+            ...raw,
+            route: raw.route || DEFAULT_FIL_VOYAGE.route,
+            desc: raw.desc || raw.desc1 || DEFAULT_FIL_VOYAGE.desc
+          });
         }
         if (filThemeRes?.success && filThemeRes.data) {
           setFilVoyageTheme({ ...DEFAULT_FIL_VOYAGE_THEME, ...filThemeRes.data });
@@ -2195,7 +2201,7 @@ export default function RajasthanRuralAdminPage() {
 
 
 
-  const handleImageUpload = async (e) => {
+  const handleImageUpload = async (e, callback) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -2203,13 +2209,17 @@ export default function RajasthanRuralAdminPage() {
     formData.append('image', file);
 
     try {
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch('/api/admin/upload-image', {
         method: 'POST',
         body: formData
       });
       if (res.ok) {
         const data = await res.json();
-        setHeroData((prev) => ({ ...prev, image: data.url }));
+        if (callback) {
+          callback(data.url);
+        } else {
+          setHeroData((prev) => ({ ...prev, image: data.url }));
+        }
       } else {
         alert('Échec de téléchargement de l’image');
       }
@@ -4334,12 +4344,23 @@ export default function RajasthanRuralAdminPage() {
                     Image (URL ou chemin public)
                   </label>
                   <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e, (url) => updateRelatedJourneyCard(idx, 'image', url))}
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none mb-2"
+                  />
+                  <input
                     type="text"
                     value={journey.image || ''}
                     onChange={(e) => updateRelatedJourneyCard(idx, 'image', e.target.value)}
                     className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
                     placeholder="/jaipur-opt-960.webp"
                   />
+                  {journey.image && (
+                    <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
+                      <img src={journey.image} alt={journey.title || "Preview"} className="w-full h-full object-cover" />
+                    </div>
+                  )}
                 </div>
 
                 <div>

@@ -10,6 +10,7 @@ export default async function Page() {
     let heroData = null;
     let heroTheme = null;
     let stateTheme = null;
+    let storyTheme = null;
     let guideData = null;
     let placesData = [];
     let themesData = [];
@@ -19,7 +20,7 @@ export default async function Page() {
     let ctaData = null;
     let whyData = null;
     try {
-        const [rows] = await db.query('SELECT setting_key, setting_value FROM settings WHERE setting_key IN ("page_rajasthan_hero", "page_rajasthan_theme_hero", "page_rajasthan_guide", "page_rajasthan_theme_state")') as [any[], any];
+        const [rows] = await db.query('SELECT setting_key, setting_value FROM settings WHERE setting_key IN ("page_rajasthan_hero", "page_rajasthan_theme_hero", "page_rajasthan_guide", "page_rajasthan_theme_state", "page_rajasthan_theme_story")') as [any[], any];
         
         const heroRow = rows.find(r => r.setting_key === "page_rajasthan_hero");
         if (heroRow) heroData = JSON.parse(heroRow.setting_value);
@@ -29,6 +30,9 @@ export default async function Page() {
         
         const stateThemeRow = rows.find(r => r.setting_key === "page_rajasthan_theme_state");
         if (stateThemeRow) stateTheme = JSON.parse(stateThemeRow.setting_value);
+
+        const storyThemeRow = rows.find(r => r.setting_key === "page_rajasthan_theme_story");
+        if (storyThemeRow) storyTheme = JSON.parse(storyThemeRow.setting_value);
         
         const guideRow = rows.find(r => r.setting_key === "page_rajasthan_guide");
         if (guideRow) guideData = JSON.parse(guideRow.setting_value);
@@ -102,7 +106,7 @@ export default async function Page() {
 
     return (
         <SitePage pageKey="destination-rajasthan">
-            <Content heroData={heroData} heroTheme={heroTheme} stateTheme={stateTheme} guideData={guideData} placesData={placesData} themesData={themesData} prepData={prepData} questionData={questionData} moreData={moreData} ctaData={ctaData} whyData={whyData} />
+            <Content heroData={heroData} heroTheme={heroTheme} stateTheme={stateTheme} storyTheme={storyTheme} guideData={guideData} placesData={placesData} themesData={themesData} prepData={prepData} questionData={questionData} moreData={moreData} ctaData={ctaData} whyData={whyData} />
         </SitePage>
     );
 }

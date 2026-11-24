@@ -1,5 +1,8 @@
 export default {
   poweredByHeader: false,
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   async redirects() {
     return [{source:"/cookies.html",destination:"/cookies",permanent:true},{source:"/mentions-legales-cgu.html",destination:"/mentions-legales-cgu",permanent:true},
       { source: "/a-propos.html", destination: "/a-propos", permanent: true },

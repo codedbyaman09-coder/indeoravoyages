@@ -442,6 +442,7 @@ export default function AdminIndeDuNordPage() {
   const [savingHero, setSavingHero] = useState(false);
   const [savingPostage, setSavingPostage] = useState(false);
   const [savingCards, setSavingCards] = useState(false);
+  const [savingCardIndex, setSavingCardIndex] = useState(null);
   const [savingCta, setSavingCta] = useState(false);
   const [savingWhy, setSavingWhy] = useState(false);
 
@@ -1179,6 +1180,66 @@ export default function AdminIndeDuNordPage() {
       alert('Erreur réseau.');
     } finally {
       if (setSaving) setSaving(false);
+    }
+  };
+
+  const saveSingleCard = async (index) => {
+    setSavingCardIndex(index);
+    try {
+      const endpoint = KEY_TO_ENDPOINT['page_gange_spiritualite_cards'] || '/api/admin/gange-spiritualite/cards';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cardsData)
+      });
+      if (res.ok) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert(`Carte #${index + 1} enregistrée avec succès !`);
+      } else {
+        alert(`Erreur lors de l’enregistrement de la Carte #${index + 1}.`);
+      }
+    } catch (e) {
+      alert('Erreur réseau.');
+    } finally {
+      setSavingCardIndex(null);
+    }
+  };
+
+  const resetSingleCard = async (index) => {
+    const defaultCard = DEFAULT_CARDS[index] || {
+      link: index === 0 ? "/sources-gange" : "/gange-bengale",
+      image: "/varanasi-opt-960.webp",
+      alt: index === 0 ? "Aux sources du Gange" : "Du Gange au Bengale",
+      eyebrow: index === 0 ? "Culture & spiritualité" : "Voyage culturel",
+      title: index === 0 ? "Aux sources du Gange" : "Du Gange au Bengale",
+      desc: index === 0 ? "Rishikesh, Haridwar et Varanasi." : "Varanasi, Patna et Kolkata.",
+      linkText: "Découvrir ce voyage"
+    };
+
+    const newCards = [...cardsData];
+    newCards[index] = { ...defaultCard };
+    setCardsData(newCards);
+
+    setSavingCardIndex(index);
+    try {
+      const endpoint = KEY_TO_ENDPOINT['page_gange_spiritualite_cards'] || '/api/admin/gange-spiritualite/cards';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newCards)
+      });
+      if (res.ok) {
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+        alert(`Carte #${index + 1} réinitialisée avec succès !`);
+      } else {
+        alert(`Erreur lors de la réinitialisation de la Carte #${index + 1}.`);
+      }
+    } catch (e) {
+      alert('Erreur réseau.');
+    } finally {
+      setSavingCardIndex(null);
     }
   };
 
@@ -2267,7 +2328,27 @@ export default function AdminIndeDuNordPage() {
           <div className="space-y-6">
             {cardsData.map((card, idx) => (
               <div key={idx} className="p-4 border rounded-lg bg-gray-50 flex flex-col gap-4">
-                <h4 className="font-medium text-gray-700">Carte #{idx + 1}</h4>
+                <div className="flex items-center justify-between pb-2 border-b border-gray-200">
+                  <h4 className="font-semibold text-gray-800">Carte #{idx + 1}</h4>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={savingCardIndex === idx || savingCards}
+                      onClick={() => saveSingleCard(idx)}
+                      className="px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                    >
+                      {savingCardIndex === idx ? 'Enregistrement...' : 'Enregistrer'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={savingCardIndex === idx || savingCards}
+                      onClick={() => resetSingleCard(idx)}
+                      className="px-4 py-1.5 border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg shadow-sm transition disabled:opacity-50"
+                    >
+                      Réinitialiser
+                    </button>
+                  </div>
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm text-gray-700 mb-1">Eyebrow</label>

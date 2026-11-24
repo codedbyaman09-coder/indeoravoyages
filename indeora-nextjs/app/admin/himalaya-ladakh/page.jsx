@@ -108,24 +108,24 @@ const DEFAULT_HISTOIRE_THEME = {
 };
 
 const DEFAULT_LIEUX = {
-  title: "Que voir, ville par ville ?",
+  title: "Les lieux qui donnent du sens au parcours.",
   image: "",
   imageAlt: "",
   caption: "",
-  city1_title: "Leh : premier contact et acclimatation.",
-  city1_desc: "Leh donne une première lecture du Ladakh à travers son palais, ses ruelles et les paysages des environs. Les monuments permettent d’aborder les anciens pouvoirs et les traditions religieuses. Cette étape doit aussi laisser une place au repos : le rythme d’arrivée ne se décide pas uniquement selon les visites souhaitées.",
-  city2_title: "Diskit et la vallée de Nubra : dunes et monastères.",
-  city2_desc: "Le monastère de Diskit constitue un repère culturel dans la vallée de Nubra. Son implantation et les paysages environnants permettent de relier la découverte des traditions bouddhiques à la géographie de cette vallée. Le passage de hauts cols et les conditions d’accès font partie intégrante de la préparation.",
-  city3_title: "Shey, Thiksey et Hemis : les monastères de la haute vallée de l’Indus.",
-  city3_desc: "Thiksey rappelle l’architecture du Potala avec ses terrasses étagées face à la vallée. Hemis abrite de riches collections d’art religieux et accueille des danses sacrées renommées. L’ancien palais de Shey témoigne des premières dynasties. Ces étapes s’abordent dans le calme des matins himalayens.",
-  city4_title: "Alchi, Basgo et Lamayuru : trésors d’art et paysages lunaires.",
-  city4_desc: "Les fresques d’Alchi comptent parmi les plus précieux témoignages de l’art kashmiri-tibétain du XIe siècle. Basgo conserve d’anciennes fortifications en pisé, tandis que Lamayuru impressionne par ses formations géologiques spectaculaires au milieu des reliefs arides.",
-  city5_title: "Pangong Tso et les lacs d’altitude du Changthang.",
-  city5_desc: "S’étendant à plus de 4 200 mètres, le lac Pangong change de teintes selon la lumière du jour. Les plateaux du Changthang offrent une expérience de haute altitude auprès des pasteurs nomades, dans un environnement où la préparation médicale et logistique est primordiale.",
-  city6_title: "Kargil et le Zanskar : au cœur des vallées isolées.",
-  city6_desc: "Kargil offre une lecture du Ladakh différente de celle de Leh, à la rencontre de traditions plurielles. Le Zanskar, longtemps accessible uniquement à pied ou par des pistes exigeantes, dévoile des monastères perchés et une vie pastorale d’une grande authenticité.",
-  city7_title: "Manali, Jispa et la grande traversée himalayenne.",
-  city7_desc: "Rejoindre Leh par la route depuis l’Himachal Pradesh permet une montée graduelle à travers les vallées verdoyantes de Kullu, les forêts de pins, puis les cols lunaires de Baralacha La et Tanglang La, pour une aventure au rythme des saisons montagnardes.",
+  city1_title: "Leh : commencer doucement, puis comprendre la ville.",
+  city1_desc: "Le bazar, les ruelles anciennes et le palais permettent de prendre ses repères. On peut découvrir le patrimoine local avec un guide plutôt que multiplier les excursions dès l’arrivée. Le Shanti Stupa offre un panorama, mais les marches et l’effort s’adaptent à votre état et à votre acclimatation. Quelques jours dans la vallée de Leh donnent une meilleure entrée dans le voyage.",
+  city2_title: "Shey, Thiksey et Hemis : trois lectures du patrimoine bouddhique.",
+  city2_desc: "Shey évoque l’histoire royale ; Thiksey permet d’approcher architecture, images et organisation monastique ; Hemis est associé à une importante tradition religieuse et à un festival connu. Ces lieux abritent des communautés : les prières, les accès et la photographie obéissent à des règles. Une explication des peintures et des symboles enrichit davantage la visite qu’un passage rapide.",
+  city3_title: "Alchi, Basgo et Lamayuru : regarder les détails.",
+  city3_desc: "Alchi est particulièrement apprécié pour ses peintures anciennes et son art religieux. Basgo mêle vestiges fortifiés et patrimoine ; Lamayuru associe monastère et reliefs érodés. La vallée de l’Indus offre aussi des villages et des cultures qui permettent de comprendre l’environnement. Ces étapes peuvent constituer une découverte plus progressive avant des déplacements vers des secteurs plus élevés.",
+  city4_title: "Nubra : villages, dunes et vie agricole.",
+  city4_desc: "La vallée associe oasis, rivières, reliefs et, près de Hunder, des dunes et des chameaux de Bactriane. Diskit est un repère monastique majeur. Turtuk offre une autre approche des cultures de la vallée, lorsque l’accès est autorisé. Un séjour prend son sens dans les promenades et les échanges, avec l’accord des habitants ; il ne se résume pas à une photographie dans les dunes.",
+  city5_title: "Pangong et Tso Moriri : des lacs dans des milieux fragiles.",
+  city5_desc: "Pangong est un lac de haute altitude qui s’étend au-delà de la partie accessible côté indien. Tso Moriri se situe dans le Changthang. Lumière et couleurs changent avec la météo, mais ces étapes restent exigeantes en altitude et en distance. Hébergements, eau et gestion des déchets demandent de l’attention. L’accès dépend des autorisations et des conditions ; les deux lacs ne sont pas à ajouter systématiquement.",
+  city6_title: "Kargil et Zanskar : une autre profondeur de voyage.",
+  city6_desc: "Kargil ouvre une lecture différente du Ladakh, de ses communautés et de ses échanges. Le Zanskar propose vallées, villages et monastères, mais nécessite un programme spécifique. Les routes, les saisons et les distances peuvent rendre un court séjour trop serré. Ces régions se découvrent mieux comme un choix central que comme une extension improvisée.",
+  city7_title: "Manali et Jispa : la route est déjà un voyage.",
+  city7_desc: "Une approche depuis Manali traverse l’Himachal Pradesh et des paysages de haute montagne avant de rejoindre le Ladakh. Les nuits et les étapes doivent être étudiées avec soin. Cette liaison est saisonnière et peut subir fermetures ou retards. Une arrivée par avion à Leh constitue une autre formule ; aucune des deux ne dispense d’un temps d’acclimatation adapté.",
   city8_title: "",
   city8_desc: ""
 };
@@ -2070,14 +2070,14 @@ export default function AdminIndeDuNordPage() {
             <h4 className="font-semibold text-gray-700">Villes & Étapes (Articles)</h4>
             
             {[
-              { id: 1, defaultTitle: "Jaipur" },
-              { id: 2, defaultTitle: "Jodhpur" },
-              { id: 3, defaultTitle: "Udaipur" },
-              { id: 4, defaultTitle: "Bikaner" },
-              { id: 5, defaultTitle: "Jaisalmer" },
-              { id: 6, defaultTitle: "Shekhawati, Bundi" },
-              { id: 7, defaultTitle: "Delhi et Agra" },
-              { id: 8, defaultTitle: "Nature (Ranthambore)" }
+              { id: 1, defaultTitle: "Leh" },
+              { id: 2, defaultTitle: "Shey, Thiksey et Hemis" },
+              { id: 3, defaultTitle: "Alchi, Basgo et Lamayuru" },
+              { id: 4, defaultTitle: "Nubra" },
+              { id: 5, defaultTitle: "Pangong et Tso Moriri" },
+              { id: 6, defaultTitle: "Kargil et Zanskar" },
+              { id: 7, defaultTitle: "Manali et Jispa" },
+              { id: 8, defaultTitle: "Étape optionnelle" }
             ].map((city) => (
               <div key={city.id} className="p-4 bg-gray-50 rounded-lg border border-gray-200 space-y-2">
                 <span className="text-xs font-semibold uppercase text-gray-500">Ville / Étape {city.id} ({city.defaultTitle})</span>
@@ -2307,17 +2307,40 @@ export default function AdminIndeDuNordPage() {
                     ></textarea>
                   </div>
                   <div>
-                    <label className="block text-sm text-gray-700 mb-1">Lien de la page</label>
-                    <input
-                      type="text"
-                      value={card.link}
-                      onChange={(e) => {
-                        const newCards = [...cardsData];
-                        newCards[idx].link = e.target.value;
-                        setCardsData(newCards);
-                      }}
-                      className="w-full px-4 py-2 border rounded-lg focus:outline-none"
-                    />
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-sm text-gray-700">Lien de la page</label>
+                      {card.link && (
+                        <Link
+                          href={card.link.startsWith('/admin') ? card.link : (card.link.startsWith('/') ? `/admin${card.link}` : `/admin/${card.link}`)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-0.5 rounded border border-emerald-200 transition"
+                        >
+                          <span>Ouvrir la page</span>
+                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                          </svg>
+                        </Link>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={card.link}
+                        onChange={(e) => {
+                          const newCards = [...cardsData];
+                          newCards[idx].link = e.target.value;
+                          setCardsData(newCards);
+                        }}
+                        className="flex-1 px-4 py-2 border rounded-lg focus:outline-none"
+                      />
+                      {card.link && (
+                        <Link
+                          href={card.link.startsWith('/admin') ? card.link : (card.link.startsWith('/') ? `/admin${card.link}` : `/admin/${card.link}`)}
+                          className="px-3 py-2 bg-gray-900 text-white rounded-lg text-xs font-semibold hover:bg-gray-800 transition whitespace-nowrap shadow-sm"
+                        >
+                          Page admin →
+                        </Link>
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-sm text-gray-700 mb-1">Texte du bouton / lien</label>
@@ -2346,6 +2369,30 @@ export default function AdminIndeDuNordPage() {
                     />
                     {card.image && <img src={card.image} alt={card.title} className="h-24 mt-2 object-cover rounded shadow-sm" />}
                   </div>
+                </div>
+
+                <div className="flex gap-4 pt-3 border-t">
+                  <button
+                    type="button"
+                    disabled={savingCards}
+                    onClick={() => saveSection('page_himalaya_ladakh_cards', cardsData, setSavingCards)}
+                    className="px-5 py-2 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition disabled:opacity-50 text-sm"
+                  >
+                    {savingCards ? 'Enregistrement...' : `Enregistrer Carte #${idx + 1}`}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingCards}
+                    onClick={() => {
+                      const newCards = [...cardsData];
+                      newCards[idx] = { ...DEFAULT_CARDS[idx] };
+                      setCardsData(newCards);
+                      saveSection('page_himalaya_ladakh_cards', newCards, setSavingCards);
+                    }}
+                    className="px-5 py-2 border rounded-lg hover:bg-gray-100 text-gray-700 font-semibold text-sm disabled:opacity-50"
+                  >
+                    Réinitialiser Carte #{idx + 1}
+                  </button>
                 </div>
 
                 {/* Carte #{idx + 1} Theme & Styling */}

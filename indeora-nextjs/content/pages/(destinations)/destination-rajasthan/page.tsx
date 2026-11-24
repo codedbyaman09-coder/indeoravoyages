@@ -147,7 +147,84 @@ const generateStateCss = (themeData: any) => {
   return css;
 };
 
-export default function Page({ heroData, heroTheme, stateTheme, guideData, placesData, themesData, prepData, questionData, moreData, ctaData, whyData }: { heroData?: any, heroTheme?: any, stateTheme?: any, guideData?: any, placesData?: any[], themesData?: any[], prepData?: any, questionData?: any, moreData?: any, ctaData?: any, whyData?: any }) {
+const generateStoryCss = (themeData: any) => {
+  if (!themeData) return "";
+  const mapping: Record<string, string> = {
+    "Section": "body.state-guide-page #histoire.state-guide-history, body .state-guide-history, .state-guide-page #histoire.state-guide-history, .state-guide-history, #histoire",
+    "Eyebrow": "body .state-guide-story-heading .eyebrow, .state-guide-story-heading .eyebrow",
+    "Title": "body .state-guide-story-heading h2, .state-guide-story-heading h2",
+    "Paragraph 1": "body .state-guide-story-copy > p:nth-child(1), .state-guide-story-copy > p:nth-child(1)",
+    "Paragraph 2": "body .state-guide-story-copy > p:nth-child(2), .state-guide-story-copy > p:nth-child(2)",
+    "Image": "body .state-guide-story-photo img, .state-guide-story-photo img",
+    "Image Caption": "body .state-guide-story-photo figcaption, .state-guide-story-photo figcaption"
+  };
+  
+  let css = "";
+  let mobileCss = "";
+  let mobileBreakpoint = "800px";
+
+  for (const [groupName, styles] of Object.entries(themeData)) {
+    const selector = mapping[groupName];
+    if (!selector) continue;
+    
+    let baseStyles = "";
+    let mobileGroupCss = "";
+    
+    for (const [key, value] of Object.entries(styles as any)) {
+      if (!value) continue;
+      
+      if (key === 'mobileBreakpoint') {
+        mobileBreakpoint = value + (isNaN(Number(value)) ? "" : "px");
+        continue;
+      }
+
+      if (groupName === 'Section' && (key === 'columns' || key === 'gridTemplateColumns' || key === 'gap')) {
+        const gridProp = key === 'columns' ? 'grid-template-columns' : camelToKebab(key);
+        const gridVal = key === 'columns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        css += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+      if (groupName === 'Section' && (key === 'mobileColumns' || key === 'mobileGap')) {
+        const gridProp = key === 'mobileColumns' ? 'grid-template-columns' : 'gap';
+        const gridVal = key === 'mobileColumns' ? `repeat(${value}, minmax(0, 1fr))` : value;
+        mobileGroupCss += `.state-guide-story-grid { ${gridProp}: ${gridVal} !important; }\n`;
+        continue;
+      }
+
+      if (key === 'hoverColor') {
+        css += `${selector}:hover { color: ${value} !important; }\n`;
+        continue;
+      }
+      if (key === 'hoverBackgroundColor') {
+        css += `${selector}:hover { background-color: ${value} !important; }\n`;
+        continue;
+      }
+
+      if (key.startsWith('mobile')) {
+        let prop = camelToKebab(key.replace('mobile', ''));
+        if (prop.startsWith('-')) prop = prop.substring(1);
+        mobileGroupCss += `${prop}: ${value} !important;\n`;
+      } else {
+        baseStyles += `${camelToKebab(key)}: ${value} !important;\n`;
+      }
+    }
+    
+    if (baseStyles) {
+      css += `${selector} {\n${baseStyles}}\n`;
+    }
+    if (mobileGroupCss) {
+      mobileCss += `${selector} {\n${mobileGroupCss}}\n`;
+    }
+  }
+  
+  if (mobileCss) {
+    css += `@media (max-width: ${mobileBreakpoint}) {\n${mobileCss}}\n`;
+  }
+  
+  return css;
+};
+
+export default function Page({ heroData, heroTheme, stateTheme, storyTheme, guideData, placesData, themesData, prepData, questionData, moreData, ctaData, whyData }: { heroData?: any, heroTheme?: any, stateTheme?: any, storyTheme?: any, guideData?: any, placesData?: any[], themesData?: any[], prepData?: any, questionData?: any, moreData?: any, ctaData?: any, whyData?: any }) {
   const heroImage = heroData?.bgImage || "/state-hero-rajasthan-1600.webp";
   const heroEyebrow = heroData?.eyebrow || "RAJASTHAN";
   const heroCaption = heroData?.caption || "Le fort d’Amber, près de Jaipur";
@@ -174,6 +251,7 @@ export default function Page({ heroData, heroTheme, stateTheme, guideData, place
       <PageBehaviour {...behaviour} />
       {heroTheme && <style dangerouslySetInnerHTML={{ __html: generateHeroCss(heroTheme) }} />}
       {stateTheme && <style dangerouslySetInnerHTML={{ __html: generateStateCss(stateTheme) }} />}
+      {storyTheme && <style dangerouslySetInnerHTML={{ __html: generateStoryCss(storyTheme) }} />}
       <a className="skip-link" href="#main-content">
         {"Aller au contenu"}
       </a>
@@ -433,14 +511,22 @@ export default function Page({ heroData, heroTheme, stateTheme, guideData, place
           </figure>
         </section>
         <nav className="state-guide-index state-guide-index-photo" aria-label="Dans ce guide">
-          <img
-            src="/state-hero-rajasthan-1600.webp"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            srcSet="/state-hero-rajasthan-800.webp 800w, /state-hero-rajasthan-1600.webp 1600w"
-            sizes="100vw"
-          />
+          {(() => {
+            const navImg = guideData?.navImage || "/state-hero-rajasthan-1600.webp";
+            const isCustom = navImg && !navImg.includes("state-hero-rajasthan");
+            return (
+              <img
+                src={navImg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                {...(!isCustom && {
+                  srcSet: "/state-hero-rajasthan-800.webp 800w, /state-hero-rajasthan-1600.webp 1600w",
+                  sizes: "100vw"
+                })}
+              />
+            );
+          })()}
           <div className="state-guide-index-inner">
             <a href="#histoire">
               {guideData?.nav1 || "Histoire"}
@@ -481,16 +567,27 @@ export default function Page({ heroData, heroTheme, stateTheme, guideData, place
               </p>
             </div>
             <figure className="state-guide-story-photo">
-              <img
-                src={guideData?.storyImage || "/state-editorial-rajasthan-960.webp"}
-                width="1600"
-                height="1064"
-                alt={guideData?.storyImageCaption || "Le fort de Mehrangarh, à Jodhpur"}
-                loading="lazy"
-                decoding="async"
-                srcSet={guideData?.storyImage ? undefined : "/state-editorial-rajasthan-480.webp 480w, /state-editorial-rajasthan-960.webp 960w"}
-                sizes={guideData?.storyImage ? undefined : "(max-width: 800px) 86vw, 43vw"}
-              />
+              {(() => {
+                const imgCustomStyle: any = {};
+                if (guideData?.storyImageWidth) imgCustomStyle.width = guideData.storyImageWidth;
+                if (guideData?.storyImageHeight) {
+                  imgCustomStyle.height = guideData.storyImageHeight;
+                  imgCustomStyle.aspectRatio = 'auto';
+                }
+                return (
+                  <img
+                    src={guideData?.storyImage || "/state-editorial-rajasthan-960.webp"}
+                    width="1600"
+                    height="1064"
+                    alt={guideData?.storyImageCaption || "Le fort de Mehrangarh, à Jodhpur"}
+                    loading="lazy"
+                    decoding="async"
+                    style={Object.keys(imgCustomStyle).length > 0 ? imgCustomStyle : undefined}
+                    srcSet={guideData?.storyImage ? undefined : "/state-editorial-rajasthan-480.webp 480w, /state-editorial-rajasthan-960.webp 960w"}
+                    sizes={guideData?.storyImage ? undefined : "(max-width: 800px) 86vw, 43vw"}
+                  />
+                );
+              })()}
               <figcaption>
                 {guideData?.storyImageCaption || "Le fort de Mehrangarh, à Jodhpur"}
               </figcaption>

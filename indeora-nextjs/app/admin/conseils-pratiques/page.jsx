@@ -404,7 +404,38 @@ function ConseilsPratiquesAdminPage() {
   const [loading, setLoading] = useState(true);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [savingHero, setSavingHero] = useState(false);
+  const [uploadingHero, setUploadingHero] = useState(false);
   const [savingPostage, setSavingPostage] = useState(false);
+
+  const handleImageUpload = async (e, callback) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('file', file);
+    try {
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const url = data.url || data.data?.url;
+        if (url) {
+          callback(url);
+        } else {
+          alert('Échec de récupération de l’URL.');
+        }
+      } else {
+        alert('Échec de téléchargement de l’image.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Erreur lors du téléchargement.');
+    } finally {
+      e.target.value = '';
+    }
+  };
 
   useEffect(() => {
     fetchSettings();
@@ -536,8 +567,30 @@ function ConseilsPratiquesAdminPage() {
               <input type="text" value={heroData.eyebrow || ''} onChange={e => setHeroData({...heroData, eyebrow: e.target.value})} className="w-full px-3 py-2 border rounded-lg" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
-              <input type="text" value={heroData.image || ''} onChange={e => setHeroData({...heroData, image: e.target.value})} className="w-full px-3 py-2 border rounded-lg" />
+              <label className="block text-sm font-medium text-gray-700 mb-1">Image (Upload / URL)</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleImageUpload(e, (url) => setHeroData({ ...heroData, image: url }))}
+                className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs bg-white cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 mb-2"
+              />
+              <input
+                type="text"
+                value={heroData.image || ''}
+                placeholder="/detail-rhythm.jpg ou https://..."
+                onChange={e => setHeroData({...heroData, image: e.target.value})}
+                className="w-full px-3 py-2 border rounded-lg"
+              />
+              {heroData.image && (
+                <div className="mt-2">
+                  <img
+                    src={heroData.image}
+                    alt={heroData.imageAlt || 'Hero preview'}
+                    className="h-24 w-40 object-cover rounded border border-gray-200 shadow-sm"
+                    onError={(e) => { e.target.style.display = 'none'; }}
+                  />
+                </div>
+              )}
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">Titre principal</label>
